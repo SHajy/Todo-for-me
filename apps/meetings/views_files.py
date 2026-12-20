@@ -45,6 +45,14 @@ def upload(request, meeting_id):
     return redirect("meetings:detail", meeting_id=meeting_id)
 
 
+def _not_here(att):
+    """Friendly 409 while the bytes of a synced attachment have not been downloaded yet."""
+    if att.file_present:
+        return None
+    return HttpResponse(_("Dosya henüz indirilmedi; eşitleme bitince tekrar deneyin."), status=409,
+                        content_type="text/plain; charset=utf-8")
+
+
 def _headers(resp):
     resp["X-Content-Type-Options"] = "nosniff"
     resp["Cache-Control"] = "private, no-store"
@@ -55,6 +63,8 @@ def _headers(resp):
 @require_GET
 def download(request, meeting_id, att_id):
     att = _att_or_404(request.user, meeting_id, att_id)
+    if (wait := _not_here(att)) is not None:
+        return wait
     try:
         fh = open(storage.path_of(att.stored_name), "rb")
     except (OSError, ValueError):
@@ -67,7 +77,7 @@ def download(request, meeting_id, att_id):
 @require_GET
 def thumb(request, meeting_id, att_id):
     att = _att_or_404(request.user, meeting_id, att_id)
-    if att.kind != "image":
+    if att.kind != "image" or not att.file_present:
         raise Http404
     try:
         data = thumbs.jpeg(storage.path_of(att.stored_name), 1600 if request.GET.get("big") else 360)

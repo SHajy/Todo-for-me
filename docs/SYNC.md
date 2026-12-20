@@ -170,6 +170,17 @@ Android istemcisi: `pending` kayıtları (atıfı çözülemeyenler) kalıcı sa
 * Yükleme: `PUT` gövde = ham bayt; `201`. Python: `apps.sync.blobs.store(user, bytes|fileobj, name=, content_type=)` →
   `SyncBlob` (alanında `sha256`); `blobs.open_blob(user, sha)`; diğer uygulamalar kendi satırında yalnızca `sha256` saklar.
 
+### 7.1 Dosya sahibi istemci blob'u nasıl kaydeder (ör. toplantı ekleri/sesi)
+1. Dosyayı yerelde sakla, sonra `blobs.store(user, fileobj, name=, content_type=)` ile `sync.syncblob` satırını + baytı kaydet
+   (Android: kendi `SyncBlob` kaydını `sha256` ile üret, uuid = uuid5 (`blobs.blob_uuid`) ya da rastgele; takma adla birleşir).
+2. Kendi satırında (`meetings.meetingattachment`) `sha256` + `size` + `original_name` taşı. **Yerel dosya adı (`stored_name`)
+   ve `file_present` senkronlanmaz** (`SYNC_EXCLUDE`); karşı cihaz satırı `file_present=false` ile alır.
+3. Peer'in blob fazı eksik baytları `GET /sync/v1/blob/<sha>` ile indirir (sha256 doğrulanır), sonra
+   `blobs.on_arrival` geri çağrıları yerel dosyayı yeni rastgele adla üretir ve `file_present=true` yapar.
+   Bayt gelene kadar arayüz "Dosya henüz indirilmedi" gösterir, indirme uçları 409 döner.
+4. Yazıya çevirme yalnızca sesi **kaydeden** cihazda kuyruğa girer; senkronlanan `status=done` transkript yeniden çalıştırılmaz,
+   sesi bu cihazda olmayan kayıt atlanır.
+
 ## 8. Test vektörleri
 İmza (`key=00`×32): `GET /sync/v1/changes?since=0`, ts `1700000000`, boş gövde →
 `384ec232e42fa8013c047d061afc107c5fc335beeb3153e8a48c0c0c31415b67`

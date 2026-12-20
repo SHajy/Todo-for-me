@@ -11,7 +11,7 @@ from apps.sync import apply as apply_mod
 from apps.sync import tracking, wire
 from apps.sync.models import Device
 
-DUMP_APPS = {"projects", "labels", "tasks", "filters", "notes", "reminders", "calendars", "sync"}
+DUMP_APPS = {"meetings", "projects", "labels", "tasks", "filters", "notes", "reminders", "calendars", "sync"}
 
 
 class _FullPrecision(DjangoJSONEncoder):

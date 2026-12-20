@@ -396,6 +396,9 @@ msgstr "Добавить в заметки"
 msgid "Daha önce eklendi"
 msgstr "Уже добавлено"
 
+msgid "Ses dosyası henüz indirilmedi"
+msgstr "Аудиофайл ещё не загружен"
+
 msgid "Yazıya çevir"
 msgstr "Расшифровать"
 
@@ -533,6 +536,9 @@ msgstr "Выбрать файлы"
 
 msgid "Yükle"
 msgstr "Загрузить"
+
+msgid "Dosya henüz indirilmedi"
+msgstr "Файл ещё не загружен"
 
 msgid "Henüz dosya yok"
 msgstr "Файлов пока нет"
@@ -1569,6 +1575,9 @@ msgstr "Не удалось поставить в очередь; повтори
 msgid "Yazıya çevirme zaten sürüyor"
 msgstr "Расшифровка уже идёт"
 
+msgid "Ses dosyası bu cihaza henüz indirilmedi"
+msgstr "Аудиофайл ещё не загружен на это устройство"
+
 msgid "Ses dosyası yazıya çevrilemedi; yeniden deneyebilirsiniz."
 msgstr "Не удалось расшифровать аудио; можно повторить."
 
@@ -1592,6 +1601,9 @@ msgstr "Напоминание установлено"
 
 msgid "%(n)d dosya eklendi"
 msgstr "Добавлено файлов: %(n)d"
+
+msgid "Dosya henüz indirilmedi; eşitleme bitince tekrar deneyin."
+msgstr "Файл ещё не загружен; повторите после завершения синхронизации."
 
 msgid "Dosya silindi"
 msgstr "Файл удалён"

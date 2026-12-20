@@ -51,7 +51,7 @@ def _build() -> None:
             if f.name in SKIP or f.name in excl or f.primary_key:
                 continue
             if f.is_relation:
-                if f.many_to_one and label_of(f.related_model) in _cache:
+                if (f.many_to_one or f.one_to_one) and label_of(f.related_model) in _cache:
                     spec.fks[f.name] = label_of(f.related_model)
             elif f.editable or f.name == "created_at":
                 spec.scalars[f.name] = f

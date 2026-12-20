@@ -1,3 +1,5 @@
+import secrets
+
 from django.db import models
 
 from apps.core.models import SoftDeleteModel, SyncedModel, UserOwnedModel
@@ -27,12 +29,19 @@ class Meeting(SoftDeleteModel, SyncedModel, UserOwnedModel):
         indexes = [models.Index(fields=["user", "starts_at"])]
 
 
+def pending_name() -> str:
+    """Placeholder for rows made by sync before the bytes arrive (unique, never matches storage.SAFE)."""
+    return f"pending-{secrets.token_hex(16)}"
+
+
 class MeetingAttachment(SoftDeleteModel, SyncedModel, UserOwnedModel):
     KINDS = [("image", "image"), ("file", "file"), ("audio", "audio")]
+    SYNC_EXCLUDE = ("stored_name", "file_present")                    # local only; bytes = SyncBlob
 
     meeting = models.ForeignKey(Meeting, on_delete=models.CASCADE, related_name="attachments")
     original_name = models.CharField(max_length=200)                  # display only, sanitised
-    stored_name = models.CharField(max_length=64, unique=True)        # random, never user controlled
+    stored_name = models.CharField(max_length=64, unique=True, default=pending_name)
+    file_present = models.BooleanField(default=False)                 # local only
     kind = models.CharField(max_length=5, choices=KINDS)
     size = models.PositiveBigIntegerField()
     sha256 = models.CharField(max_length=64, db_index=True)

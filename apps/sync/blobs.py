@@ -21,6 +21,8 @@ from .models import SyncBlob
 
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 CHUNK = 1024 * 256
+# callbacks ``fn(user, sha | None)`` run when bytes arrived from a peer (apps materialise their local files)
+on_arrival: list = []
 NAMESPACE = uuid.UUID("6f1c2f0e-6d3a-4a53-9d0e-3a1b5c7d9e11")
 
 
@@ -72,6 +74,11 @@ def _finish(user, tmp: Path, sha: str, size: int, name: str, content_type: str) 
         return _register(user, sha, size, name, content_type)
 
 
+def notify_arrival(user, sha: str | None = None) -> None:
+    for fn in on_arrival:
+        fn(user, sha)
+
+
 def store_verified(user, sha: str, chunks, *, size_hint: int = 0) -> SyncBlob:
     """Store a streamed upload/download; raises ValueError if the bytes do not hash to ``sha``."""
     tmp = root() / f".incoming-{uuid.uuid4().hex}"
@@ -85,7 +92,9 @@ def store_verified(user, sha: str, chunks, *, size_hint: int = 0) -> SyncBlob:
         tmp.unlink(missing_ok=True)
         raise ValueError("sha256 mismatch")
     meta = SyncBlob.objects.filter(user=user, sha256=sha).first()
-    return _finish(user, tmp, sha, size, meta.name if meta else "", meta.content_type if meta else "")
+    blob = _finish(user, tmp, sha, size, meta.name if meta else "", meta.content_type if meta else "")
+    notify_arrival(user, sha)
+    return blob
 
 
 def has_bytes(sha: str) -> bool:

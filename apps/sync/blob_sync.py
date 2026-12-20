@@ -51,4 +51,5 @@ def exchange(user, transport) -> dict:
             if blobs.has_bytes(sha):
                 upload(user, transport, sha)
                 sent += 1
+    blobs.notify_arrival(user)      # also covers rows whose bytes were already here (same sha)
     return {"blobs_down": got, "blobs_up": sent}

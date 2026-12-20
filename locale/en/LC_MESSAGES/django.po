@@ -396,6 +396,9 @@ msgstr "Add to notes"
 msgid "Daha önce eklendi"
 msgstr "Added before"
 
+msgid "Ses dosyası henüz indirilmedi"
+msgstr "Audio file not downloaded yet"
+
 msgid "Yazıya çevir"
 msgstr "Transcribe"
 
@@ -533,6 +536,9 @@ msgstr "Choose files"
 
 msgid "Yükle"
 msgstr "Upload"
+
+msgid "Dosya henüz indirilmedi"
+msgstr "File not downloaded yet"
 
 msgid "Henüz dosya yok"
 msgstr "No files yet"
@@ -1569,6 +1575,9 @@ msgstr "Could not be queued; try again."
 msgid "Yazıya çevirme zaten sürüyor"
 msgstr "Transcription is already running"
 
+msgid "Ses dosyası bu cihaza henüz indirilmedi"
+msgstr "The audio file has not been downloaded to this device yet"
+
 msgid "Ses dosyası yazıya çevrilemedi; yeniden deneyebilirsiniz."
 msgstr "The audio could not be transcribed; you can try again."
 
@@ -1592,6 +1601,9 @@ msgstr "Reminder set"
 
 msgid "%(n)d dosya eklendi"
 msgstr "%(n)d file(s) added"
+
+msgid "Dosya henüz indirilmedi; eşitleme bitince tekrar deneyin."
+msgstr "File not downloaded yet; try again when sync finishes."
 
 msgid "Dosya silindi"
 msgstr "File deleted"

@@ -75,6 +75,8 @@ def retry(user, meeting_id, recording_id) -> MeetingRecording:
     stale = rec.status == "processing" and timezone.now() - rec.updated_at > STALE_PROCESSING
     if rec.status in ACTIVE and not stale:
         raise ConflictError(_("Yazıya çevirme zaten sürüyor"))
+    if not rec.attachment.file_present:
+        raise ConflictError(_("Ses dosyası bu cihaza henüz indirilmedi"))
     queue(rec)
     rec.refresh_from_db()
     return rec
@@ -87,7 +89,12 @@ def _claim(recording_id) -> bool:
 
 
 def transcribe(recording_id) -> str:
-    """Run one transcription; returns the final status. Safe to call twice (second call is a no-op)."""
+    """Run one transcription; returns the final status. Safe to call twice (second call is a no-op).
+
+    Only ever started by ``queue`` on the device that holds the audio; a transcript that arrived by sync
+    (status ``done``) is never re-run, and a recording whose audio is not on this device is skipped."""
+    if MeetingRecording.all_objects.filter(pk=recording_id, attachment__file_present=False).exists():
+        return "skipped"
     if not _claim(recording_id):
         return "skipped"
     rec = MeetingRecording.all_objects.select_related("attachment").get(pk=recording_id)

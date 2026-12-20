@@ -78,11 +78,11 @@
           <input type="file" name="file" multiple><button class="btn">{% trans "Yükle" %}</button></form></noscript>
         <div id="att-grid">
           {% if images %}<div class="mtg-thumbs">{% for a in images %}
-            <div class="mtg-thumb"><a href="{% url 'meetings:download' meeting.id a.id %}"><img src="{% url 'meetings:thumb' meeting.id a.id %}" alt="{{ a.original_name }}" loading="lazy"></a>
+            <div class="mtg-thumb">{% if a.file_present %}<a href="{% url 'meetings:download' meeting.id a.id %}"><img src="{% url 'meetings:thumb' meeting.id a.id %}" alt="{{ a.original_name }}" loading="lazy"></a>{% else %}<span class="muted small">{% trans "Dosya henüz indirilmedi" %}</span>{% endif %}
               <span title="{{ a.original_name }}">{{ a.original_name }}</span>
               <form method="post" action="{% url 'meetings:file_delete' meeting.id a.id %}" data-once>{% csrf_token %}<button class="btn btn-sm btn-danger-ghost">{% trans "Sil" %}</button></form></div>{% endfor %}</div>{% endif %}
-          {% for a in files %}<div class="mtg-row"><a class="mtg-row-main" href="{% url 'meetings:download' meeting.id a.id %}"><strong>{{ a.original_name }}</strong>
-            <span class="muted small">{{ a.size|filesizeformat }}</span></a>
+          {% for a in files %}<div class="mtg-row"><{% if a.file_present %}a class="mtg-row-main" href="{% url 'meetings:download' meeting.id a.id %}"{% else %}span class="mtg-row-main"{% endif %}><strong>{{ a.original_name }}</strong>
+            <span class="muted small">{{ a.size|filesizeformat }}{% if not a.file_present %} · {% trans "Dosya henüz indirilmedi" %}{% endif %}</span></{% if a.file_present %}a{% else %}span{% endif %}>
             <form method="post" action="{% url 'meetings:file_delete' meeting.id a.id %}" data-once>{% csrf_token %}<button class="btn btn-sm btn-danger-ghost">{% trans "Sil" %}</button></form></div>{% endfor %}
           {% if not images and not files %}<p class="muted">{% trans "Henüz dosya yok" %}</p>{% endif %}
         </div>
