@@ -105,11 +105,13 @@ def _apply_record(user, spec, rec: dict, remote: str) -> str:  # noqa: C901
     if not inc_v:
         raise Reject("no fields")
     row = spec.manager.filter(uuid=u).first()
+    aliased = False
     if row is None:
         other = _find_natural(spec, user, inc_v)
         if other is not None:                     # same natural key created on two devices -> one record
             SyncAlias.objects.get_or_create(model=spec.label, alias=u, defaults={"uuid": other.uuid})
             row, u = other, other.uuid
+            aliased = True  # peer must learn our uuid: keep source empty so the record is re-sent
     if row is not None and row.user_id != user.id:
         raise Reject("foreign owner")
     meta = SyncMeta.objects.filter(model=spec.label, uuid=u).first()
@@ -171,7 +173,7 @@ def _apply_record(user, spec, rec: dict, remote: str) -> str:  # noqa: C901
     meta = meta or SyncMeta(model=spec.label, uuid=u, user=user)
     meta.field_times, meta.origins, meta.snapshot = times, origins, snap
     meta.tombstone_at, meta.tombstone_origin = "", ""
-    meta.source, meta.sync_version = (remote if same else ""), version
+    meta.source, meta.sync_version = (remote if same and not aliased else ""), version
     meta.save()
     return APPLIED
 

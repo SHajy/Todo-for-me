@@ -40,6 +40,7 @@ class Peer(models.Model):
     last_pushed_version = models.PositiveBigIntegerField(default=0)  # our counter already delivered
     last_sync_at = models.DateTimeField(null=True, blank=True)
     last_error = models.CharField(max_length=300, blank=True)
+    clock_skew_s = models.IntegerField(null=True, blank=True)       # peer clock minus ours, seconds
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

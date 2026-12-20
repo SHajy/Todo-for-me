@@ -963,6 +963,9 @@ msgstr "Last sync"
 msgid "Henüz senkronlanmadı"
 msgstr "Not synced yet"
 
+msgid "Cihaz saatleri uyumsuz: saatleri otomatik ayara alın."
+msgstr "Device clocks differ: turn on automatic time."
+
 msgid "Eşleşmeyi kaldır"
 msgstr "Unpair"
 

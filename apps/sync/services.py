@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import secrets
+import time
 
 import requests
 from django.db import transaction
@@ -63,6 +64,19 @@ def _push(peer: Peer, tr) -> int:
             return sent
 
 
+def _measure_skew(peer: Peer) -> None:
+    """Record peer clock offset; last-writer-wins merge relies on roughly aligned clocks."""
+    try:
+        t0 = time.time()
+        r = requests.get(peer.base_url.rstrip("/") + "/sync/v1/hello", timeout=auth_timeout())
+        t1 = time.time()
+        now = float(r.json()["now"])
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return
+    skew = int(round(now - (t0 + t1) / 2))
+    Peer.objects.filter(pk=peer.pk).update(clock_skew_s=skew)
+
+
 def sync_with_peer(peer: Peer, transport=None) -> dict:
     """Pull, push, then exchange blob bytes. Never raises for network trouble: see result['error']."""
     tr = transport or HttpTransport(peer)
@@ -70,6 +84,8 @@ def sync_with_peer(peer: Peer, transport=None) -> dict:
     try:
         if not peer.base_url and transport is None:
             raise SyncError("peer has no address")
+        if transport is None:
+            _measure_skew(peer)
         tracking.reconcile(peer.user)
         result["pulled"] = _pull(peer, tr)
         result["pushed"] = _push(peer, tr)

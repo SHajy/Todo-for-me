@@ -26,7 +26,8 @@ def _err(msg: str, status: int = 400):
 @require_http_methods(["GET"])
 def hello(request):
     d = Device.get()
-    return JsonResponse({"v": VERSION, "device_id": str(d.device_id), "name": d.name})
+    return JsonResponse({"v": VERSION, "device_id": str(d.device_id), "name": d.name,
+                         "now": time.time()})
 
 
 @csrf_exempt

@@ -963,6 +963,9 @@ msgstr "Последняя синхронизация"
 msgid "Henüz senkronlanmadı"
 msgstr "Ещё не синхронизировано"
 
+msgid "Cihaz saatleri uyumsuz: saatleri otomatik ayara alın."
+msgstr "Часы устройств расходятся: включите автоматическую установку времени."
+
 msgid "Eşleşmeyi kaldır"
 msgstr "Разорвать сопряжение"
 

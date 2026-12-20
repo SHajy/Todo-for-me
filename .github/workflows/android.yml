@@ -26,8 +26,31 @@ jobs:
           python scripts/i18n.py check
           python scripts/i18n.py compile
           git diff --exit-code -- static/js locale
+      - name: Android sync vectors and schema match Django
+        run: python tools/crosscheck_sync_vectors.py
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.test
+      - name: Android string parity (tr/en/ru)
+        run: python tools/check_android_strings.py
+
+  android-core-tests:
+    # Pure-JVM domain (parser, recurrence, filters, merge, HMAC): no Android SDK needed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Core unit tests
+        working-directory: android
+        run: gradle --no-daemon :core:test
 
   android-debug-apk:
+    needs: android-core-tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,10 +61,10 @@ jobs:
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.10.2"
       - name: Build debug APK
         working-directory: android
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon :core:test :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: todo-debug-apk

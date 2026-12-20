@@ -14,7 +14,7 @@ def _keys(folder):
 
 def test_android_strings_complete_in_tr_en_ru():
     base = _keys("values")
-    for folder in ("values-en", "values-tr", "values-ru"):
+    for folder in ("values-en", "values-ru"):
         other = _keys(folder)
         assert set(other) == set(base), folder
         assert all(v.strip() for v in other.values())
