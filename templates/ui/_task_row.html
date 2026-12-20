@@ -1,0 +1,32 @@
+{% load i18n ui_extras %}
+<li class="task{% if task.status == 'done' %} is-done{% endif %}" id="task-{{ task.id }}" data-task-id="{{ task.id }}"
+    data-due="{{ task.due_date|date:'Y-m-d' }}" {% if not in_trash %}data-swipe{% endif %}>
+  <div class="swipe-bg swipe-done" aria-hidden="true">{% ic "check" %}<span>{% trans "Tamamla" %}</span></div>
+  <div class="swipe-bg swipe-snooze" aria-hidden="true"><span>{% trans "Yarına" %}</span>{% ic "moon-snooze" %}</div>
+  <div class="task-fg">
+    {% if in_trash %}
+      <button type="button" class="btn btn-sm" data-action="restore" data-id="{{ task.id }}">{% ic "undo" %}<span>{% trans "Geri yükle" %}</span></button>
+    {% else %}
+      <button type="button" class="check p{{ task.priority }}" data-action="complete" data-id="{{ task.id }}"
+              role="checkbox" aria-checked="{% if task.status == 'done' %}true{% else %}false{% endif %}"
+              aria-label="{% trans 'Tamamla' %}: {{ task.title }}"><span class="check-box">{% ic "check" %}</span></button>
+    {% endif %}
+    <a class="task-main" href="{% url 'ui:task_page' task.id %}" hx-get="{% url 'ui:task_detail' task.id %}"
+       hx-target="#detail-panel" hx-swap="innerHTML" data-open-detail>
+      <span class="task-title">{{ task.title }}</span>
+      <span class="task-meta">
+        {% if task.due_date %}<span class="meta due{% if task|is_overdue:today %} is-late{% elif task.due_date == today %} is-today{% endif %}">{% ic "calendar" %}{{ task|due_text:today }}</span>{% endif %}
+        {% if task.recurrence_text or task.recurrence %}<span class="meta">{% ic "repeat" %}{{ task.recurrence_text }}</span>{% endif %}
+        {% if task.estimate_min %}<span class="meta">{% ic "clock" %}{{ task.estimate_min|minutes_text }}</span>{% endif %}
+        {% if task.project and not hide_project %}<span class="meta"><i class="dot dot-sm" style="background:{{ task.project.color|safe_color }}"></i>{{ task.project.name }}</span>{% endif %}
+        {% for l in task.labels.all %}<span class="meta tag" style="--tag:{{ l.color|safe_color:'#14b8a6' }}">@{{ l.name }}</span>{% endfor %}
+      </span>
+    </a>
+    {% if not in_trash %}
+    <span class="task-tools">
+      <button type="button" class="icon-btn icon-btn-sm" data-action="snooze" data-id="{{ task.id }}" aria-label="{% trans 'Yarına ertele' %}">{% ic "moon-snooze" %}</button>
+      <button type="button" class="icon-btn icon-btn-sm" data-action="delete" data-id="{{ task.id }}" aria-label="{% trans 'Sil' %}">{% ic "trash" %}</button>
+    </span>
+    {% endif %}
+  </div>
+</li>

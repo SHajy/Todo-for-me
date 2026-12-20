@@ -1,0 +1,31 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <div class="page-tools">
+    <span class="muted small"><i class="dot" style="background:{{ project.color|safe_color }}"></i> {{ project.name }}</span>
+    <div class="seg" role="group" aria-label="{% trans 'Görünüm' %}">
+      <a class="seg-btn{% if mode == 'list' %} is-on{% endif %}" href="?gorunum=list" aria-current="{% if mode == 'list' %}true{% else %}false{% endif %}">{% ic "list" %}<span>{% trans "Liste" %}</span></a>
+      <a class="seg-btn{% if mode == 'board' %} is-on{% endif %}" href="?gorunum=board" aria-current="{% if mode == 'board' %}true{% else %}false{% endif %}">{% ic "columns" %}<span>{% trans "Pano" %}</span></a>
+    </div>
+    <form method="post" action="{% url 'ui:project_view' project.id %}" class="inline">{% csrf_token %}
+      <input type="hidden" name="view" value="{{ mode }}"><button class="btn btn-sm">{% trans "Varsayılan yap" %}</button></form>
+  </div>
+  {% if empty %}{% include "ui/_empty.html" with kind=empty %}{% endif %}
+  {% if mode == "board" %}
+  <div class="board" data-dnd-group="board">
+    {% for g in groups %}{% if g.title or g.tasks %}
+    <section class="board-col" data-drop data-drop-action="board" data-drop-field="section_id" data-drop-value="{{ g.section_id }}" data-drop-label="{{ g.title|default:_('Bölümsüz') }}" aria-label="{{ g.title|default:_('Bölümsüz') }}">
+      <header class="group-head"><h2>{{ g.title|default:_("Bölümsüz") }} <span class="group-count">{{ g.tasks|length }}</span></h2></header>
+      <ul class="tasks tasks-cards" data-drop-list>
+        {% for task in g.tasks %}{% include "ui/_card.html" %}{% endfor %}
+      </ul>
+    </section>{% endif %}{% endfor %}
+  </div>
+  {% else %}
+    {% for g in groups %}{% if g.tasks %}
+    <section class="group">{% if g.title %}<header class="group-head"><h2>{{ g.title }} <span class="group-count">{{ g.tasks|length }}</span></h2></header>{% endif %}
+      <ul class="tasks" data-task-list>{% for task in g.tasks %}{% include "ui/_task_row.html" with hide_project=True %}{% endfor %}</ul></section>
+    {% endif %}{% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}"{% if request.COOKIES.theme == "dark" or request.COOKIES.theme == "light" %} data-theme="{{ request.COOKIES.theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="htmx-config" content='{"allowEval":false,"defaultSwapStyle":"innerHTML","historyCacheSize":0}'>
+  <title>{% block title %}Todo{% endblock %} · Todo</title>
+  <link rel="manifest" href="{% url 'ui:manifest' %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'icons/icon.svg' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/geist-sans-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' data-sw="{% url 'ui:sw' %}" data-static="{% static '' %}">
+  {% include "ui/_icons.html" %}
+  {% block body %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page" id="page-list">
+  {% if filter_obj %}<p class="filter-query"><code>{{ filter_obj.query }}</code></p>{% endif %}
+  {% if filter_error %}<p class="form-error" role="alert">{{ filter_error }}</p>{% endif %}
+  {% if empty %}{% include "ui/_empty.html" with kind=empty %}{% endif %}
+  {% for g in groups %}
+    {% if g.tasks or g.date and not empty %}
+    <section class="group{% if g.tone %} tone-{{ g.tone }}{% endif %}">
+      {% if g.title or g.date %}
+      <header class="group-head"><h2>{% if g.date %}{{ g.date|date:"l, j F" }}{% else %}{{ g.title }}{% endif %}
+        <span class="group-count">{{ g.tasks|length }}</span></h2>
+        {% if g.move_all %}<button type="button" class="btn btn-sm" data-move-all="{% for t in g.tasks %}{{ t.id }}{% if not forloop.last %},{% endif %}{% endfor %}">{% trans "Hepsini bugüne taşı" %}</button>{% endif %}
+      </header>{% endif %}
+      {% if g.tasks %}<ul class="tasks" data-task-list>{% for task in g.tasks %}{% include "ui/_task_row.html" %}{% endfor %}</ul>
+      {% else %}<p class="muted small group-empty">{% trans "Görev yok" %}</p>{% endif %}
+    </section>
+    {% endif %}
+  {% endfor %}
+  {% if in_trash %}{% endif %}
+</div>
+{% endblock %}

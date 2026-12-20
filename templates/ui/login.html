@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n ui_extras %}
+{% block title %}{% trans "Giriş" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block body %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="brand-mark">{% ic "check" %}</span><span>Todo</span></div>
+    <h1 class="auth-title">{% trans "Tekrar hoş geldiniz" %}</h1>
+    <p class="auth-sub">{% trans "Görevlerinize devam etmek için giriş yapın." %}</p>
+    <form method="post" class="stack" novalidate>
+      {% csrf_token %}
+      {% if form.errors %}<p class="form-error" role="alert">{% trans "Kullanıcı adı veya parola hatalı." %}</p>{% endif %}
+      <label class="field"><span>{% trans "Kullanıcı adı" %}</span>
+        <input class="input" type="text" name="username" autocomplete="username" autofocus required></label>
+      <label class="field"><span>{% trans "Parola" %}</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary btn-lg" type="submit">{% trans "Giriş yap" %}</button>
+    </form>
+    <form method="post" action="{% url 'ui:set_language' %}" class="lang-row" aria-label="{% trans 'Dil' %}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+      <button class="chip-btn{% if LANGUAGE_CODE == 'tr' %} is-on{% endif %}" name="language" value="tr">Türkçe</button>
+      <button class="chip-btn{% if LANGUAGE_CODE == 'en' %} is-on{% endif %}" name="language" value="en">English</button>
+      <button class="chip-btn{% if LANGUAGE_CODE == 'ru' %} is-on{% endif %}" name="language" value="ru">Русский</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

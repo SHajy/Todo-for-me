@@ -1,0 +1,595 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "sürüklenebilir görev"
+msgstr "draggable task"
+
+msgid "Kapat"
+msgstr "Close"
+
+msgid "Gelen Kutusu"
+msgstr "Inbox"
+
+msgid "Başlık"
+msgstr "Title"
+
+msgid "Açıklama"
+msgstr "Description"
+
+msgid "Tarih"
+msgstr "Date"
+
+msgid "Saat"
+msgstr "Time"
+
+msgid "Öncelik"
+msgstr "Priority"
+
+msgid "Tahmini süre (dk)"
+msgstr "Estimated time (min)"
+
+msgid "Proje"
+msgstr "Project"
+
+msgid "Etiketler"
+msgstr "Labels"
+
+msgid "Kontrol listesi"
+msgstr "Checklist"
+
+msgid "Odak süresi"
+msgstr "Focus time"
+
+msgid "sn"
+msgstr "s"
+
+msgid "Kaydet"
+msgstr "Save"
+
+msgid "Odaklan"
+msgstr "Focus"
+
+msgid "Günüme ekle"
+msgstr "Add to My Day"
+
+msgid "Sil"
+msgstr "Delete"
+
+msgid "Ayrıntıları görmek için bir görev seçin."
+msgstr "Select a task to see its details."
+
+msgid "j / k ile gezin, Enter ile açın."
+msgstr "Use j / k to move, Enter to open."
+
+msgid "Hızlı ekle"
+msgstr "Quick add"
+
+msgid "örn. yarın 15:00 rapor yaz #İş @acil !1"
+msgstr "e.g. write report tomorrow 15:00 #Work @urgent !1"
+
+msgid "Sesle ekle"
+msgstr "Add by voice"
+
+msgid "Tarih, saat, #proje, @etiket, !öncelik ve tekrar yazabilirsiniz. Enter ile ekleyin."
+msgstr "You can type a date, time, #project, @label, !priority and repeat. Press Enter to add."
+
+msgid "Vazgeç"
+msgstr "Cancel"
+
+msgid "Ekle"
+msgstr "Add"
+
+msgid "Komut paleti"
+msgstr "Command palette"
+
+msgid "Bir komut yazın veya görev arayın…"
+msgstr "Type a command or search tasks…"
+
+msgid "Sonuçlar"
+msgstr "Results"
+
+msgid "Klavye kısayolları"
+msgstr "Keyboard shortcuts"
+
+msgid "sonra"
+msgstr "then"
+
+msgid "Yeni proje"
+msgstr "New project"
+
+msgid "Ad"
+msgstr "Name"
+
+msgid "Renk"
+msgstr "Color"
+
+msgid "Oluştur"
+msgstr "Create"
+
+msgid "Yeni etiket"
+msgstr "New label"
+
+msgid "Gelen kutusu boş"
+msgstr "Your inbox is empty"
+
+msgid "Bugün için görev yok"
+msgstr "No tasks for today"
+
+msgid "Önümüzdeki 7 gün boş"
+msgstr "The next 7 days are clear"
+
+msgid "Çöp kutusu boş"
+msgstr "Trash is empty"
+
+msgid "Eşleşen görev bulunamadı"
+msgstr "No matching tasks found"
+
+msgid "Bu filtreyle eşleşen görev yok"
+msgstr "No tasks match this filter"
+
+msgid "Burada henüz görev yok"
+msgstr "No tasks here yet"
+
+msgid "Sildiğiniz görevler burada durur ve geri yüklenebilir."
+msgstr "Deleted tasks stay here and can be restored."
+
+msgid "Başka bir sözcük deneyin."
+msgstr "Try a different word."
+
+msgid "q tuşuna basın veya + düğmesine dokunarak ilk görevinizi ekleyin."
+msgstr "Press q or tap + to add your first task."
+
+msgid "Görev ekle"
+msgstr "Add task"
+
+msgid "Bugün"
+msgstr "Today"
+
+msgid "Yaklaşan"
+msgstr "Upcoming"
+
+msgid "Matris"
+msgstr "Matrix"
+
+msgid "Takvim"
+msgstr "Calendar"
+
+msgid "Pano"
+msgstr "Dashboard"
+
+msgid "Odak"
+msgstr "Focus"
+
+msgid "Projeler"
+msgstr "Projects"
+
+msgid "Henüz proje yok"
+msgstr "No projects yet"
+
+msgid "Henüz etiket yok"
+msgstr "No labels yet"
+
+msgid "Filtreler"
+msgstr "Filters"
+
+msgid "Filtreleri yönet"
+msgstr "Manage filters"
+
+msgid "Kayıtlı filtre yok"
+msgstr "No saved filters"
+
+msgid "Çöp"
+msgstr "Trash"
+
+msgid "Kısayollar"
+msgstr "Shortcuts"
+
+msgid "Dil"
+msgstr "Language"
+
+msgid "Çıkış yap"
+msgstr "Sign out"
+
+msgid "Tamamla"
+msgstr "Complete"
+
+msgid "Yarına"
+msgstr "Tomorrow"
+
+msgid "Geri yükle"
+msgstr "Restore"
+
+msgid "Yarına ertele"
+msgstr "Snooze to tomorrow"
+
+msgid "Önceki"
+msgstr "Previous"
+
+msgid "Sonraki"
+msgstr "Next"
+
+msgid "Görünüm"
+msgstr "View"
+
+msgid "Ay"
+msgstr "Month"
+
+msgid "Hafta"
+msgstr "Week"
+
+msgid "Son 7 günde tamamlanan"
+msgstr "Completed in the last 7 days"
+
+msgid "Açık görev"
+msgstr "Open tasks"
+
+msgid "Gecikmiş"
+msgstr "Overdue"
+
+msgid "Toplam odak"
+msgstr "Total focus"
+
+msgid "Haftalık tamamlama"
+msgstr "Weekly completion"
+
+msgid "Yeni filtre"
+msgstr "New filter"
+
+msgid "Sorgu"
+msgstr "Query"
+
+msgid "Örnek: p1 & bugün, gecikmiş | @acil, #İş & !p4"
+msgstr "Examples: p1 & today, overdue | @urgent, #Work & !p4"
+
+msgid "Serbest odak seansı"
+msgstr "Free focus session"
+
+msgid "Kalan süre"
+msgstr "Time left"
+
+msgid "Duraklat"
+msgstr "Pause"
+
+msgid "Başlat"
+msgstr "Start"
+
+msgid "Sıfırla"
+msgstr "Reset"
+
+msgid "Atla"
+msgstr "Skip"
+
+msgid "25 dk odak, 5 dk mola. Odak süresi göreve kaydedilir."
+msgstr "25 min focus, 5 min break. Focus time is saved to the task."
+
+msgid "Süre kaydı için bir görev seçin."
+msgstr "Pick a task to record the time."
+
+msgid "Bir görev seçin"
+msgstr "Pick a task"
+
+msgid "Hepsini bugüne taşı"
+msgstr "Move all to today"
+
+msgid "Görev yok"
+msgstr "No tasks"
+
+msgid "Giriş"
+msgstr "Sign in"
+
+msgid "Tekrar hoş geldiniz"
+msgstr "Welcome back"
+
+msgid "Görevlerinize devam etmek için giriş yapın."
+msgstr "Sign in to continue with your tasks."
+
+msgid "Kullanıcı adı veya parola hatalı."
+msgstr "Incorrect username or password."
+
+msgid "Kullanıcı adı"
+msgstr "Username"
+
+msgid "Parola"
+msgstr "Password"
+
+msgid "Giriş yap"
+msgstr "Sign in"
+
+msgid "Kartı başka bir bölgeye sürükleyin: önceliği değişir. Klavye: karta odaklanın, Boşluk ile alın, ok tuşlarıyla hedefi seçin, Enter ile bırakın."
+msgstr "Drag a card to another quadrant to change its priority. Keyboard: focus a card, press Space to pick it up, arrow keys to choose the target, Enter to drop."
+
+msgid "Acil"
+msgstr "Urgent"
+
+msgid "Acil değil"
+msgstr "Not urgent"
+
+msgid "Buraya sürükleyin"
+msgstr "Drag here"
+
+msgid "Çevrimdışı"
+msgstr "Offline"
+
+msgid "Çevrimdışısınız"
+msgstr "You are offline"
+
+msgid "Sunucuya ulaşılamıyor. Hızlı eklediğiniz görevler cihazda saklanır ve bağlantı gelince gönderilir."
+msgstr "The server is unreachable. Tasks you quick-add are kept on this device and sent when you are back online."
+
+msgid "Yeniden dene"
+msgstr "Try again"
+
+msgid "Liste"
+msgstr "List"
+
+msgid "Varsayılan yap"
+msgstr "Make default"
+
+msgid "Bölümsüz"
+msgstr "No section"
+
+msgid "Görevlerde ara"
+msgstr "Search tasks"
+
+msgid "Başlık, açıklama veya etiket…"
+msgstr "Title, description or label…"
+
+msgid "Aramak için yazmaya başlayın. Türkçe karakterler (ı/i, ş/s) farkı gözetilmeden aranır."
+msgstr "Start typing to search. Accents and Turkish letters (ı/i, ş/s) are matched loosely."
+
+msgid "İçeriğe geç"
+msgstr "Skip to content"
+
+msgid "Ana gezinme"
+msgstr "Main navigation"
+
+msgid "Menüyü aç"
+msgstr "Open menu"
+
+msgid "Görevlerde ara…"
+msgstr "Search tasks…"
+
+msgid "Ara"
+msgstr "Search"
+
+msgid "Temayı değiştir"
+msgstr "Toggle theme"
+
+msgid "Görev ayrıntısı"
+msgstr "Task details"
+
+msgid "Alt gezinme"
+msgstr "Bottom navigation"
+
+msgid "Diğer"
+msgstr "More"
+
+msgid "Menü"
+msgstr "Menu"
+
+msgid "Genel"
+msgstr "General"
+
+msgid "Gezinme"
+msgstr "Navigation"
+
+msgid "Görev"
+msgstr "Task"
+
+msgid "Kısayolları göster"
+msgstr "Show shortcuts"
+
+msgid "Kapat / seçimi kaldır"
+msgstr "Close / clear selection"
+
+msgid "Bugün'e git"
+msgstr "Go to Today"
+
+msgid "Gelen Kutusu'na git"
+msgstr "Go to Inbox"
+
+msgid "Yaklaşan'a git"
+msgstr "Go to Upcoming"
+
+msgid "Matris'e git"
+msgstr "Go to Matrix"
+
+msgid "Takvim'e git"
+msgstr "Go to Calendar"
+
+msgid "Sonraki görev"
+msgstr "Next task"
+
+msgid "Önceki görev"
+msgstr "Previous task"
+
+msgid "Düzenle"
+msgstr "Edit"
+
+msgid "Ayrıntıyı aç"
+msgstr "Open details"
+
+msgid "Hızlı ekle: q tuşuna basın ve «yarın 15:00 rapor yaz #İş !1» yazın"
+msgstr "Quick add: press q and type «tomorrow 15:00 write report #Work !1»"
+
+msgid "Bu görevi tamamlamak için sola/sağa kaydırın veya x tuşuna basın"
+msgstr "Swipe right to complete or left to snooze this task, or press x"
+
+msgid "Ctrl+K ile komut paletini, ? ile tüm kısayolları açın"
+msgstr "Open the command palette with Ctrl+K and all shortcuts with ?"
+
+msgid "Git: %(page)s"
+msgstr "Go to: %(page)s"
+
+msgid "Geri al"
+msgstr "Undo"
+
+msgid "Çevrimdışı kaydedildi, bağlantı gelince eklenecek"
+msgstr "Saved offline, it will be added when you reconnect"
+
+msgid "Bekleyen görevler eklendi"
+msgstr "Pending tasks were added"
+
+msgid "Bu tarayıcı sesli girişi desteklemiyor"
+msgstr "This browser does not support voice input"
+
+msgid "Dinleniyor…"
+msgstr "Listening…"
+
+msgid "Bir şey ters gitti"
+msgstr "Something went wrong"
+
+msgid "Sonuç yok"
+msgstr "No results"
+
+msgid "Bir şey yazın"
+msgstr "Type something"
+
+msgid "%(item)s seçildi. Hedefi ok tuşlarıyla seçin, Enter ile bırakın, Esc ile vazgeçin."
+msgstr "%(item)s picked up. Choose a target with the arrow keys, Enter to drop, Esc to cancel."
+
+msgid "Hedef: %(target)s"
+msgstr "Target: %(target)s"
+
+msgid "%(item)s taşındı: %(target)s"
+msgstr "%(item)s moved to %(target)s"
+
+msgid "Taşıma iptal edildi"
+msgstr "Move cancelled"
+
+msgid "Mola"
+msgstr "Break"
+
+msgid "Seans tamamlandı"
+msgstr "Session complete"
+
+msgid "Odak süresi kaydedildi"
+msgstr "Focus time saved"
+
+msgid "Görev tamamlandı"
+msgstr "Task completed"
+
+msgid "Yarına ertelendi"
+msgstr "Snoozed to tomorrow"
+
+msgid "Koyu tema"
+msgstr "Dark theme"
+
+msgid "Açık tema"
+msgstr "Light theme"
+
+msgid "Görevler bugüne taşındı"
+msgstr "Tasks moved to today"
+
+msgid "Tekrar çevrimiçisiniz"
+msgstr "You are back online"
+
+msgid "Yarın"
+msgstr "Tomorrow"
+
+msgid "Dün"
+msgstr "Yesterday"
+
+msgid "P1 Acil"
+msgstr "P1 Urgent"
+
+msgid "P2 Yüksek"
+msgstr "P2 High"
+
+msgid "P3 Orta"
+msgstr "P3 Medium"
+
+msgid "P4 Yok"
+msgstr "P4 None"
+
+msgid "%(n)s sa"
+msgstr "%(n)s h"
+
+msgid "%(n)s dk"
+msgstr "%(n)s min"
+
+msgid "Görev bulunamadı"
+msgstr "Task not found"
+
+msgid "Görev zaten güncellenmiş"
+msgstr "The task was already updated"
+
+msgid "Geçersiz istek"
+msgstr "Invalid request"
+
+msgid "Görev yeniden açıldı"
+msgstr "Task reopened"
+
+msgid "Görev silindi"
+msgstr "Task deleted"
+
+msgid "Görev geri yüklendi"
+msgstr "Task restored"
+
+msgid "Tarih güncellendi"
+msgstr "Date updated"
+
+msgid "Günüme eklendi"
+msgstr "Added to My Day"
+
+msgid "Görev taşındı"
+msgstr "Task moved"
+
+msgid "Bilinmeyen işlem"
+msgstr "Unknown action"
+
+msgid "Başlık boş olamaz"
+msgstr "Title cannot be empty"
+
+msgid "Kaydedildi"
+msgstr "Saved"
+
+msgid "Görev eklendi"
+msgstr "Task added"
+
+msgid "Bu görev zaten eklenmiş"
+msgstr "This task was already added"
+
+msgid "Proje oluşturuldu"
+msgstr "Project created"
+
+msgid "Görünüm kaydedildi"
+msgstr "View saved"
+
+msgid "Proje silindi"
+msgstr "Project deleted"
+
+msgid "Etiket oluşturuldu"
+msgstr "Label created"
+
+msgid "Filtre kaydedildi"
+msgstr "Filter saved"
+
+msgid "Filtre silindi"
+msgstr "Filter deleted"
+
+msgid "Hemen yap"
+msgstr "Do now"
+
+msgid "Acil ve önemli"
+msgstr "Urgent and important"
+
+msgid "Planla"
+msgstr "Schedule"
+
+msgid "Önemli, acil değil"
+msgstr "Important, not urgent"
+
+msgid "Devret"
+msgstr "Delegate"
+
+msgid "Acil, önemli değil"
+msgstr "Urgent, not important"
+
+msgid "Ele"
+msgstr "Eliminate"
+
+msgid "Ne acil ne önemli"
+msgstr "Neither urgent nor important"

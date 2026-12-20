@@ -1,0 +1,64 @@
+{% load i18n ui_extras %}
+{# Quick add #}
+<dialog id="quickadd-dialog" class="dlg dlg-sheet" aria-labelledby="qa-title">
+  <form id="quickadd-form" method="post" action="{% url 'ui:quick_add' %}" autocomplete="off">
+    <div class="dlg-head"><h2 id="qa-title">{% trans "Hızlı ekle" %}</h2>
+      <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="{% trans 'Kapat' %}">{% ic "x" %}</button></div>
+    <div class="qa-input">
+      <input id="qa-text" name="text" type="text" class="input input-lg" required maxlength="500"
+             placeholder="{% trans 'örn. yarın 15:00 rapor yaz #İş @acil !1' %}" aria-describedby="qa-preview qa-hint" enterkeyhint="done">
+      <button type="button" id="qa-voice" class="icon-btn" hidden aria-label="{% trans 'Sesle ekle' %}" aria-pressed="false">{% ic "mic" %}</button>
+    </div>
+    <input type="hidden" name="client_id" id="qa-client-id">
+    <div id="qa-preview" class="qa-preview" aria-live="polite" hx-get="{% url 'ui:quick_preview' %}"
+         hx-trigger="input from:#qa-text delay:120ms" hx-include="#qa-text" hx-swap="innerHTML"></div>
+    <p id="qa-hint" class="muted small">{% trans "Tarih, saat, #proje, @etiket, !öncelik ve tekrar yazabilirsiniz. Enter ile ekleyin." %}</p>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog>{% trans "Vazgeç" %}</button>
+      <button type="submit" class="btn btn-primary">{% trans "Ekle" %}</button>
+    </div>
+  </form>
+</dialog>
+
+{# Command palette #}
+<dialog id="palette-dialog" class="dlg dlg-palette" aria-label="{% trans 'Komut paleti' %}">
+  <div class="pal-box">
+    <input id="pal-input" class="input input-lg" type="text" role="combobox" aria-expanded="true"
+           aria-controls="pal-list" aria-autocomplete="list" aria-activedescendant=""
+           placeholder="{% trans 'Bir komut yazın veya görev arayın…' %}" autocomplete="off">
+    <ul id="pal-list" role="listbox" class="pal-list" aria-label="{% trans 'Sonuçlar' %}"></ul>
+  </div>
+</dialog>
+
+{# Shortcut help #}
+<dialog id="help-dialog" class="dlg" aria-labelledby="help-title">
+  <div class="dlg-head"><h2 id="help-title">{% trans "Klavye kısayolları" %}</h2>
+    <button type="button" class="icon-btn icon-btn-sm" data-close-dialog aria-label="{% trans 'Kapat' %}">{% ic "x" %}</button></div>
+  <div class="help-grid">
+    {% for group, items in shortcut_groups %}
+    <section><h3>{{ group }}</h3>
+      <dl>{% for s in items %}<div><dt>{{ s.label }}</dt>
+        <dd>{% for k in s.keys %}<kbd>{{ k }}</kbd>{% if not forloop.last %}<span class="then">{% trans "sonra" %}</span>{% endif %}{% endfor %}</dd></div>{% endfor %}</dl>
+    </section>{% endfor %}
+  </div>
+</dialog>
+
+{# Create project / label #}
+<dialog id="project-dialog" class="dlg dlg-sm" aria-labelledby="pd-title">
+  <form method="post" action="{% url 'ui:project_create' %}">{% csrf_token %}
+    <div class="dlg-head"><h2 id="pd-title">{% trans "Yeni proje" %}</h2></div>
+    <label class="field"><span>{% trans "Ad" %}</span><input class="input" name="name" required maxlength="120"></label>
+    <label class="field"><span>{% trans "Renk" %}</span><input class="input color" type="color" name="color" value="#6366f1"></label>
+    <div class="dlg-foot"><button type="button" class="btn" data-close-dialog>{% trans "Vazgeç" %}</button>
+      <button class="btn btn-primary">{% trans "Oluştur" %}</button></div>
+  </form>
+</dialog>
+<dialog id="label-dialog" class="dlg dlg-sm" aria-labelledby="ld-title">
+  <form method="post" action="{% url 'ui:label_create' %}">{% csrf_token %}
+    <div class="dlg-head"><h2 id="ld-title">{% trans "Yeni etiket" %}</h2></div>
+    <label class="field"><span>{% trans "Ad" %}</span><input class="input" name="name" required maxlength="60"></label>
+    <label class="field"><span>{% trans "Renk" %}</span><input class="input color" type="color" name="color" value="#14b8a6"></label>
+    <div class="dlg-foot"><button type="button" class="btn" data-close-dialog>{% trans "Vazgeç" %}</button>
+      <button class="btn btn-primary">{% trans "Oluştur" %}</button></div>
+  </form>
+</dialog>

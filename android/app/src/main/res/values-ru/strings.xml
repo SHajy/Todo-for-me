@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Todo</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_server_label">Адрес сервера</string>
+    <string name="settings_server_hint">http://192.168.1.20:8765</string>
+    <string name="settings_help">В эмуляторе используйте http://10.0.2.2:8765. На телефоне введите локальный IP компьютера (например http://192.168.1.20:8765) и запустите сервер командой: baslat.bat lan</string>
+    <string name="settings_test">Проверить соединение</string>
+    <string name="settings_save">Сохранить</string>
+    <string name="settings_testing">Проверка…</string>
+    <string name="settings_ok">Соединение установлено</string>
+    <string name="settings_http_error" formatted="true">Сервер ответил HTTP %1$d</string>
+    <string name="settings_unreachable">Сервер недоступен</string>
+    <string name="settings_saved">Сохранено</string>
+    <string name="settings_notifications">Уведомления-напоминания</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="menu_reload">Обновить</string>
+    <string name="share_label">Todo</string>
+    <string name="share_added">Добавлено в Todo</string>
+    <string name="share_failed">Не удалось добавить задачу</string>
+    <string name="share_login_first">Сначала войдите в Todo</string>
+    <string name="widget_label">Todo – Сегодня</string>
+    <string name="widget_title">Сегодня</string>
+    <string name="widget_empty">На сегодня задач нет</string>
+    <string name="widget_login">Откройте приложение и войдите</string>
+    <string name="widget_offline">Сервер недоступен</string>
+    <string name="channel_reminders">Напоминания</string>
+    <string name="notif_due">Пора выполнить задачу</string>
+    <string name="notif_summary_title" formatted="true">Сегодня требуют внимания задач: %1$d</string>
+</resources>

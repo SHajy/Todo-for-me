@@ -1,0 +1,32 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <div class="page-tools">
+    <div class="cal-nav">
+      <a class="icon-btn" href="?gorunum={% if mode == 'week' %}hafta{% else %}ay{% endif %}&tarih={{ prev_anchor|date:'Y-m-d' }}" aria-label="{% trans 'Önceki' %}">{% ic "chev-left" %}</a>
+      <h2 class="cal-title">{% if mode == "week" %}{{ title_date|date:"j M Y" }}{% else %}{{ title_date|date:"F Y" }}{% endif %}</h2>
+      <a class="icon-btn" href="?gorunum={% if mode == 'week' %}hafta{% else %}ay{% endif %}&tarih={{ next_anchor|date:'Y-m-d' }}" aria-label="{% trans 'Sonraki' %}">{% ic "chev-right" %}</a>
+      <a class="btn btn-sm" href="?gorunum={% if mode == 'week' %}hafta{% else %}ay{% endif %}">{% trans "Bugün" %}</a>
+    </div>
+    <div class="seg" role="group" aria-label="{% trans 'Görünüm' %}">
+      <a class="seg-btn{% if mode == 'month' %} is-on{% endif %}" href="?gorunum=ay&tarih={{ title_date|date:'Y-m-d' }}">{% trans "Ay" %}</a>
+      <a class="seg-btn{% if mode == 'week' %} is-on{% endif %}" href="?gorunum=hafta&tarih={{ title_date|date:'Y-m-d' }}">{% trans "Hafta" %}</a>
+    </div>
+  </div>
+  <div class="cal cal-m-{{ mode }}" data-dnd-group="calendar">
+    <div class="cal-head" aria-hidden="true">{% for d in weekdays %}<span>{{ d|date:"D" }}</span>{% endfor %}</div>
+    {% for week in weeks %}<div class="cal-week">
+      {% for cell in week %}
+      <section class="cal-day{% if cell.other %} is-other{% endif %}{% if cell.is_today %} is-today{% endif %}" data-drop data-drop-action="move"
+               data-drop-field="due_date" data-drop-value="{{ cell.date|date:'Y-m-d' }}" data-drop-label="{{ cell.date|date:'j F' }}" aria-label="{{ cell.date|date:'j F l' }}">
+        <header class="cal-num">{{ cell.date.day }}</header>
+        <ul class="cal-items" data-drop-list>
+          {% for task in cell.tasks %}<li class="cal-item p{{ task.priority }}{% if task.status == 'done' %} is-done{% endif %}" id="task-{{ task.id }}" data-task-id="{{ task.id }}"
+              data-drag-id="{{ task.id }}" data-drag-label="{{ task.title }}" tabindex="0">
+              <a href="{% url 'ui:task_page' task.id %}" hx-get="{% url 'ui:task_detail' task.id %}" hx-target="#detail-panel" hx-swap="innerHTML" data-open-detail draggable="false">{{ task.title }}</a></li>{% endfor %}
+        </ul>
+      </section>{% endfor %}
+    </div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

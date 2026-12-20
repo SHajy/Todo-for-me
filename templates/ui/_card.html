@@ -1,0 +1,6 @@
+{% load i18n ui_extras %}
+<li class="card-task p{{ task.priority }}" id="task-{{ task.id }}" data-task-id="{{ task.id }}" data-due="{{ task.due_date|date:'Y-m-d' }}"
+    data-drag-id="{{ task.id }}" data-drag-label="{{ task.title }}" tabindex="0" aria-roledescription="{% trans 'sürüklenebilir görev' %}">
+  <a class="card-title" href="{% url 'ui:task_page' task.id %}" hx-get="{% url 'ui:task_detail' task.id %}" hx-target="#detail-panel" hx-swap="innerHTML" data-open-detail draggable="false">{{ task.title }}</a>
+  {% if task.due_date %}<span class="meta due{% if task|is_overdue:today %} is-late{% endif %}">{{ task|due_text:today }}</span>{% endif %}
+</li>

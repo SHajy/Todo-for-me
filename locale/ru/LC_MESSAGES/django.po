@@ -1,0 +1,595 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "sürüklenebilir görev"
+msgstr "перетаскиваемая задача"
+
+msgid "Kapat"
+msgstr "Закрыть"
+
+msgid "Gelen Kutusu"
+msgstr "Входящие"
+
+msgid "Başlık"
+msgstr "Название"
+
+msgid "Açıklama"
+msgstr "Описание"
+
+msgid "Tarih"
+msgstr "Дата"
+
+msgid "Saat"
+msgstr "Время"
+
+msgid "Öncelik"
+msgstr "Приоритет"
+
+msgid "Tahmini süre (dk)"
+msgstr "Оценка времени (мин)"
+
+msgid "Proje"
+msgstr "Проект"
+
+msgid "Etiketler"
+msgstr "Метки"
+
+msgid "Kontrol listesi"
+msgstr "Чек-лист"
+
+msgid "Odak süresi"
+msgstr "Время фокуса"
+
+msgid "sn"
+msgstr "с"
+
+msgid "Kaydet"
+msgstr "Сохранить"
+
+msgid "Odaklan"
+msgstr "Фокус"
+
+msgid "Günüme ekle"
+msgstr "Добавить в «Мой день»"
+
+msgid "Sil"
+msgstr "Удалить"
+
+msgid "Ayrıntıları görmek için bir görev seçin."
+msgstr "Выберите задачу, чтобы увидеть подробности."
+
+msgid "j / k ile gezin, Enter ile açın."
+msgstr "Перемещайтесь клавишами j / k, открывайте Enter."
+
+msgid "Hızlı ekle"
+msgstr "Быстро добавить"
+
+msgid "örn. yarın 15:00 rapor yaz #İş @acil !1"
+msgstr "напр. написать отчёт завтра 15:00 #Работа @срочно !1"
+
+msgid "Sesle ekle"
+msgstr "Добавить голосом"
+
+msgid "Tarih, saat, #proje, @etiket, !öncelik ve tekrar yazabilirsiniz. Enter ile ekleyin."
+msgstr "Можно указать дату, время, #проект, @метку, !приоритет и повтор. Enter — добавить."
+
+msgid "Vazgeç"
+msgstr "Отмена"
+
+msgid "Ekle"
+msgstr "Добавить"
+
+msgid "Komut paleti"
+msgstr "Палитра команд"
+
+msgid "Bir komut yazın veya görev arayın…"
+msgstr "Введите команду или найдите задачу…"
+
+msgid "Sonuçlar"
+msgstr "Результаты"
+
+msgid "Klavye kısayolları"
+msgstr "Горячие клавиши"
+
+msgid "sonra"
+msgstr "затем"
+
+msgid "Yeni proje"
+msgstr "Новый проект"
+
+msgid "Ad"
+msgstr "Название"
+
+msgid "Renk"
+msgstr "Цвет"
+
+msgid "Oluştur"
+msgstr "Создать"
+
+msgid "Yeni etiket"
+msgstr "Новая метка"
+
+msgid "Gelen kutusu boş"
+msgstr "Входящие пусты"
+
+msgid "Bugün için görev yok"
+msgstr "На сегодня задач нет"
+
+msgid "Önümüzdeki 7 gün boş"
+msgstr "Ближайшие 7 дней свободны"
+
+msgid "Çöp kutusu boş"
+msgstr "Корзина пуста"
+
+msgid "Eşleşen görev bulunamadı"
+msgstr "Подходящих задач не найдено"
+
+msgid "Bu filtreyle eşleşen görev yok"
+msgstr "Под этот фильтр задач нет"
+
+msgid "Burada henüz görev yok"
+msgstr "Здесь пока нет задач"
+
+msgid "Sildiğiniz görevler burada durur ve geri yüklenebilir."
+msgstr "Удалённые задачи хранятся здесь, их можно восстановить."
+
+msgid "Başka bir sözcük deneyin."
+msgstr "Попробуйте другое слово."
+
+msgid "q tuşuna basın veya + düğmesine dokunarak ilk görevinizi ekleyin."
+msgstr "Нажмите q или кнопку +, чтобы добавить первую задачу."
+
+msgid "Görev ekle"
+msgstr "Добавить задачу"
+
+msgid "Bugün"
+msgstr "Сегодня"
+
+msgid "Yaklaşan"
+msgstr "Предстоящие"
+
+msgid "Matris"
+msgstr "Матрица"
+
+msgid "Takvim"
+msgstr "Календарь"
+
+msgid "Pano"
+msgstr "Панель"
+
+msgid "Odak"
+msgstr "Фокус"
+
+msgid "Projeler"
+msgstr "Проекты"
+
+msgid "Henüz proje yok"
+msgstr "Проектов пока нет"
+
+msgid "Henüz etiket yok"
+msgstr "Меток пока нет"
+
+msgid "Filtreler"
+msgstr "Фильтры"
+
+msgid "Filtreleri yönet"
+msgstr "Управление фильтрами"
+
+msgid "Kayıtlı filtre yok"
+msgstr "Сохранённых фильтров нет"
+
+msgid "Çöp"
+msgstr "Корзина"
+
+msgid "Kısayollar"
+msgstr "Горячие клавиши"
+
+msgid "Dil"
+msgstr "Язык"
+
+msgid "Çıkış yap"
+msgstr "Выйти"
+
+msgid "Tamamla"
+msgstr "Выполнить"
+
+msgid "Yarına"
+msgstr "На завтра"
+
+msgid "Geri yükle"
+msgstr "Восстановить"
+
+msgid "Yarına ertele"
+msgstr "Отложить на завтра"
+
+msgid "Önceki"
+msgstr "Назад"
+
+msgid "Sonraki"
+msgstr "Вперёд"
+
+msgid "Görünüm"
+msgstr "Вид"
+
+msgid "Ay"
+msgstr "Месяц"
+
+msgid "Hafta"
+msgstr "Неделя"
+
+msgid "Son 7 günde tamamlanan"
+msgstr "Выполнено за последние 7 дней"
+
+msgid "Açık görev"
+msgstr "Открытые задачи"
+
+msgid "Gecikmiş"
+msgstr "Просрочено"
+
+msgid "Toplam odak"
+msgstr "Всего фокуса"
+
+msgid "Haftalık tamamlama"
+msgstr "Выполнение за неделю"
+
+msgid "Yeni filtre"
+msgstr "Новый фильтр"
+
+msgid "Sorgu"
+msgstr "Запрос"
+
+msgid "Örnek: p1 & bugün, gecikmiş | @acil, #İş & !p4"
+msgstr "Примеры: p1 & сегодня, просрочено | @срочно, #Работа & !p4"
+
+msgid "Serbest odak seansı"
+msgstr "Свободный сеанс фокуса"
+
+msgid "Kalan süre"
+msgstr "Осталось времени"
+
+msgid "Duraklat"
+msgstr "Пауза"
+
+msgid "Başlat"
+msgstr "Старт"
+
+msgid "Sıfırla"
+msgstr "Сбросить"
+
+msgid "Atla"
+msgstr "Пропустить"
+
+msgid "25 dk odak, 5 dk mola. Odak süresi göreve kaydedilir."
+msgstr "25 мин фокуса, 5 мин перерыв. Время фокуса сохраняется в задаче."
+
+msgid "Süre kaydı için bir görev seçin."
+msgstr "Выберите задачу, чтобы записывать время."
+
+msgid "Bir görev seçin"
+msgstr "Выберите задачу"
+
+msgid "Hepsini bugüne taşı"
+msgstr "Перенести все на сегодня"
+
+msgid "Görev yok"
+msgstr "Нет задач"
+
+msgid "Giriş"
+msgstr "Вход"
+
+msgid "Tekrar hoş geldiniz"
+msgstr "С возвращением"
+
+msgid "Görevlerinize devam etmek için giriş yapın."
+msgstr "Войдите, чтобы продолжить работу с задачами."
+
+msgid "Kullanıcı adı veya parola hatalı."
+msgstr "Неверное имя пользователя или пароль."
+
+msgid "Kullanıcı adı"
+msgstr "Имя пользователя"
+
+msgid "Parola"
+msgstr "Пароль"
+
+msgid "Giriş yap"
+msgstr "Войти"
+
+msgid "Kartı başka bir bölgeye sürükleyin: önceliği değişir. Klavye: karta odaklanın, Boşluk ile alın, ok tuşlarıyla hedefi seçin, Enter ile bırakın."
+msgstr "Перетащите карточку в другой квадрант, чтобы изменить приоритет. С клавиатуры: фокус на карточке, Пробел — взять, стрелки — выбрать цель, Enter — положить."
+
+msgid "Acil"
+msgstr "Срочно"
+
+msgid "Acil değil"
+msgstr "Не срочно"
+
+msgid "Buraya sürükleyin"
+msgstr "Перетащите сюда"
+
+msgid "Çevrimdışı"
+msgstr "Не в сети"
+
+msgid "Çevrimdışısınız"
+msgstr "Вы не в сети"
+
+msgid "Sunucuya ulaşılamıyor. Hızlı eklediğiniz görevler cihazda saklanır ve bağlantı gelince gönderilir."
+msgstr "Сервер недоступен. Быстро добавленные задачи хранятся на устройстве и отправятся при появлении связи."
+
+msgid "Yeniden dene"
+msgstr "Повторить"
+
+msgid "Liste"
+msgstr "Список"
+
+msgid "Varsayılan yap"
+msgstr "Сделать по умолчанию"
+
+msgid "Bölümsüz"
+msgstr "Без раздела"
+
+msgid "Görevlerde ara"
+msgstr "Поиск задач"
+
+msgid "Başlık, açıklama veya etiket…"
+msgstr "Название, описание или метка…"
+
+msgid "Aramak için yazmaya başlayın. Türkçe karakterler (ı/i, ş/s) farkı gözetilmeden aranır."
+msgstr "Начните вводить для поиска. Диакритика и турецкие буквы (ı/i, ş/s) не различаются."
+
+msgid "İçeriğe geç"
+msgstr "Перейти к содержимому"
+
+msgid "Ana gezinme"
+msgstr "Основная навигация"
+
+msgid "Menüyü aç"
+msgstr "Открыть меню"
+
+msgid "Görevlerde ara…"
+msgstr "Поиск задач…"
+
+msgid "Ara"
+msgstr "Поиск"
+
+msgid "Temayı değiştir"
+msgstr "Сменить тему"
+
+msgid "Görev ayrıntısı"
+msgstr "Сведения о задаче"
+
+msgid "Alt gezinme"
+msgstr "Нижняя навигация"
+
+msgid "Diğer"
+msgstr "Ещё"
+
+msgid "Menü"
+msgstr "Меню"
+
+msgid "Genel"
+msgstr "Общие"
+
+msgid "Gezinme"
+msgstr "Навигация"
+
+msgid "Görev"
+msgstr "Задача"
+
+msgid "Kısayolları göster"
+msgstr "Показать горячие клавиши"
+
+msgid "Kapat / seçimi kaldır"
+msgstr "Закрыть / снять выделение"
+
+msgid "Bugün'e git"
+msgstr "Перейти к «Сегодня»"
+
+msgid "Gelen Kutusu'na git"
+msgstr "Перейти во «Входящие»"
+
+msgid "Yaklaşan'a git"
+msgstr "Перейти к «Предстоящим»"
+
+msgid "Matris'e git"
+msgstr "Перейти к матрице"
+
+msgid "Takvim'e git"
+msgstr "Перейти к календарю"
+
+msgid "Sonraki görev"
+msgstr "Следующая задача"
+
+msgid "Önceki görev"
+msgstr "Предыдущая задача"
+
+msgid "Düzenle"
+msgstr "Изменить"
+
+msgid "Ayrıntıyı aç"
+msgstr "Открыть подробности"
+
+msgid "Hızlı ekle: q tuşuna basın ve «yarın 15:00 rapor yaz #İş !1» yazın"
+msgstr "Быстрое добавление: нажмите q и введите «завтра 15:00 написать отчёт #Работа !1»"
+
+msgid "Bu görevi tamamlamak için sola/sağa kaydırın veya x tuşuna basın"
+msgstr "Смахните вправо, чтобы выполнить, или влево, чтобы отложить задачу; можно нажать x"
+
+msgid "Ctrl+K ile komut paletini, ? ile tüm kısayolları açın"
+msgstr "Ctrl+K открывает палитру команд, ? — все горячие клавиши"
+
+msgid "Git: %(page)s"
+msgstr "Перейти: %(page)s"
+
+msgid "Geri al"
+msgstr "Отменить"
+
+msgid "Çevrimdışı kaydedildi, bağlantı gelince eklenecek"
+msgstr "Сохранено офлайн, будет добавлено при подключении"
+
+msgid "Bekleyen görevler eklendi"
+msgstr "Ожидавшие задачи добавлены"
+
+msgid "Bu tarayıcı sesli girişi desteklemiyor"
+msgstr "Этот браузер не поддерживает голосовой ввод"
+
+msgid "Dinleniyor…"
+msgstr "Слушаю…"
+
+msgid "Bir şey ters gitti"
+msgstr "Что-то пошло не так"
+
+msgid "Sonuç yok"
+msgstr "Нет результатов"
+
+msgid "Bir şey yazın"
+msgstr "Введите текст"
+
+msgid "%(item)s seçildi. Hedefi ok tuşlarıyla seçin, Enter ile bırakın, Esc ile vazgeçin."
+msgstr "«%(item)s» взято. Выберите цель стрелками, Enter — положить, Esc — отмена."
+
+msgid "Hedef: %(target)s"
+msgstr "Цель: %(target)s"
+
+msgid "%(item)s taşındı: %(target)s"
+msgstr "«%(item)s» перенесено: %(target)s"
+
+msgid "Taşıma iptal edildi"
+msgstr "Перемещение отменено"
+
+msgid "Mola"
+msgstr "Перерыв"
+
+msgid "Seans tamamlandı"
+msgstr "Сеанс завершён"
+
+msgid "Odak süresi kaydedildi"
+msgstr "Время фокуса сохранено"
+
+msgid "Görev tamamlandı"
+msgstr "Задача выполнена"
+
+msgid "Yarına ertelendi"
+msgstr "Отложено на завтра"
+
+msgid "Koyu tema"
+msgstr "Тёмная тема"
+
+msgid "Açık tema"
+msgstr "Светлая тема"
+
+msgid "Görevler bugüne taşındı"
+msgstr "Задачи перенесены на сегодня"
+
+msgid "Tekrar çevrimiçisiniz"
+msgstr "Связь восстановлена"
+
+msgid "Yarın"
+msgstr "Завтра"
+
+msgid "Dün"
+msgstr "Вчера"
+
+msgid "P1 Acil"
+msgstr "P1 Срочный"
+
+msgid "P2 Yüksek"
+msgstr "P2 Высокий"
+
+msgid "P3 Orta"
+msgstr "P3 Средний"
+
+msgid "P4 Yok"
+msgstr "P4 Нет"
+
+msgid "%(n)s sa"
+msgstr "%(n)s ч"
+
+msgid "%(n)s dk"
+msgstr "%(n)s мин"
+
+msgid "Görev bulunamadı"
+msgstr "Задача не найдена"
+
+msgid "Görev zaten güncellenmiş"
+msgstr "Задача уже обновлена"
+
+msgid "Geçersiz istek"
+msgstr "Недопустимый запрос"
+
+msgid "Görev yeniden açıldı"
+msgstr "Задача открыта снова"
+
+msgid "Görev silindi"
+msgstr "Задача удалена"
+
+msgid "Görev geri yüklendi"
+msgstr "Задача восстановлена"
+
+msgid "Tarih güncellendi"
+msgstr "Дата обновлена"
+
+msgid "Günüme eklendi"
+msgstr "Добавлено в «Мой день»"
+
+msgid "Görev taşındı"
+msgstr "Задача перенесена"
+
+msgid "Bilinmeyen işlem"
+msgstr "Неизвестное действие"
+
+msgid "Başlık boş olamaz"
+msgstr "Название не может быть пустым"
+
+msgid "Kaydedildi"
+msgstr "Сохранено"
+
+msgid "Görev eklendi"
+msgstr "Задача добавлена"
+
+msgid "Bu görev zaten eklenmiş"
+msgstr "Эта задача уже добавлена"
+
+msgid "Proje oluşturuldu"
+msgstr "Проект создан"
+
+msgid "Görünüm kaydedildi"
+msgstr "Вид сохранён"
+
+msgid "Proje silindi"
+msgstr "Проект удалён"
+
+msgid "Etiket oluşturuldu"
+msgstr "Метка создана"
+
+msgid "Filtre kaydedildi"
+msgstr "Фильтр сохранён"
+
+msgid "Filtre silindi"
+msgstr "Фильтр удалён"
+
+msgid "Hemen yap"
+msgstr "Сделать сейчас"
+
+msgid "Acil ve önemli"
+msgstr "Срочно и важно"
+
+msgid "Planla"
+msgstr "Запланировать"
+
+msgid "Önemli, acil değil"
+msgstr "Важно, не срочно"
+
+msgid "Devret"
+msgstr "Делегировать"
+
+msgid "Acil, önemli değil"
+msgstr "Срочно, не важно"
+
+msgid "Ele"
+msgstr "Отказаться"
+
+msgid "Ne acil ne önemli"
+msgstr "Ни срочно, ни важно"

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Todo</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_server_label">Server address</string>
+    <string name="settings_server_hint">http://192.168.1.20:8765</string>
+    <string name="settings_help">Use http://10.0.2.2:8765 in the emulator. On a real phone enter your PC\'s local IP (for example http://192.168.1.20:8765) and start the server with: baslat.bat lan</string>
+    <string name="settings_test">Test connection</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_testing">Testing…</string>
+    <string name="settings_ok">Connected</string>
+    <string name="settings_http_error" formatted="true">Server answered with HTTP %1$d</string>
+    <string name="settings_unreachable">Server unreachable</string>
+    <string name="settings_saved">Saved</string>
+    <string name="settings_notifications">Reminder notifications</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_reload">Reload</string>
+    <string name="share_label">Todo</string>
+    <string name="share_added">Added to Todo</string>
+    <string name="share_failed">Could not add the task</string>
+    <string name="share_login_first">Sign in to Todo first</string>
+    <string name="widget_label">Todo – Today</string>
+    <string name="widget_title">Today</string>
+    <string name="widget_empty">Nothing planned for today</string>
+    <string name="widget_login">Open the app and sign in</string>
+    <string name="widget_offline">Server unreachable</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="notif_due">This task is due</string>
+    <string name="notif_summary_title" formatted="true">%1$d tasks need attention today</string>
+</resources>

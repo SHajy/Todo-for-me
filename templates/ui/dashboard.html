@@ -1,0 +1,16 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <div class="stat-grid">
+    <div class="stat"><span class="stat-n">{{ stats.done_week }}</span><span class="stat-l">{% trans "Son 7 günde tamamlanan" %}</span></div>
+    <div class="stat"><span class="stat-n">{{ stats.open }}</span><span class="stat-l">{% trans "Açık görev" %}</span></div>
+    <div class="stat"><span class="stat-n">{{ counts.overdue }}</span><span class="stat-l">{% trans "Gecikmiş" %}</span></div>
+    <div class="stat"><span class="stat-n">{{ stats.focus_minutes|minutes_text }}</span><span class="stat-l">{% trans "Toplam odak" %}</span></div>
+  </div>
+  <section class="card">
+    <h2>{% trans "Haftalık tamamlama" %}</h2>
+    <ul class="bars" role="list">{% for b in bars %}
+      <li><span class="bar" style="--h:{{ b.pct }}%" title="{{ b.n }}"><b>{{ b.n }}</b></span><span class="bar-l">{{ b.day|date:"D" }}</span></li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

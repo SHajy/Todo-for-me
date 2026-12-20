@@ -1,0 +1,21 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <form method="post" action="{% url 'ui:filter_create' %}" class="card form-card">{% csrf_token %}
+    <h2>{% trans "Yeni filtre" %}</h2>
+    <div class="field-row">
+      <label class="field"><span>{% trans "Ad" %}</span><input class="input" name="name" required maxlength="80"></label>
+      <label class="field"><span>{% trans "Renk" %}</span><input class="input color" type="color" name="color" value="#f59e0b"></label>
+    </div>
+    <label class="field"><span>{% trans "Sorgu" %}</span><input class="input input-mono" name="query" required maxlength="500" placeholder="p1 &amp; (bugün | gecikmiş)"></label>
+    <p class="muted small">{% trans "Örnek: p1 & bugün, gecikmiş | @acil, #İş & !p4" %}</p>
+    <button class="btn btn-primary">{% trans "Kaydet" %}</button>
+  </form>
+  {% if sidebar_filters %}
+  <ul class="tasks filter-list">{% for f in sidebar_filters %}
+    <li class="task"><div class="task-fg"><span class="dot" style="background:{{ f.color|safe_color }}"></span>
+      <a class="task-main" href="{% url 'ui:filter_run' f.id %}"><span class="task-title">{{ f.name }}</span><span class="task-meta"><code>{{ f.query }}</code></span></a>
+      <form method="post" action="{% url 'ui:filter_delete' f.id %}">{% csrf_token %}<button class="icon-btn icon-btn-sm" aria-label="{% trans 'Sil' %}">{% ic "trash" %}</button></form></div></li>{% endfor %}</ul>
+  {% else %}<p class="muted">{% trans "Kayıtlı filtre yok" %}</p>{% endif %}
+</div>
+{% endblock %}

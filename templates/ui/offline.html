@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n ui_extras %}
+{% block title %}{% trans "Çevrimdışı" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block body %}
+<main class="auth-wrap">
+  <div class="auth-card text-center">
+    <div class="empty-ic">{% ic "wifi-off" "ic-xl" %}</div>
+    <h1 class="auth-title">{% trans "Çevrimdışısınız" %}</h1>
+    <p class="auth-sub">{% trans "Sunucuya ulaşılamıyor. Hızlı eklediğiniz görevler cihazda saklanır ve bağlantı gelince gönderilir." %}</p>
+    <a class="btn btn-primary btn-lg" href="/">{% trans "Yeniden dene" %}</a>
+  </div>
+</main>
+{% endblock %}
