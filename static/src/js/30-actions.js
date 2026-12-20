@@ -1,7 +1,7 @@
 /* Task actions: complete / delete / snooze / restore ... with animation, toast and undo. */
 const DONE_MS = 420;
 
-T.undoFor = (id, undo) => undo && ({
+T.undoFor = (id, undo) => undo && (undo.url ? { label: undo.label, url: undo.url, data: {} } : {
   label: undo.label, url: T.url('task_action', id, undo.action), data: undo.to !== undefined ? { to: undo.to } : {},
 });
 

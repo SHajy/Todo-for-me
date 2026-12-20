@@ -1,0 +1,30 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <div class="card form-card" id="push-box" data-key="{{ public_key }}" data-subscribe="{% url 'push:subscribe' %}"
+       data-unsubscribe="{% url 'push:unsubscribe' %}"
+       data-msg-on="{% trans 'Bildirimler açıldı' %}" data-msg-off="{% trans 'Bildirimler kapatıldı' %}"
+       data-msg-denied="{% trans 'Tarayıcı izni reddedildi' %}" data-msg-unsupported="{% trans 'Bu tarayıcı anlık bildirimi desteklemiyor' %}"
+       data-msg-error="{% trans 'Bildirim açılamadı' %}">
+    <h2>{% trans "Anlık bildirimler" %}</h2>
+    {% if not configured %}<p class="form-error">{% trans "Sunucuda VAPID anahtarı tanımlı değil (vapid_anahtar_uret komutu)." %}</p>{% endif %}
+    <p class="muted">{% trans "Bu cihazda hatırlatmaları anlık bildirim olarak alın. Her cihaz ayrı açılır." %}</p>
+    <div class="field-row">
+      <button type="button" class="btn btn-primary" data-push-enable{% if not configured %} disabled{% endif %}>{% trans "Bu cihazda aç" %}</button>
+      <button type="button" class="btn" data-push-disable>{% trans "Bu cihazda kapat" %}</button>
+    </div>
+    <form method="post" action="{% url 'push:test' %}">{% csrf_token %}<button class="btn">{% trans "Test bildirimi gönder" %}</button></form>
+  </div>
+  <div class="card form-card">
+    <h2>{% trans "Kayıtlı cihazlar" %}</h2>
+    {% for s in subs %}
+    <form method="post" action="{% url 'push:remove' s.id %}" class="field-row">{% csrf_token %}
+      <span><strong>{{ s.host }}</strong> <span class="muted small">{{ s.agent|truncatechars:60 }}</span>
+        {% if not s.active %}<em class="muted">{% trans "pasif" %}</em>{% endif %}
+        {% if s.error %}<em class="muted small">{{ s.error }}</em>{% endif %}</span>
+      <button class="btn">{% trans "Kaldır" %}</button>
+    </form>
+    {% empty %}<p class="muted">{% trans "Kayıtlı cihaz yok" %}</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

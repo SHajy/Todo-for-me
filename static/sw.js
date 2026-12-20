@@ -2,7 +2,7 @@
    - /static/*   : cache-first (cache name is versioned: bump VERSION when assets change)
    - pages (GET navigations): network-first, last good copy as fallback, /cevrimdisi/ if nothing cached
    - never cached: non-GET, /api/, /ui/ (HTMX partials, JSON), any XHR/fetch with HX-Request */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC = 'todo-static-' + VERSION;
 const PAGES = 'todo-pages-' + VERSION;
 const OFFLINE_URL = '/cevrimdisi/';
@@ -54,4 +54,26 @@ self.addEventListener('sync', event => {
   if (event.tag === 'todo-quickadd') {
     event.waitUntil(self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('todo-flush'))));
   }
+});
+
+/* Web push: payload is JSON {title, body, url}; click focuses an open tab or opens the url. */
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
+  const url = typeof data.url === 'string' && data.url.startsWith('/') ? data.url : '/';
+  event.waitUntil(self.registration.showNotification(data.title || 'Todo', {
+    body: data.body || '', icon: '/static/icons/icon-192.png', badge: '/static/icons/icon-192.png',
+    tag: url, data: { url },
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) {
+      if (new URL(c.url).origin === location.origin && 'focus' in c) { c.navigate(url); return c.focus(); }
+    }
+    return self.clients.openWindow(url);
+  }));
 });

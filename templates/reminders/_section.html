@@ -1,0 +1,20 @@
+{% load i18n ui_extras %}
+<section class="rem-box" id="rem-box-{{ task.id }}" aria-label="{% trans 'Hatırlatmalar' %}" data-remind-box>
+  <h3 class="rem-h">{% ic "clock" %} {% trans "Hatırlatmalar" %}</h3>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  {% if reminders %}<ul class="rem-list">{% for r in reminders %}
+    <li><span>{% if r.kind == "relative" %}{% if r.minutes_before %}{{ r.minutes_before }} {% trans "dk önce" %}{% else %}{% trans "Zamanında" %}{% endif %}{% else %}{{ r.remind_at|date:"j M H:i" }}{% endif %}
+      <span class="muted small">· {% for c in r.channels %}{% if c == "in_app" %}{% trans "Uygulama" %}{% elif c == "email" %}{% trans "E-posta" %}{% else %}{% trans "Bildirim" %}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}{% if not r.remind_at %} · {% trans "tarih yok" %}{% endif %}</span></span>
+      <button type="button" class="icon-btn icon-btn-sm" hx-post="{% url 'reminders:task_remove' task.id r.id %}" hx-target="#rem-box-{{ task.id }}" hx-swap="outerHTML" aria-label="{% trans 'Sil' %}">{% ic "x" %}</button></li>{% endfor %}</ul>
+  {% else %}<p class="muted small">{% trans "Hatırlatma yok" %}</p>{% endif %}
+  <form class="rem-form" hx-post="{% url 'reminders:task_add' task.id %}" hx-target="#rem-box-{{ task.id }}" hx-swap="outerHTML">
+    <select class="input input-sm" name="minutes_before" aria-label="{% trans 'Ne kadar önce' %}">
+      <option value="0">{% trans "Zamanında" %}</option><option value="10">10 {% trans "dk önce" %}</option><option value="30">30 {% trans "dk önce" %}</option>
+      <option value="60">1 {% trans "sa önce" %}</option><option value="1440">1 {% trans "gün önce" %}</option></select>
+    <label class="chip-check"><input type="checkbox" name="channels" value="in_app" checked><span>{% trans "Uygulama" %}</span></label>
+    <label class="chip-check"><input type="checkbox" name="channels" value="email"><span>{% trans "E-posta" %}</span></label>
+    <label class="chip-check"><input type="checkbox" name="channels" value="push"><span>{% trans "Bildirim" %}</span></label>
+    <button class="btn btn-sm" type="submit">{% trans "Ekle" %}</button>
+  </form>
+  <button type="button" class="btn btn-sm" data-enable-notify hidden>{% trans "Tarayıcı bildirimlerini aç" %}</button>
+</section>

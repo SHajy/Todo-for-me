@@ -40,3 +40,4 @@
     <button type="button" class="btn btn-danger-ghost" data-action="delete" data-id="{{ task.id }}">{% ic "trash" %}<span>{% trans "Sil" %}</span></button>
   </div>
 </form>
+<div class="rem-lazy" hx-get="{% url 'reminders:task_section' task.id %}" hx-trigger="load" hx-swap="outerHTML"></div>

@@ -1,0 +1,33 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <div class="card form-card">
+    <h2>{% trans "Sağlık" %}</h2>
+    <ul>{% for name, status, detail in checks %}<li><strong>{{ name }}</strong> — {{ status }} <span class="muted small">{{ detail }}</span></li>{% endfor %}</ul>
+  </div>
+  <div class="card form-card">
+    <h2>{% trans "Yedekleme" %}</h2>
+    {% if not key_ok %}<p class="form-error">{% trans "Yedek anahtarı tanımlı değil (yedek_anahtar_uret)." %}</p>{% endif %}
+    <p>{% trans "Son yedek" %}: {% if last %}{{ last.finished_at|date:"d.m.Y H:i" }} · {{ last.filename }}{% else %}—{% endif %}</p>
+    <form method="post" action="{% url 'system:backup' %}" data-once>{% csrf_token %}<button class="btn btn-primary">{% trans "Şimdi yedekle" %}</button></form>
+    <ul>{% for r in runs %}<li class="small">{{ r.started_at|date:"d.m.Y H:i" }} · {{ r.kind }} · {% if r.ok %}{{ r.filename }}{% else %}{% trans "başarısız" %} {{ r.error }}{% endif %}</li>{% endfor %}</ul>
+  </div>
+  <div class="card form-card">
+    <h2>{% trans "Zamanlanmış işler" %}</h2>
+    <ul>{% for s in schedules %}<li><strong>{{ s.name }}</strong> <span class="muted small">{{ s.func }} · {% trans "sonraki" %}: {{ s.next_run|date:"d.m.Y H:i" }}</span></li>{% endfor %}</ul>
+    <div class="field-row">
+      <form method="post" action="{% url 'system:job' 'retention' %}">{% csrf_token %}<button class="btn">{% trans "Yedek saklamayı çalıştır" %}</button></form>
+      <form method="post" action="{% url 'system:job' 'ocr_cleanup' %}">{% csrf_token %}<button class="btn">{% trans "Eski belgeleri temizle" %}</button></form>
+      <form method="post" action="{% url 'system:job' 'mail_poll' %}">{% csrf_token %}<button class="btn">{% trans "E-posta kutusunu şimdi tara" %}</button></form>
+    </div>
+    <p class="muted small">{% trans "Son başarısız işler" %}: {{ results.failure|length }}</p>
+  </div>
+  <div class="card form-card">
+    <h2>{% trans "Etkinlik zinciri" %}</h2>
+    <form method="post" action="{% url 'system:chain' %}">{% csrf_token %}<button class="btn">{% trans "Zinciri doğrula" %}</button></form>
+    {% if chain %}{% if not chain.available %}<p class="muted">{% trans "Etkinlik günlüğü kurulu değil." %}</p>
+    {% elif chain.broken %}<p class="form-error">{% trans "Bozuk kayıtlar" %}: {{ chain.broken|join:", " }}</p>
+    {% else %}<p>{% trans "Zincir sağlam." %}</p>{% endif %}{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <div class="card form-card">
+    <h2>{% trans "Dışa aktar" %}</h2>
+    <p class="muted">{% trans "Yalnızca kendi verileriniz. Excel için CSV; tam yedek ve taşıma için JSON." %}</p>
+    <div class="field-row">
+      <a class="btn" href="{% url 'ops:export_csv' %}">{% trans "CSV (virgül)" %}</a>
+      <a class="btn" href="{% url 'ops:export_csv' %}?sep=;">{% trans "CSV (noktalı virgül, Excel TR)" %}</a>
+      <a class="btn" href="{% url 'ops:export_json' %}">{% trans "JSON (tam)" %}</a>
+    </div>
+  </div>
+  <form method="post" action="{% url 'ops:import_preview' %}" enctype="multipart/form-data" class="card form-card">{% csrf_token %}
+    <h2>{% trans "İçe aktar" %}</h2>
+    <p class="muted">{% trans "Todo CSV'si ya da Todoist CSV'si (en fazla 2 MB, 5000 satır). Önce önizleme gösterilir; hiçbir şey onaylamadan eklenmez." %}</p>
+    <input class="input" type="file" name="file" accept=".csv,text/csv" required>
+    <label class="field"><span>{% trans "Proje adı (isteğe bağlı)" %}</span><input class="input" name="project" maxlength="120"></label>
+    <button class="btn btn-primary">{% trans "Önizle" %}</button>
+  </form>
+</div>
+{% endblock %}

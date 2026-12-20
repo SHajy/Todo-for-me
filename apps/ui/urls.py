@@ -1,6 +1,7 @@
 from django.urls import path
 from django.views.i18n import set_language
 
+from apps.activity.views import undo_view
 from apps.ui import views as v
 
 app_name = "ui"
@@ -36,6 +37,7 @@ urlpatterns = [
     path("ui/gorev/<int:task_id>/<slug:action>/", v.task_action, name="task_action"),
     path("ui/hizli-ekle/", v.quick_add, name="quick_add"),
     path("ui/onizleme/", v.quick_preview, name="quick_preview"),
+    path("geri-al/<int:event_id>/", undo_view, name="undo"),
     path("ui/sayaclar/", v.sidebar_counts, name="counts"),
     path("ui/ara.json", v.task_search_json, name="search_json"),
     # PWA

@@ -3,38 +3,734 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "sürüklenebilir görev"
-msgstr "перетаскиваемая задача"
+msgid "Çok fazla deneme"
+msgstr "Слишком много попыток"
+
+msgid "Çok fazla başarısız deneme"
+msgstr "Слишком много неудачных попыток"
+
+msgid "Güvenlik için giriş geçici olarak kilitlendi. Daha sonra yeniden deneyin."
+msgstr "Вход временно заблокирован из соображений безопасности. Повторите попытку позже."
+
+msgid "İki adımlı doğrulama"
+msgstr "Двухэтапная проверка"
+
+msgid "Doğrulayıcı uygulamanızdaki 6 haneli kodu ya da bir kurtarma kodunu girin."
+msgstr "Введите 6-значный код из приложения-аутентификатора или код восстановления."
+
+msgid "Kod hatalı."
+msgstr "Неверный код."
+
+msgid "Kod"
+msgstr "Код"
+
+msgid "Doğrula"
+msgstr "Подтвердить"
+
+msgid "İki adımlı doğrulama açıldı"
+msgstr "Двухэтапная проверка включена"
+
+msgid "Kurtarma kodlarını güvenli bir yere kaydedin. Her biri bir kez kullanılır ve bir daha gösterilmez."
+msgstr "Сохраните коды восстановления в надёжном месте. Каждый действует один раз и больше не будет показан."
+
+msgid "Tamam"
+msgstr "Готово"
+
+msgid "Tercihler"
+msgstr "Настройки"
+
+msgid "Dil"
+msgstr "Язык"
+
+msgid "Saat dilimi"
+msgstr "Часовой пояс"
+
+msgid "Varsayılan hatırlatma saati"
+msgstr "Время напоминания по умолчанию"
+
+msgid "Bildirim kanalları"
+msgstr "Каналы уведомлений"
+
+msgid "Uygulama içi"
+msgstr "В приложении"
+
+msgid "Anlık bildirim (push)"
+msgstr "Push-уведомление"
+
+msgid "E-posta"
+msgstr "Эл. почта"
+
+msgid "Kaydet"
+msgstr "Сохранить"
+
+msgid "Uygulama adı"
+msgstr "Название приложения"
+
+msgid "Ad"
+msgstr "Название"
+
+msgid "Parola değiştir"
+msgstr "Сменить пароль"
+
+msgid "Mevcut parola"
+msgstr "Текущий пароль"
+
+msgid "Yeni parola"
+msgstr "Новый пароль"
+
+msgid "Yeni parola (tekrar)"
+msgstr "Новый пароль (ещё раз)"
+
+msgid "Parolayı değiştir"
+msgstr "Изменить пароль"
+
+msgid "İki adımlı doğrulama (TOTP)"
+msgstr "Двухэтапная проверка (TOTP)"
+
+msgid "Açık. Girişte doğrulayıcı kodu istenir."
+msgstr "Включено. При входе запрашивается код."
+
+msgid "Kapatmak için parolanız"
+msgstr "Ваш пароль для отключения"
 
 msgid "Kapat"
 msgstr "Закрыть"
 
-msgid "Gelen Kutusu"
-msgstr "Входящие"
+msgid "İsteğe bağlı. Açarsanız girişte parolaya ek olarak kod istenir."
+msgstr "Необязательно. Если включить, при входе кроме пароля запрашивается код."
 
-msgid "Başlık"
-msgstr "Название"
+msgid "Kurulumu başlat"
+msgstr "Начать настройку"
 
-msgid "Açıklama"
-msgstr "Описание"
+msgid "Doğrulayıcı uygulamayı bağlayın"
+msgstr "Подключите приложение-аутентификатор"
+
+msgid "QR kodu doğrulayıcı uygulamanızla (Google Authenticator, Aegis, 2FAS…) tarayın."
+msgstr "Отсканируйте QR-код приложением-аутентификатором (Google Authenticator, Aegis, 2FAS…)."
+
+msgid "QR kodu"
+msgstr "QR-код"
+
+msgid "Tarayamıyorsanız yedek anahtarı elle girin:"
+msgstr "Если сканирование невозможно, введите резервный ключ вручную:"
+
+msgid "Uygulamadaki 6 haneli kod"
+msgstr "6-значный код из приложения"
+
+msgid "Doğrula ve aç"
+msgstr "Подтвердить и включить"
+
+msgid "İçe aktarma önizlemesi"
+msgstr "Предпросмотр импорта"
+
+msgid "Onaylamadan hiçbir şey kaydedilmez. Tahmini tarihler işaretlenir."
+msgstr "Ничего не сохраняется до подтверждения. Приблизительные даты помечены."
 
 msgid "Tarih"
 msgstr "Дата"
 
-msgid "Saat"
-msgstr "Время"
+msgid "Tür"
+msgstr "Тип"
+
+msgid "Durum"
+msgstr "Статус"
+
+msgid "Çalışma günü"
+msgstr "Рабочий день"
+
+msgid "Tatil"
+msgstr "Выходной"
+
+msgid "Tahmini"
+msgstr "Ориентировочно"
+
+msgid "Hatalı satır"
+msgstr "Неверная строка"
+
+msgid "Var, güncellenecek"
+msgstr "Уже есть, будет обновлено"
+
+msgid "Yeni"
+msgstr "Новая"
+
+msgid "Onayla ve içe aktar"
+msgstr "Подтвердить и импортировать"
+
+msgid "Vazgeç"
+msgstr "Отмена"
+
+msgid "Tatiller ve çalışma günleri"
+msgstr "Праздники и рабочие дни"
+
+msgid "Yıl"
+msgstr "Год"
+
+msgid "Göster"
+msgstr "Показать"
+
+msgid "Sil"
+msgstr "Удалить"
+
+msgid "Bu yıl için tatil yok"
+msgstr "На этот год праздников нет"
+
+msgid "Ekle"
+msgstr "Добавить"
+
+msgid "CSV dosyası"
+msgstr "CSV-файл"
+
+msgid "Önizle"
+msgstr "Предпросмотр"
+
+msgid "CSV: noktalı virgülle ayrılmış, UTF-8. Sütunlar: tarih (YYYY-AA-GG veya GG.AA.YYYY); ad; tür (tatil/çalışma günü); tahmini (1/0)."
+msgstr "CSV: разделитель - точка с запятой, UTF-8. Столбцы: дата (ГГГГ-ММ-ДД или ДД.ММ.ГГГГ); название; тип (holiday/workday); ориентировочно (1/0)."
+
+msgid "Son tarih kuralları"
+msgstr "Правила сроков"
+
+msgid "Her dönem için bir görev, son tarihten önceki gün sayısı kadar önce otomatik oluşturulur."
+msgstr "Для каждого периода автоматически создаётся одна задача за указанное число дней до срока."
+
+msgid "gün"
+msgstr "дн."
+
+msgid "Tatilde ileri al"
+msgstr "Переносить с выходных"
+
+msgid "Aç"
+msgstr "Включить"
+
+msgid "Henüz kural yok"
+msgstr "Правил пока нет"
+
+msgid "Sıklık"
+msgstr "Периодичность"
+
+msgid "Aylık"
+msgstr "Ежемесячно"
+
+msgid "Yıllık"
+msgstr "Ежегодно"
+
+msgid "Bir kez"
+msgstr "Один раз"
+
+msgid "Gün (-1 = ay sonu)"
+msgstr "День (-1 = конец месяца)"
+
+msgid "Ay"
+msgstr "Месяц"
+
+msgid "Yıl (bir kez)"
+msgstr "Год (один раз)"
+
+msgid "Kaç gün önce"
+msgstr "За сколько дней"
 
 msgid "Öncelik"
 msgstr "Приоритет"
+
+msgid "Tatilde sonraki iş gününe al"
+msgstr "В выходной переносить на следующий рабочий день"
+
+msgid "Kural ekle"
+msgstr "Добавить правило"
+
+msgid "Takvim bağlantınız hazır"
+msgstr "Ссылка на календарь готова"
+
+msgid "Bu bağlantı yalnızca şimdi gösterilir; kaydedilmez. Takvim uygulamanıza “URL ile abone ol” diyerek ekleyin."
+msgstr "Эта ссылка показывается только сейчас и не сохраняется. Добавьте её в календарь через «подписаться по URL»."
+
+msgid "Takvim bağlantısı"
+msgstr "Ссылка на календарь"
+
+msgid "Takvim aboneliği (ICS)"
+msgstr "Подписка на календарь (ICS)"
+
+msgid "Tarihli görevleriniz salt okunur bir takvim olarak Google/Outlook/telefon takvimine eklenir. Bağlantıyı istediğiniz an iptal edebilirsiniz."
+msgstr "Задачи с датами появляются в Google/Outlook/телефоне как календарь только для чтения. Ссылку можно отозвать в любой момент."
+
+msgid "Görevlerim"
+msgstr "Мои задачи"
+
+msgid "Tatilleri de ekle"
+msgstr "Добавить праздники"
+
+msgid "Bağlantı oluştur"
+msgstr "Создать ссылку"
+
+msgid "iptal edildi"
+msgstr "отозвана"
+
+msgid "son kullanım"
+msgstr "последнее использование"
+
+msgid "İptal et"
+msgstr "Отозвать"
+
+msgid "Henüz bağlantı yok"
+msgstr "Ссылок пока нет"
+
+msgid "E-postadan görev"
+msgstr "Задача из письма"
+
+msgid "Açık. Yalnızca izinli göndericilerden gelen ve SPF/DKIM/DMARC doğrulaması geçen iletiler görev olur; her ileti bir kez işlenir."
+msgstr "Включено. Задачами становятся только письма от разрешённых отправителей, прошедшие SPF/DKIM/DMARC; каждое письмо обрабатывается один раз."
+
+msgid "Son çalışma"
+msgstr "Последний запуск"
+
+msgid "oluşturulan"
+msgstr "создано"
+
+msgid "reddedilen"
+msgstr "отклонено"
+
+msgid "Kapalı. Sunucuda MAIL_INGEST_ENABLED=1 ve IMAP ortam değişkenleri tanımlanınca açılır."
+msgstr "Выключено. Включается, когда на сервере заданы MAIL_INGEST_ENABLED=1 и переменные IMAP."
+
+msgid "Paylaş → Todo"
+msgstr "Поделиться → Todo"
+
+msgid "Başka uygulamalardan metin/bağlantı göndermek için oturum açıkken şu uç noktaya POST edin (CSRF belirteci gerekir):"
+msgstr "Чтобы отправлять текст/ссылки из других приложений, отправьте POST на этот адрес при активном входе (нужен токен CSRF):"
+
+msgid "Alanlar: text (zorunlu), client_id (UUID; aynı istek tekrarlanırsa ikinci görev oluşmaz). Yanıt: 201 yeni, 200 zaten var."
+msgstr "Поля: text (обязательно), client_id (UUID; повторный запрос не создаёт вторую задачу). Ответ: 201 новая, 200 уже существует."
+
+msgid "Sesle ekleme"
+msgstr "Голосовой ввод"
+
+msgid "Hızlı ekle penceresindeki mikrofon düğmesi tarayıcının konuşma tanıma özelliğini kullanır; destek yoksa düğme uyarı verir."
+msgstr "Кнопка микрофона в быстром добавлении использует распознавание речи браузера; если оно не поддерживается, показывается предупреждение."
+
+msgid "Günlük plan önerisi"
+msgstr "Предложенный план дня"
+
+msgid "Öncelik ve süre tahminine göre; gecikmişler önce."
+msgstr "По приоритету и оценке времени; сначала просроченные."
+
+msgid "Bugün için görev yok"
+msgstr "На сегодня задач нет"
+
+msgid "Günüme ekle"
+msgstr "Добавить в «Мой день»"
+
+msgid "Görev yok"
+msgstr "Нет задач"
+
+msgid "Yaklaşan son tarih yok"
+msgstr "Ближайших сроков нет"
+
+msgid "Kalan süre"
+msgstr "Осталось времени"
+
+msgid "Başlat"
+msgstr "Старт"
+
+msgid "Duraklat"
+msgstr "Пауза"
+
+msgid "Sıfırla"
+msgstr "Сбросить"
+
+msgid "Görevle odaklan"
+msgstr "Фокус на задаче"
+
+msgid "Odak sayfası"
+msgstr "Страница фокуса"
+
+msgid "Henüz not yok"
+msgstr "Заметок пока нет"
+
+msgid "Tüm notlar"
+msgstr "Все заметки"
+
+msgid "Gecikmiş görev yok"
+msgstr "Просроченных задач нет"
+
+msgid "Haftalık gözden geçirme"
+msgstr "Еженедельный обзор"
+
+msgid "Son 7 günde tamamlanan"
+msgstr "Выполнено за последние 7 дней"
+
+msgid "Açık görev"
+msgstr "Открытые задачи"
+
+msgid "Gecikmiş"
+msgstr "Просрочено"
+
+msgid "Toplam odak"
+msgstr "Всего фокуса"
+
+msgid "Kabul edildi"
+msgstr "Принято"
+
+msgid "Reddedildi"
+msgstr "Отклонено"
+
+msgid "Geçersiz kılındı"
+msgstr "Заменено"
+
+msgid "Önerildi"
+msgstr "Предложено"
+
+msgid "Düzenle"
+msgstr "Изменить"
+
+msgid "Geçersiz kılan karar"
+msgstr "Заменено решением"
+
+msgid "Neden"
+msgstr "Почему"
+
+msgid "Alternatifler"
+msgstr "Альтернативы"
+
+msgid "Bağlı görev"
+msgstr "Связанная задача"
+
+msgid "Bağlı proje"
+msgstr "Связанный проект"
+
+msgid "Geçersiz kıl"
+msgstr "Заменить"
+
+msgid "Karar defteri"
+msgstr "Журнал решений"
+
+msgid "Karar"
+msgstr "Решение"
+
+msgid "Karar tarihi"
+msgstr "Дата решения"
+
+msgid "Karar veren"
+msgstr "Кто решил"
+
+msgid "Kabul edilmiş bir kararda yapılan düzeltmeler etkinlik günlüğüne yazılır."
+msgstr "Исправления принятого решения записываются в журнал действий."
+
+msgid "Notlar"
+msgstr "Заметки"
+
+msgid "CSV indir"
+msgstr "Скачать CSV"
+
+msgid "Yeni karar"
+msgstr "Новое решение"
+
+msgid "Kararlarda ara…"
+msgstr "Поиск по решениям…"
+
+msgid "Kararlarda ara"
+msgstr "Поиск по решениям"
+
+msgid "Tüm durumlar"
+msgstr "Все статусы"
+
+msgid "Süz"
+msgstr "Фильтр"
+
+msgid "Henüz karar yok"
+msgstr "Решений пока нет"
+
+msgid "Sabitlemeyi kaldır"
+msgstr "Открепить"
+
+msgid "Sabitle"
+msgstr "Закрепить"
+
+msgid "Arşivden çıkar"
+msgstr "Вернуть из архива"
+
+msgid "Arşivle"
+msgstr "В архив"
+
+msgid "Başlıksız"
+msgstr "Без названия"
+
+msgid "Başlık"
+msgstr "Название"
+
+msgid "İçerik (Markdown)"
+msgstr "Содержимое (Markdown)"
+
+msgid "Markdown desteklenir; HTML ve resimler kapalıdır."
+msgstr "Поддерживается Markdown; HTML и изображения отключены."
+
+msgid "Etiketler"
+msgstr "Метки"
+
+msgid "Yeni not"
+msgstr "Новая заметка"
+
+msgid "Notlarda ara…"
+msgstr "Поиск по заметкам…"
+
+msgid "Notlarda ara"
+msgstr "Поиск по заметкам"
+
+msgid "Tüm etiketler"
+msgstr "Все метки"
+
+msgid "Arşiv"
+msgstr "Архив"
+
+msgid "Belge önizlemesi"
+msgstr "Предпросмотр документа"
+
+msgid "El yazısı okunmaz."
+msgstr "Рукописный текст не распознаётся."
+
+msgid "Dosyayı indir"
+msgstr "Скачать файл"
+
+msgid "Bu belge göreve çevrildi."
+msgstr "Этот документ превращён в задачу."
+
+msgid "Göreve git"
+msgstr "Перейти к задаче"
+
+msgid "Görev bilgileri"
+msgstr "Данные задачи"
+
+msgid "Öneriler belgeden çıkarıldı; düzeltebilirsiniz."
+msgstr "Подсказки извлечены из документа; их можно исправить."
+
+msgid "Son tarih"
+msgstr "Срок"
+
+msgid "Tutar"
+msgstr "Сумма"
+
+msgid "Not"
+msgstr "Заметка"
+
+msgid "Görev oluştur"
+msgstr "Создать задачу"
+
+msgid "Okunan metin"
+msgstr "Распознанный текст"
+
+msgid "Belgeyi sil"
+msgstr "Удалить документ"
+
+msgid "Belge yükle"
+msgstr "Загрузить документ"
+
+msgid "PDF, JPG, PNG, WEBP veya HEIC. Metinli PDF'lerde metin doğrudan okunur; taranmış sayfalar ve fotoğraflar Türkçe/Rusça/İngilizce okunur."
+msgstr "PDF, JPG, PNG, WEBP или HEIC. Текстовые PDF читаются напрямую; сканы и фото распознаются на турецком/русском/английском."
+
+msgid "El yazısı okunmaz; el yazısı belgelerde alanları kendiniz doldurun."
+msgstr "Рукописный текст не распознаётся; для рукописных документов заполните поля сами."
+
+msgid "Tesseract kurulu değil: metin okuma kapalı, yine de belgeyi yükleyip alanları elle doldurabilirsiniz."
+msgstr "Tesseract не установлен: распознавание отключено, но документ можно загрузить и заполнить поля вручную."
+
+msgid "Yükle ve oku"
+msgstr "Загрузить и распознать"
+
+msgid "Son belgeler"
+msgstr "Последние документы"
+
+msgid "Göreve çevrilmeyen belgeler 24 saat sonra silinir."
+msgstr "Документы, не превращённые в задачу, удаляются через 24 часа."
+
+msgid "Belge yok"
+msgstr "Документов нет"
+
+msgid "Dışa aktar"
+msgstr "Экспорт"
+
+msgid "Yalnızca kendi verileriniz. Excel için CSV; tam yedek ve taşıma için JSON."
+msgstr "Только ваши данные. CSV для Excel; JSON для полной копии и переноса."
+
+msgid "CSV (virgül)"
+msgstr "CSV (запятая)"
+
+msgid "CSV (noktalı virgül, Excel TR)"
+msgstr "CSV (точка с запятой, Excel TR)"
+
+msgid "JSON (tam)"
+msgstr "JSON (полный)"
+
+msgid "İçe aktar"
+msgstr "Импорт"
+
+msgid "Todo CSV'si ya da Todoist CSV'si (en fazla 2 MB, 5000 satır). Önce önizleme gösterilir; hiçbir şey onaylamadan eklenmez."
+msgstr "CSV из Todo или Todoist (до 2 МБ, 5000 строк). Сначала показывается предпросмотр; без подтверждения ничего не добавляется."
+
+msgid "Proje adı (isteğe bağlı)"
+msgstr "Название проекта (необязательно)"
+
+msgid "İçe aktarılacak görev sayısı"
+msgstr "Задач к импорту"
+
+msgid "Biçim"
+msgstr "Формат"
+
+msgid "alt görev"
+msgstr "подзадач"
+
+msgid "projeler"
+msgstr "проекты"
+
+msgid "bölümler"
+msgstr "разделы"
+
+msgid "İlk 15 satır gösteriliyor. Uyguladıktan sonra tek adımda geri alabilirsiniz (etkinlik günlüğü)."
+msgstr "Показаны первые 15 строк. После применения можно отменить одним действием (журнал действий)."
+
+msgid "Sağlık"
+msgstr "Состояние"
+
+msgid "Yedekleme"
+msgstr "Резервное копирование"
+
+msgid "Yedek anahtarı tanımlı değil (yedek_anahtar_uret)."
+msgstr "Ключ резервной копии не задан (yedek_anahtar_uret)."
+
+msgid "Son yedek"
+msgstr "Последняя копия"
+
+msgid "Şimdi yedekle"
+msgstr "Сделать копию сейчас"
+
+msgid "başarısız"
+msgstr "ошибка"
+
+msgid "Zamanlanmış işler"
+msgstr "Запланированные задания"
+
+msgid "sonraki"
+msgstr "следующий"
+
+msgid "Yedek saklamayı çalıştır"
+msgstr "Запустить очистку копий"
+
+msgid "Eski belgeleri temizle"
+msgstr "Очистить старые документы"
+
+msgid "E-posta kutusunu şimdi tara"
+msgstr "Проверить почту сейчас"
+
+msgid "Son başarısız işler"
+msgstr "Недавние неудачные задания"
+
+msgid "Etkinlik zinciri"
+msgstr "Цепочка действий"
+
+msgid "Zinciri doğrula"
+msgstr "Проверить цепочку"
+
+msgid "Etkinlik günlüğü kurulu değil."
+msgstr "Журнал действий не установлен."
+
+msgid "Bozuk kayıtlar"
+msgstr "Повреждённые записи"
+
+msgid "Zincir sağlam."
+msgstr "Цепочка цела."
+
+msgid "Bildirimler açıldı"
+msgstr "Уведомления включены"
+
+msgid "Bildirimler kapatıldı"
+msgstr "Уведомления отключены"
+
+msgid "Tarayıcı izni reddedildi"
+msgstr "Разрешение браузера отклонено"
+
+msgid "Bu tarayıcı anlık bildirimi desteklemiyor"
+msgstr "Этот браузер не поддерживает push-уведомления"
+
+msgid "Bildirim açılamadı"
+msgstr "Не удалось включить уведомления"
+
+msgid "Anlık bildirimler"
+msgstr "Push-уведомления"
+
+msgid "Sunucuda VAPID anahtarı tanımlı değil (vapid_anahtar_uret komutu)."
+msgstr "На сервере нет ключа VAPID (команда vapid_anahtar_uret)."
+
+msgid "Bu cihazda hatırlatmaları anlık bildirim olarak alın. Her cihaz ayrı açılır."
+msgstr "Получайте напоминания push-уведомлениями на этом устройстве. Каждое устройство включается отдельно."
+
+msgid "Bu cihazda aç"
+msgstr "Включить на этом устройстве"
+
+msgid "Bu cihazda kapat"
+msgstr "Отключить на этом устройстве"
+
+msgid "Test bildirimi gönder"
+msgstr "Отправить тестовое уведомление"
+
+msgid "Kayıtlı cihazlar"
+msgstr "Зарегистрированные устройства"
+
+msgid "pasif"
+msgstr "неактивно"
+
+msgid "Kaldır"
+msgstr "Убрать"
+
+msgid "Kayıtlı cihaz yok"
+msgstr "Нет зарегистрированных устройств"
+
+msgid "Hatırlatmalar"
+msgstr "Напоминания"
+
+msgid "dk önce"
+msgstr "мин до"
+
+msgid "Zamanında"
+msgstr "Вовремя"
+
+msgid "Uygulama"
+msgstr "В приложении"
+
+msgid "Bildirim"
+msgstr "Уведомление"
+
+msgid "tarih yok"
+msgstr "нет даты"
+
+msgid "Hatırlatma yok"
+msgstr "Напоминаний нет"
+
+msgid "Ne kadar önce"
+msgstr "За какое время"
+
+msgid "sa önce"
+msgstr "ч до"
+
+msgid "gün önce"
+msgstr "дн. до"
+
+msgid "Tarayıcı bildirimlerini aç"
+msgstr "Включить уведомления браузера"
+
+msgid "sürüklenebilir görev"
+msgstr "перетаскиваемая задача"
+
+msgid "Gelen Kutusu"
+msgstr "Входящие"
+
+msgid "Açıklama"
+msgstr "Описание"
+
+msgid "Saat"
+msgstr "Время"
 
 msgid "Tahmini süre (dk)"
 msgstr "Оценка времени (мин)"
 
 msgid "Proje"
 msgstr "Проект"
-
-msgid "Etiketler"
-msgstr "Метки"
 
 msgid "Kontrol listesi"
 msgstr "Чек-лист"
@@ -45,17 +741,8 @@ msgstr "Время фокуса"
 msgid "sn"
 msgstr "с"
 
-msgid "Kaydet"
-msgstr "Сохранить"
-
 msgid "Odaklan"
 msgstr "Фокус"
-
-msgid "Günüme ekle"
-msgstr "Добавить в «Мой день»"
-
-msgid "Sil"
-msgstr "Удалить"
 
 msgid "Ayrıntıları görmek için bir görev seçin."
 msgstr "Выберите задачу, чтобы увидеть подробности."
@@ -75,12 +762,6 @@ msgstr "Добавить голосом"
 msgid "Tarih, saat, #proje, @etiket, !öncelik ve tekrar yazabilirsiniz. Enter ile ekleyin."
 msgstr "Можно указать дату, время, #проект, @метку, !приоритет и повтор. Enter — добавить."
 
-msgid "Vazgeç"
-msgstr "Отмена"
-
-msgid "Ekle"
-msgstr "Добавить"
-
 msgid "Komut paleti"
 msgstr "Палитра команд"
 
@@ -99,9 +780,6 @@ msgstr "затем"
 msgid "Yeni proje"
 msgstr "Новый проект"
 
-msgid "Ad"
-msgstr "Название"
-
 msgid "Renk"
 msgstr "Цвет"
 
@@ -113,9 +791,6 @@ msgstr "Новая метка"
 
 msgid "Gelen kutusu boş"
 msgstr "Входящие пусты"
-
-msgid "Bugün için görev yok"
-msgstr "На сегодня задач нет"
 
 msgid "Önümüzdeki 7 gün boş"
 msgstr "Ближайшие 7 дней свободны"
@@ -162,6 +837,30 @@ msgstr "Панель"
 msgid "Odak"
 msgstr "Фокус"
 
+msgid "Daha fazla"
+msgstr "Ещё"
+
+msgid "Takvimler"
+msgstr "Календари"
+
+msgid "Belge tarama"
+msgstr "Сканирование документов"
+
+msgid "Yakalama"
+msgstr "Захват"
+
+msgid "Bildirimler"
+msgstr "Уведомления"
+
+msgid "Veri"
+msgstr "Данные"
+
+msgid "Hesap ayarları"
+msgstr "Настройки аккаунта"
+
+msgid "Sistem"
+msgstr "Система"
+
 msgid "Projeler"
 msgstr "Проекты"
 
@@ -185,9 +884,6 @@ msgstr "Корзина"
 
 msgid "Kısayollar"
 msgstr "Горячие клавиши"
-
-msgid "Dil"
-msgstr "Язык"
 
 msgid "Çıkış yap"
 msgstr "Выйти"
@@ -213,26 +909,50 @@ msgstr "Вперёд"
 msgid "Görünüm"
 msgstr "Вид"
 
-msgid "Ay"
-msgstr "Месяц"
-
 msgid "Hafta"
 msgstr "Неделя"
 
-msgid "Son 7 günde tamamlanan"
-msgstr "Выполнено за последние 7 дней"
+msgid "Pano öğesi taşındı"
+msgstr "Виджет перемещён"
 
-msgid "Açık görev"
-msgstr "Открытые задачи"
+msgid "Görünüm kaydedildi"
+msgstr "Вид сохранён"
 
-msgid "Gecikmiş"
-msgstr "Просрочено"
+msgid "Görünüm adı gerekli"
+msgstr "Нужно название вида"
 
-msgid "Toplam odak"
-msgstr "Всего фокуса"
+msgid "Taşımak için ok tuşlarını kullanın"
+msgstr "Для перемещения используйте стрелки"
 
-msgid "Haftalık tamamlama"
-msgstr "Выполнение за неделю"
+msgid "Odak seansı bitti"
+msgstr "Сеанс фокуса завершён"
+
+msgid "Varsayılan pano"
+msgstr "Панель по умолчанию"
+
+msgid "Pano öğesi ekle"
+msgstr "Добавить виджет"
+
+msgid "+ Öğe ekle"
+msgstr "+ Добавить виджет"
+
+msgid "Yeni görünüm adı"
+msgstr "Название нового вида"
+
+msgid "Farklı kaydet"
+msgstr "Сохранить как"
+
+msgid "Varsayılan yap"
+msgstr "Сделать по умолчанию"
+
+msgid "Görünümü sil"
+msgstr "Удалить вид"
+
+msgid "Başlıktaki tutamaçla sürükleyin veya tutamaç odaktayken ok tuşlarıyla sıralayın; S/M/L ile boyutu değiştirin."
+msgstr "Перетаскивайте за ручку в заголовке или меняйте порядок стрелками, когда ручка в фокусе; размер - S/M/L."
+
+msgid "Taşı"
+msgstr "Переместить"
 
 msgid "Yeni filtre"
 msgstr "Новый фильтр"
@@ -245,18 +965,6 @@ msgstr "Примеры: p1 & сегодня, просрочено | @срочн�
 
 msgid "Serbest odak seansı"
 msgstr "Свободный сеанс фокуса"
-
-msgid "Kalan süre"
-msgstr "Осталось времени"
-
-msgid "Duraklat"
-msgstr "Пауза"
-
-msgid "Başlat"
-msgstr "Старт"
-
-msgid "Sıfırla"
-msgstr "Сбросить"
 
 msgid "Atla"
 msgstr "Пропустить"
@@ -272,9 +980,6 @@ msgstr "Выберите задачу"
 
 msgid "Hepsini bugüne taşı"
 msgstr "Перенести все на сегодня"
-
-msgid "Görev yok"
-msgstr "Нет задач"
 
 msgid "Giriş"
 msgstr "Вход"
@@ -324,9 +1029,6 @@ msgstr "Повторить"
 msgid "Liste"
 msgstr "Список"
 
-msgid "Varsayılan yap"
-msgstr "Сделать по умолчанию"
-
 msgid "Bölümsüz"
 msgstr "Без раздела"
 
@@ -369,6 +1071,90 @@ msgstr "Ещё"
 msgid "Menü"
 msgstr "Меню"
 
+msgid "Saat geçersiz (SS:DD)"
+msgstr "Неверное время (ЧЧ:ММ)"
+
+msgid "Geçersiz dil"
+msgstr "Неверный язык"
+
+msgid "Geçersiz saat dilimi"
+msgstr "Неверный часовой пояс"
+
+msgid "Uygulama adını yalnızca yönetici değiştirebilir"
+msgstr "Название приложения может менять только администратор"
+
+msgid "Uygulama adı 1-60 karakter olmalı"
+msgstr "Название приложения должно быть длиной 1-60 символов"
+
+msgid "İki adımlı doğrulama zaten açık"
+msgstr "Двухэтапная проверка уже включена"
+
+msgid "Kod geçersiz"
+msgstr "Неверный код"
+
+msgid "Parola hatalı"
+msgstr "Неверный пароль"
+
+msgid "Oturum süresi doldu, yeniden giriş yapın"
+msgstr "Сеанс истёк, войдите снова"
+
+msgid "Ayarlar kaydedilemedi, alanları kontrol edin"
+msgstr "Настройки не сохранены, проверьте поля"
+
+msgid "Ayarlar kaydedildi"
+msgstr "Настройки сохранены"
+
+msgid "Uygulama adı kaydedildi"
+msgstr "Название приложения сохранено"
+
+msgid "Parola değiştirildi"
+msgstr "Пароль изменён"
+
+msgid "Kurtarma kodları"
+msgstr "Коды восстановления"
+
+msgid "İki adımlı doğrulama kapatıldı"
+msgstr "Двухэтапная проверка отключена"
+
+msgid "Bu işlem geri alınamaz"
+msgstr "Это действие нельзя отменить"
+
+msgid "Bu işlem zaten geri alındı"
+msgstr "Это действие уже отменено"
+
+msgid "İşlem bulunamadı"
+msgstr "Действие не найдено"
+
+msgid "Geri alındı"
+msgstr "Отменено"
+
+msgid "Dosya çok büyük (en fazla 1 MB)"
+msgstr "Файл слишком большой (макс. 1 МБ)"
+
+msgid "Dosya UTF-8 olmalı"
+msgstr "Файл должен быть в UTF-8"
+
+msgid "Çok fazla satır (en fazla 5000)"
+msgstr "Слишком много строк (макс. 5000)"
+
+msgid "Dosyada satır yok"
+msgstr "В файле нет строк"
+
+msgid "%(n)s tatil eklendi/güncellendi"
+msgstr "Добавлено/обновлено праздников: %(n)s"
+
+msgid "Tarih ve ad gerekli"
+msgstr "Нужны дата и название"
+
+msgid "Ad 1-80 karakter olmalı"
+msgstr "Название должно быть длиной 1-80 символов"
+
+msgid "En fazla 10 etkin takvim bağlantısı"
+msgstr "Не более 10 активных ссылок на календарь"
+
+msgid "Bağlantı iptal edildi"
+msgstr "Ссылка отозвана"
+
 msgid "Genel"
 msgstr "Общие"
 
@@ -405,11 +1191,164 @@ msgstr "Следующая задача"
 msgid "Önceki görev"
 msgstr "Предыдущая задача"
 
-msgid "Düzenle"
-msgstr "Изменить"
-
 msgid "Ayrıntıyı aç"
 msgstr "Открыть подробности"
+
+msgid "Varsayılan"
+msgstr "По умолчанию"
+
+msgid "Görünüm bulunamadı"
+msgstr "Вид не найден"
+
+msgid "Geçersiz istek"
+msgstr "Недопустимый запрос"
+
+msgid "Varsayılan görünüm değişti"
+msgstr "Вид по умолчанию изменён"
+
+msgid "Görünüm silindi"
+msgstr "Вид удалён"
+
+msgid "Tarihsiz"
+msgstr "Без даты"
+
+msgid "14 gündür dokunulmamış"
+msgstr "Не трогали 14 дней"
+
+msgid "Yaklaşan son tarihler"
+msgstr "Ближайшие сроки"
+
+msgid "Son notlar"
+msgstr "Последние заметки"
+
+msgid "Odak sayacı"
+msgstr "Таймер фокуса"
+
+msgid "Özet"
+msgstr "Сводка"
+
+msgid "Haftalık tamamlama"
+msgstr "Выполнение за неделю"
+
+msgid "Not düzenle"
+msgstr "Редактировать заметку"
+
+msgid "Tesseract kurulu değil; metin okunamadı. Alanları elle doldurabilirsiniz."
+msgstr "Tesseract не установлен; текст не распознан. Поля можно заполнить вручную."
+
+msgid "Metin okuma zaman aşımına uğradı."
+msgstr "Время распознавания текста истекло."
+
+msgid "Tesseract çalışmadı (dil verisi tur/rus/eng kurulu mu?). Alanları elle doldurabilirsiniz."
+msgstr "Tesseract не сработал (установлены ли языковые данные tur/rus/eng?). Поля можно заполнить вручную."
+
+msgid "Dosya seçilmedi"
+msgstr "Файл не выбран"
+
+msgid "Dosya çok büyük (en fazla %(mb)d MB)"
+msgstr "Файл слишком большой (макс. %(mb)d МБ)"
+
+msgid "Desteklenmeyen dosya türü (PDF, JPG, PNG, WEBP, HEIC)"
+msgstr "Неподдерживаемый тип файла (PDF, JPG, PNG, WEBP, HEIC)"
+
+msgid "Dosya okunamadı; alanları elle doldurabilirsiniz."
+msgstr "Файл не удалось прочитать; поля можно заполнить вручную."
+
+msgid "Tarih geçersiz"
+msgstr "Неверная дата"
+
+msgid "Başlık 1-500 karakter olmalı"
+msgstr "Заголовок должен быть длиной 1-500 символов"
+
+msgid "Bu belge zaten göreve çevrildi"
+msgstr "Этот документ уже превращён в задачу"
+
+msgid "Tutar: %(a)s"
+msgstr "Сумма: %(a)s"
+
+msgid "Belge: %(n)s"
+msgstr "Документ: %(n)s"
+
+msgid "Belge"
+msgstr "Документ"
+
+msgid "Görev oluşturuldu"
+msgstr "Задача создана"
+
+msgid "Dosya 2 MB sınırını aşıyor"
+msgstr "Файл превышает лимит 2 МБ"
+
+msgid "Dosya kodlaması okunamadı"
+msgstr "Не удалось определить кодировку файла"
+
+msgid "CSV biçimi tanınmadı (Todo dışa aktarımı ya da Todoist bekleniyor)"
+msgstr "Формат CSV не распознан (ожидается экспорт Todo или Todoist)"
+
+msgid "En fazla %(n)d satır içe aktarılabilir"
+msgstr "Можно импортировать не более %(n)d строк"
+
+msgid "Satır %(l)d: sayı alanı geçersiz"
+msgstr "Строка %(l)d: неверное числовое поле"
+
+msgid "Satır %(l)d: tarih anlaşılamadı (“%(d)s”)"
+msgstr "Строка %(l)d: дата не распознана («%(d)s»)"
+
+msgid "Satır %(l)d: tarih geçersiz"
+msgstr "Строка %(l)d: неверная дата"
+
+msgid "Satır %(l)d: başlık boş, atlandı"
+msgstr "Строка %(l)d: пустой заголовок, пропущена"
+
+msgid "Satır %(l)d: başlık çok uzun, atlandı"
+msgstr "Строка %(l)d: слишком длинный заголовок, пропущена"
+
+msgid "İçe aktarılacak görev bulunamadı"
+msgstr "Не найдено задач для импорта"
+
+msgid "Veri: dışa/içe aktar"
+msgstr "Данные: экспорт / импорт"
+
+msgid "İçe aktarılacak önizleme yok ya da zaten uygulandı"
+msgstr "Нет предпросмотра для импорта или он уже применён"
+
+msgid "%(n)d görev içe aktarıldı"
+msgstr "Импортировано задач: %(n)d"
+
+msgid "Yedek alınamadı: %(e)s"
+msgstr "Не удалось сделать копию: %(e)s"
+
+msgid "Geçersiz bildirim adresi"
+msgstr "Неверный адрес уведомлений"
+
+msgid "Eksik abonelik anahtarı"
+msgstr "Отсутствует ключ подписки"
+
+msgid "Test bildirimi"
+msgstr "Тестовое уведомление"
+
+msgid "Bildirimler çalışıyor."
+msgstr "Уведомления работают."
+
+msgid "%(n)d cihaza gönderildi"
+msgstr "Отправлено на устройств: %(n)d"
+
+msgid "Gönderilemedi (anahtar ya da abonelik yok)"
+msgstr "Не удалось отправить (нет ключа или подписки)"
+
+msgid "Hatırlatma: %(title)s"
+msgstr "Напоминание: %(title)s"
+
+msgid "Görev: %(title)s"
+msgstr "Задача: %(title)s"
+
+msgid "Hatırlatma bulunamadı"
+msgstr "Напоминание не найдено"
+
+msgid "Ertelendi"
+msgstr "Отложено"
+
+msgid "Geçersiz tarih"
+msgstr "Неверная дата"
 
 msgid "Hızlı ekle: q tuşuna basın ve «yarın 15:00 rapor yaz #İş !1» yazın"
 msgstr "Быстрое добавление: нажмите q и введите «завтра 15:00 написать отчёт #Работа !1»"
@@ -516,9 +1455,6 @@ msgstr "Задача не найдена"
 msgid "Görev zaten güncellenmiş"
 msgstr "Задача уже обновлена"
 
-msgid "Geçersiz istek"
-msgstr "Недопустимый запрос"
-
 msgid "Görev yeniden açıldı"
 msgstr "Задача открыта снова"
 
@@ -554,9 +1490,6 @@ msgstr "Эта задача уже добавлена"
 
 msgid "Proje oluşturuldu"
 msgstr "Проект создан"
-
-msgid "Görünüm kaydedildi"
-msgstr "Вид сохранён"
 
 msgid "Proje silindi"
 msgstr "Проект удалён"

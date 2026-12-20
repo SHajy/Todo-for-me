@@ -3,38 +3,734 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: en\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "sürüklenebilir görev"
-msgstr "draggable task"
+msgid "Çok fazla deneme"
+msgstr "Too many attempts"
+
+msgid "Çok fazla başarısız deneme"
+msgstr "Too many failed attempts"
+
+msgid "Güvenlik için giriş geçici olarak kilitlendi. Daha sonra yeniden deneyin."
+msgstr "Sign-in is temporarily locked for security. Try again later."
+
+msgid "İki adımlı doğrulama"
+msgstr "Two-step verification"
+
+msgid "Doğrulayıcı uygulamanızdaki 6 haneli kodu ya da bir kurtarma kodunu girin."
+msgstr "Enter the 6-digit code from your authenticator app or a recovery code."
+
+msgid "Kod hatalı."
+msgstr "The code is wrong."
+
+msgid "Kod"
+msgstr "Code"
+
+msgid "Doğrula"
+msgstr "Verify"
+
+msgid "İki adımlı doğrulama açıldı"
+msgstr "Two-step verification is on"
+
+msgid "Kurtarma kodlarını güvenli bir yere kaydedin. Her biri bir kez kullanılır ve bir daha gösterilmez."
+msgstr "Save the recovery codes somewhere safe. Each works once and will not be shown again."
+
+msgid "Tamam"
+msgstr "Done"
+
+msgid "Tercihler"
+msgstr "Preferences"
+
+msgid "Dil"
+msgstr "Language"
+
+msgid "Saat dilimi"
+msgstr "Time zone"
+
+msgid "Varsayılan hatırlatma saati"
+msgstr "Default reminder time"
+
+msgid "Bildirim kanalları"
+msgstr "Notification channels"
+
+msgid "Uygulama içi"
+msgstr "In-app"
+
+msgid "Anlık bildirim (push)"
+msgstr "Push notification"
+
+msgid "E-posta"
+msgstr "Email"
+
+msgid "Kaydet"
+msgstr "Save"
+
+msgid "Uygulama adı"
+msgstr "App name"
+
+msgid "Ad"
+msgstr "Name"
+
+msgid "Parola değiştir"
+msgstr "Change password"
+
+msgid "Mevcut parola"
+msgstr "Current password"
+
+msgid "Yeni parola"
+msgstr "New password"
+
+msgid "Yeni parola (tekrar)"
+msgstr "New password (again)"
+
+msgid "Parolayı değiştir"
+msgstr "Change the password"
+
+msgid "İki adımlı doğrulama (TOTP)"
+msgstr "Two-step verification (TOTP)"
+
+msgid "Açık. Girişte doğrulayıcı kodu istenir."
+msgstr "On. A verifier code is asked at sign-in."
+
+msgid "Kapatmak için parolanız"
+msgstr "Your password, to turn it off"
 
 msgid "Kapat"
 msgstr "Close"
 
-msgid "Gelen Kutusu"
-msgstr "Inbox"
+msgid "İsteğe bağlı. Açarsanız girişte parolaya ek olarak kod istenir."
+msgstr "Optional. If you turn it on, a code is asked at sign-in besides the password."
 
-msgid "Başlık"
-msgstr "Title"
+msgid "Kurulumu başlat"
+msgstr "Start setup"
 
-msgid "Açıklama"
-msgstr "Description"
+msgid "Doğrulayıcı uygulamayı bağlayın"
+msgstr "Connect an authenticator app"
+
+msgid "QR kodu doğrulayıcı uygulamanızla (Google Authenticator, Aegis, 2FAS…) tarayın."
+msgstr "Scan the QR code with your authenticator app (Google Authenticator, Aegis, 2FAS…)."
+
+msgid "QR kodu"
+msgstr "QR code"
+
+msgid "Tarayamıyorsanız yedek anahtarı elle girin:"
+msgstr "If you cannot scan, enter the backup key by hand:"
+
+msgid "Uygulamadaki 6 haneli kod"
+msgstr "6-digit code from the app"
+
+msgid "Doğrula ve aç"
+msgstr "Verify and turn on"
+
+msgid "İçe aktarma önizlemesi"
+msgstr "Import preview"
+
+msgid "Onaylamadan hiçbir şey kaydedilmez. Tahmini tarihler işaretlenir."
+msgstr "Nothing is saved until you confirm. Estimated dates are flagged."
 
 msgid "Tarih"
 msgstr "Date"
 
-msgid "Saat"
-msgstr "Time"
+msgid "Tür"
+msgstr "Type"
+
+msgid "Durum"
+msgstr "Status"
+
+msgid "Çalışma günü"
+msgstr "Working day"
+
+msgid "Tatil"
+msgstr "Holiday"
+
+msgid "Tahmini"
+msgstr "Estimated"
+
+msgid "Hatalı satır"
+msgstr "Invalid row"
+
+msgid "Var, güncellenecek"
+msgstr "Exists, will be updated"
+
+msgid "Yeni"
+msgstr "New"
+
+msgid "Onayla ve içe aktar"
+msgstr "Confirm and import"
+
+msgid "Vazgeç"
+msgstr "Cancel"
+
+msgid "Tatiller ve çalışma günleri"
+msgstr "Holidays and working days"
+
+msgid "Yıl"
+msgstr "Year"
+
+msgid "Göster"
+msgstr "Show"
+
+msgid "Sil"
+msgstr "Delete"
+
+msgid "Bu yıl için tatil yok"
+msgstr "No holidays for this year"
+
+msgid "Ekle"
+msgstr "Add"
+
+msgid "CSV dosyası"
+msgstr "CSV file"
+
+msgid "Önizle"
+msgstr "Preview"
+
+msgid "CSV: noktalı virgülle ayrılmış, UTF-8. Sütunlar: tarih (YYYY-AA-GG veya GG.AA.YYYY); ad; tür (tatil/çalışma günü); tahmini (1/0)."
+msgstr "CSV: semicolon separated, UTF-8. Columns: date (YYYY-MM-DD or DD.MM.YYYY); name; type (holiday/workday); estimated (1/0)."
+
+msgid "Son tarih kuralları"
+msgstr "Deadline rules"
+
+msgid "Her dönem için bir görev, son tarihten önceki gün sayısı kadar önce otomatik oluşturulur."
+msgstr "One task per period is created automatically, that many days before the deadline."
+
+msgid "gün"
+msgstr "days"
+
+msgid "Tatilde ileri al"
+msgstr "Shift past holidays"
+
+msgid "Aç"
+msgstr "Enable"
+
+msgid "Henüz kural yok"
+msgstr "No rules yet"
+
+msgid "Sıklık"
+msgstr "Frequency"
+
+msgid "Aylık"
+msgstr "Monthly"
+
+msgid "Yıllık"
+msgstr "Yearly"
+
+msgid "Bir kez"
+msgstr "Once"
+
+msgid "Gün (-1 = ay sonu)"
+msgstr "Day (-1 = end of month)"
+
+msgid "Ay"
+msgstr "Month"
+
+msgid "Yıl (bir kez)"
+msgstr "Year (once)"
+
+msgid "Kaç gün önce"
+msgstr "Days before"
 
 msgid "Öncelik"
 msgstr "Priority"
+
+msgid "Tatilde sonraki iş gününe al"
+msgstr "Move to next business day on holidays"
+
+msgid "Kural ekle"
+msgstr "Add rule"
+
+msgid "Takvim bağlantınız hazır"
+msgstr "Your calendar link is ready"
+
+msgid "Bu bağlantı yalnızca şimdi gösterilir; kaydedilmez. Takvim uygulamanıza “URL ile abone ol” diyerek ekleyin."
+msgstr "This link is shown only now and is not stored. Add it to your calendar app with “subscribe by URL”."
+
+msgid "Takvim bağlantısı"
+msgstr "Calendar link"
+
+msgid "Takvim aboneliği (ICS)"
+msgstr "Calendar subscription (ICS)"
+
+msgid "Tarihli görevleriniz salt okunur bir takvim olarak Google/Outlook/telefon takvimine eklenir. Bağlantıyı istediğiniz an iptal edebilirsiniz."
+msgstr "Your dated tasks appear as a read-only calendar in Google/Outlook/your phone. You can revoke the link at any time."
+
+msgid "Görevlerim"
+msgstr "My tasks"
+
+msgid "Tatilleri de ekle"
+msgstr "Include holidays"
+
+msgid "Bağlantı oluştur"
+msgstr "Create link"
+
+msgid "iptal edildi"
+msgstr "revoked"
+
+msgid "son kullanım"
+msgstr "last used"
+
+msgid "İptal et"
+msgstr "Revoke"
+
+msgid "Henüz bağlantı yok"
+msgstr "No links yet"
+
+msgid "E-postadan görev"
+msgstr "Task from e-mail"
+
+msgid "Açık. Yalnızca izinli göndericilerden gelen ve SPF/DKIM/DMARC doğrulaması geçen iletiler görev olur; her ileti bir kez işlenir."
+msgstr "On. Only messages from allowed senders that pass SPF/DKIM/DMARC become tasks; each message is processed once."
+
+msgid "Son çalışma"
+msgstr "Last run"
+
+msgid "oluşturulan"
+msgstr "created"
+
+msgid "reddedilen"
+msgstr "rejected"
+
+msgid "Kapalı. Sunucuda MAIL_INGEST_ENABLED=1 ve IMAP ortam değişkenleri tanımlanınca açılır."
+msgstr "Off. Turns on when MAIL_INGEST_ENABLED=1 and the IMAP environment variables are set on the server."
+
+msgid "Paylaş → Todo"
+msgstr "Share → Todo"
+
+msgid "Başka uygulamalardan metin/bağlantı göndermek için oturum açıkken şu uç noktaya POST edin (CSRF belirteci gerekir):"
+msgstr "To send text/links from other apps, POST to this endpoint while signed in (a CSRF token is required):"
+
+msgid "Alanlar: text (zorunlu), client_id (UUID; aynı istek tekrarlanırsa ikinci görev oluşmaz). Yanıt: 201 yeni, 200 zaten var."
+msgstr "Fields: text (required), client_id (UUID; a repeated request creates no second task). Response: 201 new, 200 already exists."
+
+msgid "Sesle ekleme"
+msgstr "Voice input"
+
+msgid "Hızlı ekle penceresindeki mikrofon düğmesi tarayıcının konuşma tanıma özelliğini kullanır; destek yoksa düğme uyarı verir."
+msgstr "The microphone button in quick add uses the browser speech recognition; without support it shows a warning."
+
+msgid "Günlük plan önerisi"
+msgstr "Daily plan suggestion"
+
+msgid "Öncelik ve süre tahminine göre; gecikmişler önce."
+msgstr "By priority and estimate; overdue first."
+
+msgid "Bugün için görev yok"
+msgstr "No tasks for today"
+
+msgid "Günüme ekle"
+msgstr "Add to My Day"
+
+msgid "Görev yok"
+msgstr "No tasks"
+
+msgid "Yaklaşan son tarih yok"
+msgstr "No upcoming deadlines"
+
+msgid "Kalan süre"
+msgstr "Time left"
+
+msgid "Başlat"
+msgstr "Start"
+
+msgid "Duraklat"
+msgstr "Pause"
+
+msgid "Sıfırla"
+msgstr "Reset"
+
+msgid "Görevle odaklan"
+msgstr "Focus on task"
+
+msgid "Odak sayfası"
+msgstr "Focus page"
+
+msgid "Henüz not yok"
+msgstr "No notes yet"
+
+msgid "Tüm notlar"
+msgstr "All notes"
+
+msgid "Gecikmiş görev yok"
+msgstr "No overdue tasks"
+
+msgid "Haftalık gözden geçirme"
+msgstr "Weekly review"
+
+msgid "Son 7 günde tamamlanan"
+msgstr "Completed in the last 7 days"
+
+msgid "Açık görev"
+msgstr "Open tasks"
+
+msgid "Gecikmiş"
+msgstr "Overdue"
+
+msgid "Toplam odak"
+msgstr "Total focus"
+
+msgid "Kabul edildi"
+msgstr "Accepted"
+
+msgid "Reddedildi"
+msgstr "Rejected"
+
+msgid "Geçersiz kılındı"
+msgstr "Superseded"
+
+msgid "Önerildi"
+msgstr "Proposed"
+
+msgid "Düzenle"
+msgstr "Edit"
+
+msgid "Geçersiz kılan karar"
+msgstr "Superseded by"
+
+msgid "Neden"
+msgstr "Why"
+
+msgid "Alternatifler"
+msgstr "Alternatives"
+
+msgid "Bağlı görev"
+msgstr "Linked task"
+
+msgid "Bağlı proje"
+msgstr "Linked project"
+
+msgid "Geçersiz kıl"
+msgstr "Supersede"
+
+msgid "Karar defteri"
+msgstr "Decision log"
+
+msgid "Karar"
+msgstr "Decision"
+
+msgid "Karar tarihi"
+msgstr "Decision date"
+
+msgid "Karar veren"
+msgstr "Decided by"
+
+msgid "Kabul edilmiş bir kararda yapılan düzeltmeler etkinlik günlüğüne yazılır."
+msgstr "Corrections to an accepted decision are written to the activity log."
+
+msgid "Notlar"
+msgstr "Notes"
+
+msgid "CSV indir"
+msgstr "Download CSV"
+
+msgid "Yeni karar"
+msgstr "New decision"
+
+msgid "Kararlarda ara…"
+msgstr "Search decisions…"
+
+msgid "Kararlarda ara"
+msgstr "Search decisions"
+
+msgid "Tüm durumlar"
+msgstr "All statuses"
+
+msgid "Süz"
+msgstr "Filter"
+
+msgid "Henüz karar yok"
+msgstr "No decisions yet"
+
+msgid "Sabitlemeyi kaldır"
+msgstr "Unpin"
+
+msgid "Sabitle"
+msgstr "Pin"
+
+msgid "Arşivden çıkar"
+msgstr "Unarchive"
+
+msgid "Arşivle"
+msgstr "Archive"
+
+msgid "Başlıksız"
+msgstr "Untitled"
+
+msgid "Başlık"
+msgstr "Title"
+
+msgid "İçerik (Markdown)"
+msgstr "Content (Markdown)"
+
+msgid "Markdown desteklenir; HTML ve resimler kapalıdır."
+msgstr "Markdown is supported; HTML and images are disabled."
+
+msgid "Etiketler"
+msgstr "Labels"
+
+msgid "Yeni not"
+msgstr "New note"
+
+msgid "Notlarda ara…"
+msgstr "Search notes…"
+
+msgid "Notlarda ara"
+msgstr "Search notes"
+
+msgid "Tüm etiketler"
+msgstr "All labels"
+
+msgid "Arşiv"
+msgstr "Archive"
+
+msgid "Belge önizlemesi"
+msgstr "Document preview"
+
+msgid "El yazısı okunmaz."
+msgstr "Handwriting is not read."
+
+msgid "Dosyayı indir"
+msgstr "Download file"
+
+msgid "Bu belge göreve çevrildi."
+msgstr "This document was turned into a task."
+
+msgid "Göreve git"
+msgstr "Go to task"
+
+msgid "Görev bilgileri"
+msgstr "Task details"
+
+msgid "Öneriler belgeden çıkarıldı; düzeltebilirsiniz."
+msgstr "Suggestions were extracted from the document; you can edit them."
+
+msgid "Son tarih"
+msgstr "Due date"
+
+msgid "Tutar"
+msgstr "Amount"
+
+msgid "Not"
+msgstr "Note"
+
+msgid "Görev oluştur"
+msgstr "Create task"
+
+msgid "Okunan metin"
+msgstr "Recognised text"
+
+msgid "Belgeyi sil"
+msgstr "Delete document"
+
+msgid "Belge yükle"
+msgstr "Upload document"
+
+msgid "PDF, JPG, PNG, WEBP veya HEIC. Metinli PDF'lerde metin doğrudan okunur; taranmış sayfalar ve fotoğraflar Türkçe/Rusça/İngilizce okunur."
+msgstr "PDF, JPG, PNG, WEBP or HEIC. Text PDFs are read directly; scanned pages and photos are read in Turkish/Russian/English."
+
+msgid "El yazısı okunmaz; el yazısı belgelerde alanları kendiniz doldurun."
+msgstr "Handwriting is not read; for handwritten documents fill the fields yourself."
+
+msgid "Tesseract kurulu değil: metin okuma kapalı, yine de belgeyi yükleyip alanları elle doldurabilirsiniz."
+msgstr "Tesseract is not installed: text reading is off, but you can still upload the document and fill the fields by hand."
+
+msgid "Yükle ve oku"
+msgstr "Upload and read"
+
+msgid "Son belgeler"
+msgstr "Recent documents"
+
+msgid "Göreve çevrilmeyen belgeler 24 saat sonra silinir."
+msgstr "Documents not turned into a task are deleted after 24 hours."
+
+msgid "Belge yok"
+msgstr "No documents"
+
+msgid "Dışa aktar"
+msgstr "Export"
+
+msgid "Yalnızca kendi verileriniz. Excel için CSV; tam yedek ve taşıma için JSON."
+msgstr "Only your own data. CSV for Excel; JSON for a full copy and moving."
+
+msgid "CSV (virgül)"
+msgstr "CSV (comma)"
+
+msgid "CSV (noktalı virgül, Excel TR)"
+msgstr "CSV (semicolon, Excel TR)"
+
+msgid "JSON (tam)"
+msgstr "JSON (full)"
+
+msgid "İçe aktar"
+msgstr "Import"
+
+msgid "Todo CSV'si ya da Todoist CSV'si (en fazla 2 MB, 5000 satır). Önce önizleme gösterilir; hiçbir şey onaylamadan eklenmez."
+msgstr "A Todo CSV or a Todoist CSV (max 2 MB, 5000 rows). A preview comes first; nothing is added until you confirm."
+
+msgid "Proje adı (isteğe bağlı)"
+msgstr "Project name (optional)"
+
+msgid "İçe aktarılacak görev sayısı"
+msgstr "Tasks to import"
+
+msgid "Biçim"
+msgstr "Format"
+
+msgid "alt görev"
+msgstr "subtasks"
+
+msgid "projeler"
+msgstr "projects"
+
+msgid "bölümler"
+msgstr "sections"
+
+msgid "İlk 15 satır gösteriliyor. Uyguladıktan sonra tek adımda geri alabilirsiniz (etkinlik günlüğü)."
+msgstr "The first 15 rows are shown. After applying you can undo it in one step (activity log)."
+
+msgid "Sağlık"
+msgstr "Health"
+
+msgid "Yedekleme"
+msgstr "Backup"
+
+msgid "Yedek anahtarı tanımlı değil (yedek_anahtar_uret)."
+msgstr "No backup key is set (yedek_anahtar_uret)."
+
+msgid "Son yedek"
+msgstr "Last backup"
+
+msgid "Şimdi yedekle"
+msgstr "Back up now"
+
+msgid "başarısız"
+msgstr "failed"
+
+msgid "Zamanlanmış işler"
+msgstr "Scheduled jobs"
+
+msgid "sonraki"
+msgstr "next"
+
+msgid "Yedek saklamayı çalıştır"
+msgstr "Run backup retention"
+
+msgid "Eski belgeleri temizle"
+msgstr "Clean old documents"
+
+msgid "E-posta kutusunu şimdi tara"
+msgstr "Check the mailbox now"
+
+msgid "Son başarısız işler"
+msgstr "Recent failed jobs"
+
+msgid "Etkinlik zinciri"
+msgstr "Activity chain"
+
+msgid "Zinciri doğrula"
+msgstr "Verify chain"
+
+msgid "Etkinlik günlüğü kurulu değil."
+msgstr "The activity log is not installed."
+
+msgid "Bozuk kayıtlar"
+msgstr "Broken records"
+
+msgid "Zincir sağlam."
+msgstr "The chain is intact."
+
+msgid "Bildirimler açıldı"
+msgstr "Notifications turned on"
+
+msgid "Bildirimler kapatıldı"
+msgstr "Notifications turned off"
+
+msgid "Tarayıcı izni reddedildi"
+msgstr "Browser permission denied"
+
+msgid "Bu tarayıcı anlık bildirimi desteklemiyor"
+msgstr "This browser does not support push notifications"
+
+msgid "Bildirim açılamadı"
+msgstr "Could not turn notifications on"
+
+msgid "Anlık bildirimler"
+msgstr "Push notifications"
+
+msgid "Sunucuda VAPID anahtarı tanımlı değil (vapid_anahtar_uret komutu)."
+msgstr "No VAPID key on the server (vapid_anahtar_uret command)."
+
+msgid "Bu cihazda hatırlatmaları anlık bildirim olarak alın. Her cihaz ayrı açılır."
+msgstr "Get reminders as push notifications on this device. Each device is turned on separately."
+
+msgid "Bu cihazda aç"
+msgstr "Turn on for this device"
+
+msgid "Bu cihazda kapat"
+msgstr "Turn off for this device"
+
+msgid "Test bildirimi gönder"
+msgstr "Send a test notification"
+
+msgid "Kayıtlı cihazlar"
+msgstr "Registered devices"
+
+msgid "pasif"
+msgstr "inactive"
+
+msgid "Kaldır"
+msgstr "Remove"
+
+msgid "Kayıtlı cihaz yok"
+msgstr "No registered devices"
+
+msgid "Hatırlatmalar"
+msgstr "Reminders"
+
+msgid "dk önce"
+msgstr "min before"
+
+msgid "Zamanında"
+msgstr "On time"
+
+msgid "Uygulama"
+msgstr "In app"
+
+msgid "Bildirim"
+msgstr "Push"
+
+msgid "tarih yok"
+msgstr "no date"
+
+msgid "Hatırlatma yok"
+msgstr "No reminders"
+
+msgid "Ne kadar önce"
+msgstr "How long before"
+
+msgid "sa önce"
+msgstr "h before"
+
+msgid "gün önce"
+msgstr "day before"
+
+msgid "Tarayıcı bildirimlerini aç"
+msgstr "Enable browser notifications"
+
+msgid "sürüklenebilir görev"
+msgstr "draggable task"
+
+msgid "Gelen Kutusu"
+msgstr "Inbox"
+
+msgid "Açıklama"
+msgstr "Description"
+
+msgid "Saat"
+msgstr "Time"
 
 msgid "Tahmini süre (dk)"
 msgstr "Estimated time (min)"
 
 msgid "Proje"
 msgstr "Project"
-
-msgid "Etiketler"
-msgstr "Labels"
 
 msgid "Kontrol listesi"
 msgstr "Checklist"
@@ -45,17 +741,8 @@ msgstr "Focus time"
 msgid "sn"
 msgstr "s"
 
-msgid "Kaydet"
-msgstr "Save"
-
 msgid "Odaklan"
 msgstr "Focus"
-
-msgid "Günüme ekle"
-msgstr "Add to My Day"
-
-msgid "Sil"
-msgstr "Delete"
 
 msgid "Ayrıntıları görmek için bir görev seçin."
 msgstr "Select a task to see its details."
@@ -75,12 +762,6 @@ msgstr "Add by voice"
 msgid "Tarih, saat, #proje, @etiket, !öncelik ve tekrar yazabilirsiniz. Enter ile ekleyin."
 msgstr "You can type a date, time, #project, @label, !priority and repeat. Press Enter to add."
 
-msgid "Vazgeç"
-msgstr "Cancel"
-
-msgid "Ekle"
-msgstr "Add"
-
 msgid "Komut paleti"
 msgstr "Command palette"
 
@@ -99,9 +780,6 @@ msgstr "then"
 msgid "Yeni proje"
 msgstr "New project"
 
-msgid "Ad"
-msgstr "Name"
-
 msgid "Renk"
 msgstr "Color"
 
@@ -113,9 +791,6 @@ msgstr "New label"
 
 msgid "Gelen kutusu boş"
 msgstr "Your inbox is empty"
-
-msgid "Bugün için görev yok"
-msgstr "No tasks for today"
 
 msgid "Önümüzdeki 7 gün boş"
 msgstr "The next 7 days are clear"
@@ -162,6 +837,30 @@ msgstr "Dashboard"
 msgid "Odak"
 msgstr "Focus"
 
+msgid "Daha fazla"
+msgstr "More"
+
+msgid "Takvimler"
+msgstr "Calendars"
+
+msgid "Belge tarama"
+msgstr "Document scan"
+
+msgid "Yakalama"
+msgstr "Capture"
+
+msgid "Bildirimler"
+msgstr "Notifications"
+
+msgid "Veri"
+msgstr "Data"
+
+msgid "Hesap ayarları"
+msgstr "Account settings"
+
+msgid "Sistem"
+msgstr "System"
+
 msgid "Projeler"
 msgstr "Projects"
 
@@ -185,9 +884,6 @@ msgstr "Trash"
 
 msgid "Kısayollar"
 msgstr "Shortcuts"
-
-msgid "Dil"
-msgstr "Language"
 
 msgid "Çıkış yap"
 msgstr "Sign out"
@@ -213,26 +909,50 @@ msgstr "Next"
 msgid "Görünüm"
 msgstr "View"
 
-msgid "Ay"
-msgstr "Month"
-
 msgid "Hafta"
 msgstr "Week"
 
-msgid "Son 7 günde tamamlanan"
-msgstr "Completed in the last 7 days"
+msgid "Pano öğesi taşındı"
+msgstr "Widget moved"
 
-msgid "Açık görev"
-msgstr "Open tasks"
+msgid "Görünüm kaydedildi"
+msgstr "View saved"
 
-msgid "Gecikmiş"
-msgstr "Overdue"
+msgid "Görünüm adı gerekli"
+msgstr "A view name is required"
 
-msgid "Toplam odak"
-msgstr "Total focus"
+msgid "Taşımak için ok tuşlarını kullanın"
+msgstr "Use the arrow keys to move"
 
-msgid "Haftalık tamamlama"
-msgstr "Weekly completion"
+msgid "Odak seansı bitti"
+msgstr "Focus session finished"
+
+msgid "Varsayılan pano"
+msgstr "Default dashboard"
+
+msgid "Pano öğesi ekle"
+msgstr "Add widget"
+
+msgid "+ Öğe ekle"
+msgstr "+ Add widget"
+
+msgid "Yeni görünüm adı"
+msgstr "New view name"
+
+msgid "Farklı kaydet"
+msgstr "Save as"
+
+msgid "Varsayılan yap"
+msgstr "Make default"
+
+msgid "Görünümü sil"
+msgstr "Delete view"
+
+msgid "Başlıktaki tutamaçla sürükleyin veya tutamaç odaktayken ok tuşlarıyla sıralayın; S/M/L ile boyutu değiştirin."
+msgstr "Drag by the handle in the header, or reorder with the arrow keys while the handle is focused; change size with S/M/L."
+
+msgid "Taşı"
+msgstr "Move"
 
 msgid "Yeni filtre"
 msgstr "New filter"
@@ -245,18 +965,6 @@ msgstr "Examples: p1 & today, overdue | @urgent, #Work & !p4"
 
 msgid "Serbest odak seansı"
 msgstr "Free focus session"
-
-msgid "Kalan süre"
-msgstr "Time left"
-
-msgid "Duraklat"
-msgstr "Pause"
-
-msgid "Başlat"
-msgstr "Start"
-
-msgid "Sıfırla"
-msgstr "Reset"
 
 msgid "Atla"
 msgstr "Skip"
@@ -272,9 +980,6 @@ msgstr "Pick a task"
 
 msgid "Hepsini bugüne taşı"
 msgstr "Move all to today"
-
-msgid "Görev yok"
-msgstr "No tasks"
 
 msgid "Giriş"
 msgstr "Sign in"
@@ -324,9 +1029,6 @@ msgstr "Try again"
 msgid "Liste"
 msgstr "List"
 
-msgid "Varsayılan yap"
-msgstr "Make default"
-
 msgid "Bölümsüz"
 msgstr "No section"
 
@@ -369,6 +1071,90 @@ msgstr "More"
 msgid "Menü"
 msgstr "Menu"
 
+msgid "Saat geçersiz (SS:DD)"
+msgstr "Invalid time (HH:MM)"
+
+msgid "Geçersiz dil"
+msgstr "Invalid language"
+
+msgid "Geçersiz saat dilimi"
+msgstr "Invalid time zone"
+
+msgid "Uygulama adını yalnızca yönetici değiştirebilir"
+msgstr "Only an administrator can change the app name"
+
+msgid "Uygulama adı 1-60 karakter olmalı"
+msgstr "The app name must be 1-60 characters"
+
+msgid "İki adımlı doğrulama zaten açık"
+msgstr "Two-step verification is already on"
+
+msgid "Kod geçersiz"
+msgstr "Invalid code"
+
+msgid "Parola hatalı"
+msgstr "Wrong password"
+
+msgid "Oturum süresi doldu, yeniden giriş yapın"
+msgstr "The session expired, sign in again"
+
+msgid "Ayarlar kaydedilemedi, alanları kontrol edin"
+msgstr "Settings were not saved, check the fields"
+
+msgid "Ayarlar kaydedildi"
+msgstr "Settings saved"
+
+msgid "Uygulama adı kaydedildi"
+msgstr "App name saved"
+
+msgid "Parola değiştirildi"
+msgstr "Password changed"
+
+msgid "Kurtarma kodları"
+msgstr "Recovery codes"
+
+msgid "İki adımlı doğrulama kapatıldı"
+msgstr "Two-step verification turned off"
+
+msgid "Bu işlem geri alınamaz"
+msgstr "This action cannot be undone"
+
+msgid "Bu işlem zaten geri alındı"
+msgstr "This action was already undone"
+
+msgid "İşlem bulunamadı"
+msgstr "Action not found"
+
+msgid "Geri alındı"
+msgstr "Undone"
+
+msgid "Dosya çok büyük (en fazla 1 MB)"
+msgstr "File too large (max 1 MB)"
+
+msgid "Dosya UTF-8 olmalı"
+msgstr "File must be UTF-8"
+
+msgid "Çok fazla satır (en fazla 5000)"
+msgstr "Too many rows (max 5000)"
+
+msgid "Dosyada satır yok"
+msgstr "The file has no rows"
+
+msgid "%(n)s tatil eklendi/güncellendi"
+msgstr "%(n)s holidays added/updated"
+
+msgid "Tarih ve ad gerekli"
+msgstr "Date and name are required"
+
+msgid "Ad 1-80 karakter olmalı"
+msgstr "The name must be 1-80 characters"
+
+msgid "En fazla 10 etkin takvim bağlantısı"
+msgstr "At most 10 active calendar links"
+
+msgid "Bağlantı iptal edildi"
+msgstr "Link revoked"
+
 msgid "Genel"
 msgstr "General"
 
@@ -405,11 +1191,164 @@ msgstr "Next task"
 msgid "Önceki görev"
 msgstr "Previous task"
 
-msgid "Düzenle"
-msgstr "Edit"
-
 msgid "Ayrıntıyı aç"
 msgstr "Open details"
+
+msgid "Varsayılan"
+msgstr "Default"
+
+msgid "Görünüm bulunamadı"
+msgstr "View not found"
+
+msgid "Geçersiz istek"
+msgstr "Invalid request"
+
+msgid "Varsayılan görünüm değişti"
+msgstr "Default view changed"
+
+msgid "Görünüm silindi"
+msgstr "View deleted"
+
+msgid "Tarihsiz"
+msgstr "No date"
+
+msgid "14 gündür dokunulmamış"
+msgstr "Untouched for 14 days"
+
+msgid "Yaklaşan son tarihler"
+msgstr "Upcoming deadlines"
+
+msgid "Son notlar"
+msgstr "Recent notes"
+
+msgid "Odak sayacı"
+msgstr "Focus timer"
+
+msgid "Özet"
+msgstr "Summary"
+
+msgid "Haftalık tamamlama"
+msgstr "Weekly completion"
+
+msgid "Not düzenle"
+msgstr "Edit note"
+
+msgid "Tesseract kurulu değil; metin okunamadı. Alanları elle doldurabilirsiniz."
+msgstr "Tesseract is not installed; the text could not be read. You can fill the fields by hand."
+
+msgid "Metin okuma zaman aşımına uğradı."
+msgstr "Text recognition timed out."
+
+msgid "Tesseract çalışmadı (dil verisi tur/rus/eng kurulu mu?). Alanları elle doldurabilirsiniz."
+msgstr "Tesseract failed (are the tur/rus/eng language data installed?). You can fill the fields by hand."
+
+msgid "Dosya seçilmedi"
+msgstr "No file chosen"
+
+msgid "Dosya çok büyük (en fazla %(mb)d MB)"
+msgstr "File too large (max %(mb)d MB)"
+
+msgid "Desteklenmeyen dosya türü (PDF, JPG, PNG, WEBP, HEIC)"
+msgstr "Unsupported file type (PDF, JPG, PNG, WEBP, HEIC)"
+
+msgid "Dosya okunamadı; alanları elle doldurabilirsiniz."
+msgstr "The file could not be read; you can fill the fields by hand."
+
+msgid "Tarih geçersiz"
+msgstr "Invalid date"
+
+msgid "Başlık 1-500 karakter olmalı"
+msgstr "The title must be 1-500 characters"
+
+msgid "Bu belge zaten göreve çevrildi"
+msgstr "This document was already turned into a task"
+
+msgid "Tutar: %(a)s"
+msgstr "Amount: %(a)s"
+
+msgid "Belge: %(n)s"
+msgstr "Document: %(n)s"
+
+msgid "Belge"
+msgstr "Document"
+
+msgid "Görev oluşturuldu"
+msgstr "Task created"
+
+msgid "Dosya 2 MB sınırını aşıyor"
+msgstr "The file exceeds the 2 MB limit"
+
+msgid "Dosya kodlaması okunamadı"
+msgstr "The file encoding could not be read"
+
+msgid "CSV biçimi tanınmadı (Todo dışa aktarımı ya da Todoist bekleniyor)"
+msgstr "CSV format not recognised (a Todo export or Todoist is expected)"
+
+msgid "En fazla %(n)d satır içe aktarılabilir"
+msgstr "At most %(n)d rows can be imported"
+
+msgid "Satır %(l)d: sayı alanı geçersiz"
+msgstr "Row %(l)d: invalid number field"
+
+msgid "Satır %(l)d: tarih anlaşılamadı (“%(d)s”)"
+msgstr "Row %(l)d: date not understood (“%(d)s”)"
+
+msgid "Satır %(l)d: tarih geçersiz"
+msgstr "Row %(l)d: invalid date"
+
+msgid "Satır %(l)d: başlık boş, atlandı"
+msgstr "Row %(l)d: empty title, skipped"
+
+msgid "Satır %(l)d: başlık çok uzun, atlandı"
+msgstr "Row %(l)d: title too long, skipped"
+
+msgid "İçe aktarılacak görev bulunamadı"
+msgstr "No tasks found to import"
+
+msgid "Veri: dışa/içe aktar"
+msgstr "Data: export / import"
+
+msgid "İçe aktarılacak önizleme yok ya da zaten uygulandı"
+msgstr "There is no preview to import or it was already applied"
+
+msgid "%(n)d görev içe aktarıldı"
+msgstr "%(n)d tasks imported"
+
+msgid "Yedek alınamadı: %(e)s"
+msgstr "Backup failed: %(e)s"
+
+msgid "Geçersiz bildirim adresi"
+msgstr "Invalid notification address"
+
+msgid "Eksik abonelik anahtarı"
+msgstr "Missing subscription key"
+
+msgid "Test bildirimi"
+msgstr "Test notification"
+
+msgid "Bildirimler çalışıyor."
+msgstr "Notifications are working."
+
+msgid "%(n)d cihaza gönderildi"
+msgstr "Sent to %(n)d devices"
+
+msgid "Gönderilemedi (anahtar ya da abonelik yok)"
+msgstr "Could not send (no key or subscription)"
+
+msgid "Hatırlatma: %(title)s"
+msgstr "Reminder: %(title)s"
+
+msgid "Görev: %(title)s"
+msgstr "Task: %(title)s"
+
+msgid "Hatırlatma bulunamadı"
+msgstr "Reminder not found"
+
+msgid "Ertelendi"
+msgstr "Snoozed"
+
+msgid "Geçersiz tarih"
+msgstr "Invalid date"
 
 msgid "Hızlı ekle: q tuşuna basın ve «yarın 15:00 rapor yaz #İş !1» yazın"
 msgstr "Quick add: press q and type «tomorrow 15:00 write report #Work !1»"
@@ -516,9 +1455,6 @@ msgstr "Task not found"
 msgid "Görev zaten güncellenmiş"
 msgstr "The task was already updated"
 
-msgid "Geçersiz istek"
-msgstr "Invalid request"
-
 msgid "Görev yeniden açıldı"
 msgstr "Task reopened"
 
@@ -554,9 +1490,6 @@ msgstr "This task was already added"
 
 msgid "Proje oluşturuldu"
 msgstr "Project created"
-
-msgid "Görünüm kaydedildi"
-msgstr "View saved"
 
 msgid "Proje silindi"
 msgstr "Project deleted"

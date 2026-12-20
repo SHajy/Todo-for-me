@@ -1,0 +1,55 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <form method="post" action="{% url 'accounts:profile_save' %}" class="card form-card">{% csrf_token %}
+    <h2>{% trans "Tercihler" %}</h2>
+    <div class="field-row">
+      <label class="field"><span>{% trans "Dil" %}</span>
+        <select class="input" name="language">{% for code, name in profile_form.fields.language.choices %}
+          <option value="{{ code }}"{% if code == profile.language %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+      <label class="field"><span>{% trans "Saat dilimi" %}</span>
+        <select class="input" name="timezone">{% for code, name in profile_form.fields.timezone.choices %}
+          <option value="{{ code }}"{% if code == profile.timezone %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+      <label class="field"><span>{% trans "Varsayılan hatırlatma saati" %}</span>
+        <input class="input" type="time" name="default_reminder_time" value="{{ profile.default_reminder_time|time:'H:i' }}" required></label>
+    </div>
+    <fieldset class="stack"><legend class="muted small">{% trans "Bildirim kanalları" %}</legend>
+      <label><input type="checkbox" name="channel_inapp"{% if profile.channel_inapp %} checked{% endif %}> {% trans "Uygulama içi" %}</label>
+      <label><input type="checkbox" name="channel_push"{% if profile.channel_push %} checked{% endif %}> {% trans "Anlık bildirim (push)" %}</label>
+      <label><input type="checkbox" name="channel_email"{% if profile.channel_email %} checked{% endif %}> {% trans "E-posta" %}</label>
+    </fieldset>
+    <button class="btn btn-primary">{% trans "Kaydet" %}</button>
+  </form>
+
+  {% if request.user.is_superuser %}
+  <form method="post" action="{% url 'accounts:app_name' %}" class="card form-card">{% csrf_token %}
+    <h2>{% trans "Uygulama adı" %}</h2>
+    <label class="field"><span>{% trans "Ad" %}</span><input class="input" name="app_name" value="{{ site.app_name }}" maxlength="60" required></label>
+    <button class="btn btn-primary">{% trans "Kaydet" %}</button>
+  </form>
+  {% endif %}
+
+  <form method="post" action="{% url 'accounts:password' %}" class="card form-card">{% csrf_token %}
+    <h2>{% trans "Parola değiştir" %}</h2>
+    {% for e in password_form.errors.values %}{% for m in e %}<p class="form-error" role="alert">{{ m }}</p>{% endfor %}{% endfor %}
+    <label class="field"><span>{% trans "Mevcut parola" %}</span><input class="input" type="password" name="old_password" autocomplete="current-password" required></label>
+    <label class="field"><span>{% trans "Yeni parola" %}</span><input class="input" type="password" name="new_password1" autocomplete="new-password" required></label>
+    <label class="field"><span>{% trans "Yeni parola (tekrar)" %}</span><input class="input" type="password" name="new_password2" autocomplete="new-password" required></label>
+    <button class="btn btn-primary">{% trans "Parolayı değiştir" %}</button>
+  </form>
+
+  <div class="card form-card">
+    <h2>{% trans "İki adımlı doğrulama (TOTP)" %}</h2>
+    {% if two_factor %}
+    <p class="muted">{% trans "Açık. Girişte doğrulayıcı kodu istenir." %}</p>
+    <form method="post" action="{% url 'accounts:totp_disable' %}" class="stack">{% csrf_token %}
+      <label class="field"><span>{% trans "Kapatmak için parolanız" %}</span><input class="input" type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn">{% trans "Kapat" %}</button>
+    </form>
+    {% else %}
+    <p class="muted">{% trans "İsteğe bağlı. Açarsanız girişte parolaya ek olarak kod istenir." %}</p>
+    <form method="post" action="{% url 'accounts:totp_start' %}">{% csrf_token %}<button class="btn btn-primary">{% trans "Kurulumu başlat" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

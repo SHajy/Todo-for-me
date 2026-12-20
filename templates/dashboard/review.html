@@ -1,0 +1,20 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <section class="card form-card" aria-labelledby="plan-h">
+    <h2 id="plan-h">{% trans "Günlük plan önerisi" %}</h2>
+    <p class="muted small">{% trans "Öncelik ve süre tahminine göre; gecikmişler önce." %} {{ plan.minutes|minutes_text }} / {{ plan.capacity|minutes_text }}</p>
+    {% if plan.tasks %}<ul class="tasks" data-task-list>{% for task in plan.tasks %}{% include "ui/_task_row.html" %}{% endfor %}</ul>
+    {% else %}<p class="muted">{% trans "Bugün için görev yok" %}</p>{% endif %}
+  </section>
+  {% for title, tasks in groups %}
+  <section class="group">
+    <header class="group-head"><h2>{{ title }} <span class="group-count">{{ tasks|length }}</span></h2></header>
+    {% if tasks %}<ul class="tasks" data-task-list>{% for task in tasks %}
+      <li class="review-row">{% include "ui/_task_row.html" %}
+        <button type="button" class="btn btn-sm" data-action="myday" data-id="{{ task.id }}">{% ic "sun" %}<span>{% trans "Günüme ekle" %}</span></button></li>{% endfor %}</ul>
+    {% else %}<p class="muted small group-empty">{% trans "Görev yok" %}</p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

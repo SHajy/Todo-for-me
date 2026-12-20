@@ -7,11 +7,14 @@ from functools import wraps
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
+from apps.activity import selectors as activity_sel
 from apps.core.errors import ConflictError, CoreError, ObjectNotFoundError
+from apps.notes import selectors as notes_sel
 from apps.tasks import services
 from apps.ui import queries
 from apps.ui.focus_service import add_focus_time
@@ -43,6 +46,14 @@ def json_errors(fn):
     return wrapper
 
 
+def _with_event(user, verb, task_id, undo):
+    """Point the toast's undo at the activity log (POST /geri-al/<id>/) when an event exists."""
+    ev = activity_sel.latest(user, verb, task_id)
+    if undo and ev and activity_sel.can_undo(ev):
+        return {**undo, "url": reverse("ui:undo", args=[ev.pk])}
+    return undo
+
+
 def _ok(message="", undo=None, **extra):
     return JsonResponse({"ok": True, "message": message, "undo": undo, **extra})
 
@@ -65,13 +76,15 @@ def task_action(request, task_id, action):
     today = timezone.localdate()
     if action == "complete":
         services.complete_task(user, task_id, expected_due_date=_iso(P.get("due")))
-        return _ok(_("Görev tamamlandı"), {"action": "uncomplete", "label": _("Geri al")})
+        undo = {"action": "uncomplete", "label": _("Geri al")}
+        return _ok(_("Görev tamamlandı"), _with_event(user, "tasks.task.complete", task_id, undo))
     if action == "uncomplete":
         services.uncomplete_task(user, task_id)
         return _ok(_("Görev yeniden açıldı"))
     if action == "delete":
         services.delete_task(user, task_id)
-        return _ok(_("Görev silindi"), {"action": "restore", "label": _("Geri al")})
+        undo = {"action": "restore", "label": _("Geri al")}
+        return _ok(_("Görev silindi"), _with_event(user, "tasks.task.delete", task_id, undo))
     if action == "restore":
         services.restore_task(user, task_id)
         return _ok(_("Görev geri yüklendi"))
@@ -79,7 +92,7 @@ def task_action(request, task_id, action):
         prev = queries.get_task(user, task_id).due_date
         services.snooze_task(user, task_id, _iso(P.get("to")) or today + timedelta(days=1))
         undo = {"action": "setdue", "label": _("Geri al"), "to": prev.isoformat() if prev else ""}
-        return _ok(_("Yarına ertelendi"), undo)
+        return _ok(_("Yarına ertelendi"), _with_event(user, "tasks.task.snooze", task_id, undo))
     if action == "setdue":
         services.update_task(user, task_id, due_date=_iso(P.get("to")))
         return _ok(_("Tarih güncellendi"))
@@ -247,4 +260,5 @@ def task_search_json(request):
     if q:
         for t in list(queries.search(request.user, q))[:8]:
             items.append({"id": t.id, "label": t.title, "url": f"/gorev/{t.id}/", "kind": "task"})
+        items += notes_sel.search_items(request.user, q, limit=5)
     return JsonResponse({"items": items})

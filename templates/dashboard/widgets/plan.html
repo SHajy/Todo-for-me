@@ -1,0 +1,5 @@
+{% load i18n ui_extras %}
+{% trans "Bugün için görev yok" as e %}
+{% include "dashboard/widgets/_tasks.html" with tasks=w.plan.tasks empty=e today=w.today %}
+{% if w.plan.tasks %}<p class="muted small">{{ w.plan.minutes|minutes_text }} / {{ w.plan.capacity|minutes_text }}</p>{% endif %}
+<a class="btn btn-sm" href="{% url 'dashboard:review' %}">{% trans "Haftalık gözden geçirme" %}</a>

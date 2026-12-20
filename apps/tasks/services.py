@@ -7,10 +7,11 @@ from django.db import transaction
 from django.db.models import Max
 from django.utils import timezone
 
+from apps.activity import services as activity
 from apps.core.errors import ConflictError, ValidationFailedError
 from apps.core.scoping import scoped
 
-from . import recurrence, selectors
+from . import hooks, recurrence, selectors
 from .checklist import add_checklist_item, delete_checklist_item, update_checklist_item  # noqa: F401
 from .fields import (
     EDITABLE,
@@ -24,6 +25,7 @@ from .fields import (
 )
 from .models import Task
 from .parsing import parse
+from .undo import snapshot
 
 INBOX = 0  # move_task(project_id=INBOX) moves a task to the Inbox (no project)
 
@@ -60,6 +62,8 @@ def create_task(user, *, title, **fields) -> Task:
     task.search_text = search_text(task, [lab.name for lab in labels])
     task.save()
     task.labels.set(labels)
+    if task.due_date or task.recurrence:
+        hooks.fire(hooks.SCHEDULE_CHANGED, user=user, task=task)
     return selectors.get_task(user, task.pk)
 
 
@@ -78,6 +82,8 @@ def update_task(user, task_id, **fields) -> Task:
     task.save()
     if label_ids is not None:
         task.labels.set(labels)
+    if fields.keys() & {"due_date", "due_time", "recurrence"}:
+        hooks.fire(hooks.SCHEDULE_CHANGED, user=user, task=task)
     return selectors.get_task(user, task.pk)
 
 
@@ -87,6 +93,7 @@ def delete_task(user, task_id) -> None:
     ts = timezone.now()
     Task.objects.filter(user=user, parent=task).update(deleted_at=ts)
     Task.objects.filter(pk=task.pk).update(deleted_at=ts)
+    activity.log_event(user, "tasks.task.delete", task, {"title": task.title})
 
 
 @transaction.atomic
@@ -109,6 +116,9 @@ def complete_task(user, task_id, expected_due_date: date | None = None, *,
     if expected_due_date is not None and task.due_date != expected_due_date:
         raise ConflictError("Task due date changed (already advanced?)")
     today = today or _today()
+    if calendar is None:
+        calendar = hooks.get_calendar(user)
+    before = snapshot(task)
     if task.recurrence:
         prev = task.due_date or today
         new = recurrence.next_due(task.recurrence, prev, today, calendar)
@@ -120,6 +130,11 @@ def complete_task(user, task_id, expected_due_date: date | None = None, *,
     else:
         task.status, task.completed_at = "done", timezone.now()
         task.save(update_fields=["status", "completed_at", "updated_at"])
+    activity.log_event(user, "tasks.task.complete", task,
+                       {"title": task.title, "recurring": bool(task.recurrence), "prev": before})
+    hooks.fire(hooks.COMPLETED, user=user, task=task, recurring=bool(task.recurrence))
+    if task.recurrence:
+        hooks.fire(hooks.SCHEDULE_CHANGED, user=user, task=task)
     return selectors.get_task(user, task.pk)
 
 
@@ -137,8 +152,11 @@ def snooze_task(user, task_id, to: date) -> Task:
     if to is None:
         raise ValidationFailedError("to is required")
     task = get_owned(user, task_id)
+    before = snapshot(task)
     task.due_date = to
     task.save(update_fields=["due_date", "updated_at"])
+    activity.log_event(user, "tasks.task.snooze", task, {"title": task.title, "to": to, "prev": before})
+    hooks.fire(hooks.SCHEDULE_CHANGED, user=user, task=task)
     return selectors.get_task(user, task.pk)
 
 
@@ -146,6 +164,7 @@ def snooze_task(user, task_id, to: date) -> Task:
 def move_task(user, task_id, *, project_id=None, section_id=None, order=None) -> Task:
     """project_id None = unchanged, INBOX (0) = no project; section_id 0 = no section."""
     task = get_owned(user, task_id)
+    before = snapshot(task)
     f: dict = {}
     if project_id is not None:
         f["project_id"] = project_id or None
@@ -159,6 +178,7 @@ def move_task(user, task_id, *, project_id=None, section_id=None, order=None) ->
     if order is not None:
         task.order = order
     task.save()
+    activity.log_event(user, "tasks.task.move", task, {"title": task.title, "prev": before})
     return selectors.get_task(user, task.pk)
 
 
@@ -212,9 +232,10 @@ def bulk_action(user, ids: list[int], action: str, **kw) -> int:
         add, rem = resolve_labels(user, kw.get("add")), resolve_labels(user, kw.get("remove"))
     if action == "reschedule" and not isinstance(kw.get("to"), date):
         raise ValidationFailedError("to (date) is required")
-    n = 0
-    with transaction.atomic():
+    n, items = 0, []
+    with transaction.atomic(), activity.suppress():
         for pk in owned:
+            prev = snapshot(get_owned(user, pk)) if action in ("complete", "move", "reschedule") else None
             if action == "complete":
                 try:
                     complete_task(user, pk)
@@ -231,5 +252,8 @@ def bulk_action(user, ids: list[int], action: str, **kw) -> int:
                 t.labels.add(*add)
                 t.labels.remove(*rem)
                 refresh_search_text([pk])
+            items.append({"id": pk, "prev": prev} if prev else {"id": pk})
             n += 1
+    if n:
+        activity.log_event(user, "tasks.task.bulk", None, {"action": action, "count": n, "items": items})
     return n

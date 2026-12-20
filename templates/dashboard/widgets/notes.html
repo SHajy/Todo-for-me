@@ -1,0 +1,5 @@
+{% load i18n ui_extras %}
+{% if w.notes %}<ul class="mini-list">{% for n in w.notes %}
+  <li><a href="{% url 'notes:detail' n.id %}"><span class="mini-title">{% if n.pinned %}{% ic "flag" %} {% endif %}{{ n.title|default:n.body|truncatechars:60 }}</span></a></li>{% endfor %}</ul>
+{% else %}<p class="muted small">{% trans "Henüz not yok" %}</p>{% endif %}
+<a class="btn btn-sm" href="{% url 'notes:list' %}">{% trans "Tüm notlar" %}</a>

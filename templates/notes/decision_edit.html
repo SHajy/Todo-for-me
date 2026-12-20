@@ -1,0 +1,20 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <form method="post" class="card form-card">{% csrf_token %}
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <label class="field"><span>{% trans "Karar" %}</span><textarea class="input" name="what" rows="3" maxlength="10000" required>{{ d.what }}</textarea></label>
+    <label class="field"><span>{% trans "Neden" %}</span><textarea class="input" name="why" rows="5" maxlength="10000">{{ d.why }}</textarea></label>
+    <label class="field"><span>{% trans "Alternatifler" %}</span><textarea class="input" name="alternatives" rows="4" maxlength="10000">{{ d.alternatives }}</textarea></label>
+    <div class="field-row">
+      <label class="field"><span>{% trans "Karar tarihi" %}</span><input class="input" type="date" name="decided_on" value="{{ d.decided_on|date:'Y-m-d' }}"></label>
+      <label class="field"><span>{% trans "Karar veren" %}</span><input class="input" name="decided_by" maxlength="120" value="{{ d.decided_by }}"></label>
+    </div>
+    <label class="field"><span>{% trans "Durum" %}</span><select class="input" name="status">
+      {% for v, lab in statuses %}<option value="{{ v }}"{% if d.status == v or not d and v == "proposed" %} selected{% endif %}>{% include "notes/_status.html" with s=v %}</option>{% endfor %}</select></label>
+    {% if d.status == "accepted" %}<p class="muted small">{% trans "Kabul edilmiş bir kararda yapılan düzeltmeler etkinlik günlüğüne yazılır." %}</p>{% endif %}
+    <div class="detail-actions"><button class="btn btn-primary" type="submit">{% trans "Kaydet" %}</button>
+      <a class="btn" href="{% url 'notes:decisions' %}">{% trans "Vazgeç" %}</a></div>
+  </form>
+</div>
+{% endblock %}

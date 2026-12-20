@@ -1,16 +1,47 @@
 {% extends "ui/shell.html" %}{% load i18n ui_extras %}
 {% block content %}
-<div class="page">
-  <div class="stat-grid">
-    <div class="stat"><span class="stat-n">{{ stats.done_week }}</span><span class="stat-l">{% trans "Son 7 günde tamamlanan" %}</span></div>
-    <div class="stat"><span class="stat-n">{{ stats.open }}</span><span class="stat-l">{% trans "Açık görev" %}</span></div>
-    <div class="stat"><span class="stat-n">{{ counts.overdue }}</span><span class="stat-l">{% trans "Gecikmiş" %}</span></div>
-    <div class="stat"><span class="stat-n">{{ stats.focus_minutes|minutes_text }}</span><span class="stat-l">{% trans "Toplam odak" %}</span></div>
+<div class="page page-wide" id="dash" data-save-url="{% url 'dashboard:save' %}" data-layout-id="{{ layout.id|default:'' }}"
+     data-url-base="{% url 'ui:dashboard' %}"
+     data-msg-moved="{% trans 'Pano öğesi taşındı' %}" data-msg-saved="{% trans 'Görünüm kaydedildi' %}"
+     data-msg-name="{% trans 'Görünüm adı gerekli' %}" data-msg-pick="{% trans 'Taşımak için ok tuşlarını kullanın' %}"
+     data-msg-focus-done="{% trans 'Odak seansı bitti' %}">
+  <div class="dash-bar">
+    <label class="field dash-field"><span class="sr-only">{% trans "Görünüm" %}</span>
+      <select class="input" data-dash-layout aria-label="{% trans 'Görünüm' %}">
+        <option value="" data-url="{% url 'ui:dashboard' %}">{% trans "Varsayılan pano" %}</option>
+        {% for l in layouts %}<option value="{{ l.id }}" data-url="{% url 'ui:dashboard' %}?layout={{ l.id }}"{% if layout and l.id == layout.id %} selected{% endif %}>{{ l.name }}{% if l.is_default %} ★{% endif %}</option>{% endfor %}
+      </select></label>
+    {% if addable %}
+    <label class="field dash-field"><span class="sr-only">{% trans "Pano öğesi ekle" %}</span>
+      <select class="input" data-dash-add aria-label="{% trans 'Pano öğesi ekle' %}">
+        <option value="">{% trans "+ Öğe ekle" %}</option>
+        {% for a in addable %}<option value="{{ a.key }}">{{ a.title }}</option>{% endfor %}
+      </select></label>
+    {% endif %}
+    <form class="dash-save" data-dash-saveas>
+      <input class="input" name="name" maxlength="60" placeholder="{% trans 'Yeni görünüm adı' %}" aria-label="{% trans 'Yeni görünüm adı' %}">
+      <button class="btn" type="submit">{% trans "Farklı kaydet" %}</button>
+    </form>
+    {% if layout %}
+    <button type="button" class="btn" data-dash-default="{% url 'dashboard:default' layout.id %}"{% if layout.is_default %} disabled{% endif %}>{% trans "Varsayılan yap" %}</button>
+    <button type="button" class="btn btn-danger-ghost" data-dash-delete="{% url 'dashboard:delete' layout.id %}">{% ic "trash" %}<span>{% trans "Görünümü sil" %}</span></button>
+    {% endif %}
   </div>
-  <section class="card">
-    <h2>{% trans "Haftalık tamamlama" %}</h2>
-    <ul class="bars" role="list">{% for b in bars %}
-      <li><span class="bar" style="--h:{{ b.pct }}%" title="{{ b.n }}"><b>{{ b.n }}</b></span><span class="bar-l">{{ b.day|date:"D" }}</span></li>{% endfor %}</ul>
-  </section>
+  <p class="muted small page-hint">{% trans "Başlıktaki tutamaçla sürükleyin veya tutamaç odaktayken ok tuşlarıyla sıralayın; S/M/L ile boyutu değiştirin." %}</p>
+  <div class="dash-grid" id="dash-grid">
+    {% for w in widgets %}
+    <section class="widget widget-{{ w.size }}" data-widget data-key="{{ w.key }}" data-size="{{ w.size }}" aria-label="{{ w.title }}">
+      <header class="widget-head">
+        <button type="button" class="icon-btn icon-btn-sm widget-handle" data-handle aria-label="{% trans 'Taşı' %}: {{ w.title }}">{% ic "grid" %}</button>
+        <h2>{{ w.title }}</h2>
+        <span class="widget-tools">
+          {% for s in w.sizes %}<button type="button" class="size-btn{% if s == w.size %} is-on{% endif %}" data-set-size="{{ s }}" aria-pressed="{% if s == w.size %}true{% else %}false{% endif %}">{{ s|upper }}</button>{% endfor %}
+          <button type="button" class="icon-btn icon-btn-sm" data-remove-widget aria-label="{% trans 'Kaldır' %}">{% ic "x" %}</button>
+        </span>
+      </header>
+      <div class="widget-body">{% include w.template with w=w.data today=today %}</div>
+    </section>
+    {% endfor %}
+  </div>
 </div>
 {% endblock %}

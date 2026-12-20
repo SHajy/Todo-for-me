@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n ui_extras %}
+{% block title %}{% trans "İki adımlı doğrulama" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block body %}
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="brand-mark">{% ic "check" %}</span><span>Todo</span></div>
+    <h1 class="auth-title">{% trans "İki adımlı doğrulama" %}</h1>
+    <p class="auth-sub">{% trans "Doğrulayıcı uygulamanızdaki 6 haneli kodu ya da bir kurtarma kodunu girin." %}</p>
+    <form method="post" class="stack" novalidate>
+      {% csrf_token %}
+      {% if error %}<p class="form-error" role="alert">{% trans "Kod hatalı." %}</p>{% endif %}
+      <label class="field"><span>{% trans "Kod" %}</span>
+        <input class="input" type="text" name="token" inputmode="numeric" autocomplete="one-time-code" autofocus required maxlength="20"></label>
+      <button class="btn btn-primary btn-lg" type="submit">{% trans "Doğrula" %}</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

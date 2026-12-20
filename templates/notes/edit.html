@@ -1,0 +1,16 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <form method="post" class="card form-card">{% csrf_token %}
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <label class="field"><span>{% trans "Başlık" %}</span><input class="input" name="title" maxlength="200" value="{{ note.title }}"></label>
+    <label class="field"><span>{% trans "İçerik (Markdown)" %}</span><textarea class="input input-mono" name="body" rows="14" maxlength="20000">{{ note.body }}</textarea></label>
+    <p class="muted small">{% trans "Markdown desteklenir; HTML ve resimler kapalıdır." %}</p>
+    {% if labels %}<fieldset class="field"><legend>{% trans "Etiketler" %}</legend><div class="chip-group">{% for l in labels %}
+      <label class="chip-check"><input type="checkbox" name="labels" value="{{ l.id }}"{% if l.id in note_label_ids %} checked{% endif %}><span style="--tag:{{ l.color|safe_color }}">@{{ l.name }}</span></label>{% endfor %}</div></fieldset>{% endif %}
+    <label class="chip-check"><input type="checkbox" name="pinned"{% if note.pinned %} checked{% endif %}><span>{% trans "Sabitle" %}</span></label>
+    <div class="detail-actions"><button class="btn btn-primary" type="submit">{% trans "Kaydet" %}</button>
+      <a class="btn" href="{% url 'notes:list' %}">{% trans "Vazgeç" %}</a></div>
+  </form>
+</div>
+{% endblock %}

@@ -8,6 +8,7 @@ from django.shortcuts import redirect
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from apps.dashboard import services as dashboard_services
 from apps.ui import queries
 from apps.ui.shell import page
 
@@ -128,8 +129,5 @@ def filter_run(request, filter_id):
 
 @login_required
 def dashboard(request):
-    day = timezone.localdate()
-    stats = queries.dashboard_stats(request.user, day)
-    peak = max([n for _d, n in stats["per_day"]] + [1])
-    bars = [{"day": d, "n": n, "pct": round(n * 100 / peak)} for d, n in stats["per_day"]]
-    return page(request, "ui/dashboard.html", "dashboard", title=_("Pano"), stats=stats, bars=bars)
+    ctx = dashboard_services.build_context(request.user, timezone.localdate(), request.GET.get("layout"))
+    return page(request, "ui/dashboard.html", "dashboard", title=_("Pano"), **ctx)

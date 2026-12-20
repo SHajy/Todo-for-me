@@ -1,0 +1,54 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  {% if new_url %}
+  <div class="card form-card" role="status">
+    <h2>{% trans "Takvim bağlantınız hazır" %}</h2>
+    <p class="muted">{% trans "Bu bağlantı yalnızca şimdi gösterilir; kaydedilmez. Takvim uygulamanıza “URL ile abone ol” diyerek ekleyin." %}</p>
+    <input class="input input-mono" readonly value="{{ new_url }}" aria-label="{% trans 'Takvim bağlantısı' %}">
+  </div>
+  {% endif %}
+
+  <div class="card form-card">
+    <h2>{% trans "Takvim aboneliği (ICS)" %}</h2>
+    <p class="muted">{% trans "Tarihli görevleriniz salt okunur bir takvim olarak Google/Outlook/telefon takvimine eklenir. Bağlantıyı istediğiniz an iptal edebilirsiniz." %}</p>
+    <form method="post" action="{% url 'capture:feed_create' %}" class="field-row">{% csrf_token %}
+      <label class="field"><span>{% trans "Ad" %}</span><input class="input" name="name" required maxlength="80" value="{% trans 'Görevlerim' %}"></label>
+      <label><input type="checkbox" name="include_holidays"> {% trans "Tatilleri de ekle" %}</label>
+      <button class="btn btn-primary">{% trans "Bağlantı oluştur" %}</button>
+    </form>
+    {% for f in feeds %}
+    <div class="field-row">
+      <span><strong>{{ f.name }}</strong> <code>{{ f.token_hint }}…</code>
+        {% if f.revoked_at %}<em class="muted">{% trans "iptal edildi" %}</em>
+        {% elif f.last_used_at %}<span class="muted small">{% trans "son kullanım" %}: {{ f.last_used_at|date:"d.m.Y H:i" }}</span>{% endif %}</span>
+      {% if not f.revoked_at %}<form method="post" action="{% url 'capture:feed_revoke' f.id %}">{% csrf_token %}<button class="btn">{% trans "İptal et" %}</button></form>{% endif %}
+      <form method="post" action="{% url 'capture:feed_delete' f.id %}">{% csrf_token %}<button class="btn">{% trans "Sil" %}</button></form>
+    </div>
+    {% empty %}<p class="muted">{% trans "Henüz bağlantı yok" %}</p>{% endfor %}
+  </div>
+
+  <div class="card form-card">
+    <h2>{% trans "E-postadan görev" %}</h2>
+    {% if mail_enabled %}
+    <p class="muted">{% trans "Açık. Yalnızca izinli göndericilerden gelen ve SPF/DKIM/DMARC doğrulaması geçen iletiler görev olur; her ileti bir kez işlenir." %}</p>
+    <p class="small">{% trans "Son çalışma" %}: {{ mail_state.last_run_at|date:"d.m.Y H:i"|default:"—" }} · {{ mail_state.last_status|default:"—" }}
+      · {% trans "oluşturulan" %}: {{ mail_state.created_total }} · {% trans "reddedilen" %}: {{ mail_state.rejected_total }}</p>
+    {% else %}
+    <p class="muted">{% trans "Kapalı. Sunucuda MAIL_INGEST_ENABLED=1 ve IMAP ortam değişkenleri tanımlanınca açılır." %}</p>
+    {% endif %}
+  </div>
+
+  <div class="card form-card">
+    <h2>{% trans "Paylaş → Todo" %}</h2>
+    <p class="muted">{% trans "Başka uygulamalardan metin/bağlantı göndermek için oturum açıkken şu uç noktaya POST edin (CSRF belirteci gerekir):" %}</p>
+    <p><code class="input-mono">POST {{ quick_add_url }}</code></p>
+    <p class="muted small">{% trans "Alanlar: text (zorunlu), client_id (UUID; aynı istek tekrarlanırsa ikinci görev oluşmaz). Yanıt: 201 yeni, 200 zaten var." %}</p>
+  </div>
+
+  <div class="card form-card">
+    <h2>{% trans "Sesle ekleme" %}</h2>
+    <p class="muted">{% trans "Hızlı ekle penceresindeki mikrofon düğmesi tarayıcının konuşma tanıma özelliğini kullanır; destek yoksa düğme uyarı verir." %}</p>
+  </div>
+</div>
+{% endblock %}

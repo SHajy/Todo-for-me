@@ -1,0 +1,5 @@
+{% load i18n ui_extras %}
+{% if tasks %}<ul class="mini-list">{% for t in tasks %}
+  <li><a href="{% url 'ui:task_page' t.id %}"><span class="mini-dot p{{ t.priority }}"></span><span class="mini-title">{{ t.title }}</span>
+    {% if t.deadline and show_deadline %}<span class="meta due">{{ t.deadline|date:"j M" }}</span>{% elif t.due_date %}<span class="meta due{% if t|is_overdue:today %} is-late{% endif %}">{{ t|due_text:today }}</span>{% endif %}</a></li>{% endfor %}</ul>
+{% else %}<p class="muted small">{{ empty }}</p>{% endif %}

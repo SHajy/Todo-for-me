@@ -12,6 +12,20 @@
     <li><a class="nav-item{% if active == 'focus' %} is-active{% endif %}" href="{% url 'ui:focus' %}">{% ic "timer" %}<span>{% trans "Odak" %}</span></a></li>
   </ul>
 
+  <div class="nav-head"><span>{% trans "Daha fazla" %}</span></div>
+  <ul class="nav-list">
+    <li><a class="nav-item{% if active == 'notes' %} is-active{% endif %}" href="{% url 'notes:list' %}">{% ic "tag" %}<span>{% trans "Notlar" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'decisions' %} is-active{% endif %}" href="{% url 'notes:decisions' %}">{% ic "filter" %}<span>{% trans "Karar defteri" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'review' %} is-active{% endif %}" href="{% url 'dashboard:review' %}">{% ic "chart" %}<span>{% trans "Haftalık gözden geçirme" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'calendars' %} is-active{% endif %}" href="{% url 'calendars:index' %}">{% ic "calendar" %}<span>{% trans "Takvimler" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'ocr' %} is-active{% endif %}" href="{% url 'ocr:index' %}">{% ic "inbox" %}<span>{% trans "Belge tarama" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'capture' %} is-active{% endif %}" href="{% url 'capture:index' %}">{% ic "upcoming" %}<span>{% trans "Yakalama" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'push' %} is-active{% endif %}" href="{% url 'push:devices' %}">{% ic "sun" %}<span>{% trans "Bildirimler" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'data' %} is-active{% endif %}" href="{% url 'ops:data' %}">{% ic "grid" %}<span>{% trans "Veri" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'accounts' %} is-active{% endif %}" href="{% url 'accounts:settings' %}">{% ic "timer" %}<span>{% trans "Hesap ayarları" %}</span></a></li>
+    {% if request.user.is_staff %}<li><a class="nav-item{% if active == 'system' %} is-active{% endif %}" href="/sistem/">{% ic "chart" %}<span>{% trans "Sistem" %}</span></a></li>{% endif %}
+  </ul>
+
   <div class="nav-head"><span>{% trans "Projeler" %}</span>
     <button type="button" class="icon-btn icon-btn-sm" data-open-dialog="project-dialog" aria-label="{% trans 'Yeni proje' %}">{% ic "plus" %}</button></div>
   <ul class="nav-list">

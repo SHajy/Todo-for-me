@@ -1,0 +1,19 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <article class="card">
+    <header class="page-tools"><h2>{{ note.title|default:_("Başlıksız") }}</h2>
+      <div class="page-tools-r">
+        <a class="btn" href="{% url 'notes:edit' note.id %}">{% trans "Düzenle" %}</a>
+        <form class="inline" method="post" action="{% url 'notes:action' note.id 'pin' %}">{% csrf_token %}<button class="btn">{% if note.pinned %}{% trans "Sabitlemeyi kaldır" %}{% else %}{% trans "Sabitle" %}{% endif %}</button></form>
+        <form class="inline" method="post" action="{% url 'notes:action' note.id 'archive' %}">{% csrf_token %}<button class="btn">{% if note.archived %}{% trans "Arşivden çıkar" %}{% else %}{% trans "Arşivle" %}{% endif %}</button></form>
+        <form class="inline" method="post" action="{% url 'notes:action' note.id 'delete' %}">{% csrf_token %}<button class="btn btn-danger-ghost">{% ic "trash" %}<span>{% trans "Sil" %}</span></button></form>
+      </div></header>
+    <div class="md">{{ html }}</div>
+    <p class="task-meta">{% for l in note.labels.all %}<span class="meta tag" style="--tag:{{ l.color|safe_color }}">@{{ l.name }}</span>{% endfor %}
+      {% if note.task_id %}<a class="meta" href="{% url 'ui:task_page' note.task_id %}">{% trans "Bağlı görev" %}</a>{% endif %}
+      {% if note.project_id %}<a class="meta" href="{% url 'ui:project' note.project_id %}">{% trans "Bağlı proje" %}</a>{% endif %}</p>
+  </article>
+  <p><a href="{% url 'notes:list' %}">{% trans "Tüm notlar" %}</a></p>
+</div>
+{% endblock %}
