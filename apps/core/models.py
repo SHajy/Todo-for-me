@@ -1,3 +1,5 @@
+import uuid
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -53,3 +55,12 @@ class SiteConfiguration(models.Model):
     @classmethod
     def get(cls):
         return cls.objects.get_or_create(pk=1)[0]
+
+
+class SyncedModel(models.Model):
+    """Mixin for records replicated between devices: stable global id + version."""
+    uuid = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, db_index=True)
+    sync_version = models.PositiveBigIntegerField(default=0, db_index=True)
+
+    class Meta:
+        abstract = True
