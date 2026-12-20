@@ -16,6 +16,9 @@ INSTALLED_APPS = [
     "rest_framework", "drf_spectacular",
     "apps.core", "apps.projects", "apps.labels", "apps.tasks", "apps.filters",
     "apps.api", "apps.ui",
+    "django_q",
+    "apps.activity", "apps.reminders", "apps.calendars", "apps.notes", "apps.dashboard",
+    "apps.capture", "apps.push", "apps.ocr", "apps.accounts", "apps.ops",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -60,3 +63,5 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {"user": "600/hour"},
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Todo API", "VERSION": "1.0.0"}
+
+Q_CLUSTER = {"name": "todo", "orm": "default", "workers": 2, "timeout": 120, "retry": 180, "queue_limit": 50}
