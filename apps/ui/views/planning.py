@@ -38,6 +38,19 @@ def _parse_date(raw, fallback):
         return fallback
 
 
+def _meetings_by_day(user, first, last):
+    from datetime import datetime, time
+
+    from apps.meetings import selectors as meeting_selectors
+    from apps.meetings import services as meeting_services
+    tz = meeting_services.user_tz(user)
+    out = {}
+    for m in meeting_selectors.between(user, datetime.combine(first, time.min, tzinfo=tz),
+                                       datetime.combine(last + timedelta(days=1), time.min, tzinfo=tz)):
+        out.setdefault(m.starts_at.astimezone(tz).date(), []).append(m)
+    return out
+
+
 @login_required
 def calendar_view(request):
     today = timezone.localdate()
@@ -58,7 +71,9 @@ def calendar_view(request):
     by_day = {}
     for t in queries.tasks_between(request.user, *rng):
         by_day.setdefault(t.due_date, []).append(t)
-    weeks = [[{"date": d, "tasks": by_day.get(d, []), "other": mode == "month" and d.month != anchor.month,
+    meetings_by_day = _meetings_by_day(request.user, *rng)
+    weeks = [[{"date": d, "tasks": by_day.get(d, []), "meetings": meetings_by_day.get(d, []),
+               "other": mode == "month" and d.month != anchor.month,
                "is_today": d == today} for d in w] for w in weeks_days]
     weekdays = [date(2024, 1, 1) + timedelta(days=i) for i in range(7)]  # Monday-based labels
     return page(request, "ui/calendar.html", "calendar", title=_("Takvim"), weeks=weeks, mode=mode,

@@ -1,9 +1,9 @@
 from django.db import models
 
-from apps.core.models import SoftDeleteModel, UserOwnedModel
+from apps.core.models import SoftDeleteModel, SyncedModel, UserOwnedModel
 
 
-class Holiday(UserOwnedModel):
+class Holiday(SyncedModel, UserOwnedModel):
     KINDS = [("holiday", "Tatil"), ("workday", "Çalışma günü")]
 
     date = models.DateField(db_index=True)
@@ -16,7 +16,7 @@ class Holiday(UserOwnedModel):
         constraints = [models.UniqueConstraint(fields=["user", "date", "name"], name="uniq_holiday")]
 
 
-class DeadlineRule(SoftDeleteModel, UserOwnedModel):
+class DeadlineRule(SoftDeleteModel, SyncedModel, UserOwnedModel):
     FREQS = [("monthly", "Aylık"), ("yearly", "Yıllık"), ("once", "Bir kez")]
 
     name = models.CharField(max_length=200)

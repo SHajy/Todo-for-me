@@ -1,0 +1,26 @@
+{% load i18n %}<div id="rec-list" data-panel-url="{% url 'meetings:panel' meeting.id %}"
+     {% if polling %}hx-get="{% url 'meetings:panel' meeting.id %}" hx-trigger="every 3s" hx-swap="outerHTML"{% endif %}>
+  {% for r in recordings %}
+  <div class="mtg-row-block">
+    <div class="mtg-row">
+      <div class="mtg-row-main"><strong>{{ r.attachment.original_name }}</strong>
+        <span class="muted small">{{ r.attachment.size|filesizeformat }}{% if r.duration %} · {{ r.duration|floatformat:0 }} {% trans "sn" %}{% endif %}{% if r.language %} · {{ r.language }}{% endif %}</span></div>
+      <span class="mtg-badge{% if r.status == 'failed' or r.status == 'unavailable' %} is-bad{% endif %}" role="status">
+        {% if r.status == "none" %}{% trans "Yazıya çevrilmedi" %}{% elif r.status == "queued" %}{% trans "Sırada" %}{% elif r.status == "processing" %}{% trans "Yazıya çevriliyor…" %}{% elif r.status == "done" %}{% trans "Hazır" %}{% elif r.status == "failed" %}{% trans "Başarısız" %}{% else %}{% trans "Model yok" %}{% endif %}</span>
+    </div>
+    {% if r.status == "unavailable" %}<p class="form-error" role="alert">{{ whisper_hint }}</p>{% endif %}
+    {% if r.status == "failed" and r.error %}<p class="form-error" role="alert">{{ r.error }}</p>{% endif %}
+    {% if r.status == "done" %}
+      <div class="mtg-transcript" tabindex="0">{% if r.transcript %}{{ r.transcript }}{% else %}{% trans "Konuşma bulunamadı" %}{% endif %}</div>
+      {% if r.transcript %}<form method="post" action="{% url 'meetings:insert' meeting.id r.id %}" class="detail-actions" data-once>{% csrf_token %}
+        <button class="btn btn-sm btn-primary">{% trans "Notlara ekle" %}</button>
+        {% if r.inserted_at %}<span class="muted small">{% trans "Daha önce eklendi" %}</span>{% endif %}</form>{% endif %}
+    {% endif %}
+    {% if r.status != "queued" and r.status != "processing" %}
+      <button type="button" class="btn btn-sm" hx-post="{% url 'meetings:transcribe' meeting.id r.id %}" hx-target="#rec-list" hx-swap="outerHTML">
+        {% if r.status == "none" %}{% trans "Yazıya çevir" %}{% else %}{% trans "Yeniden dene" %}{% endif %}</button>
+    {% endif %}
+    <a class="btn btn-sm" href="{% url 'meetings:download' meeting.id r.attachment_id %}">{% trans "İndir" %}</a>
+  </div>
+  {% empty %}<p class="muted">{% trans "Henüz ses kaydı yok" %}</p>{% endfor %}
+</div>

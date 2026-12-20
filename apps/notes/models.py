@@ -1,12 +1,12 @@
 from django.db import models
 
-from apps.core.models import SoftDeleteModel, UserOwnedModel
+from apps.core.models import SoftDeleteModel, SyncedModel, UserOwnedModel
 
 NOTE_MAX = 20000
 DECISION_MAX = 10000
 
 
-class Note(SoftDeleteModel, UserOwnedModel):
+class Note(SoftDeleteModel, SyncedModel, UserOwnedModel):
     title = models.CharField(max_length=200, blank=True)
     body = models.TextField(blank=True, max_length=NOTE_MAX)       # markdown
     pinned = models.BooleanField(default=False)
@@ -22,7 +22,7 @@ class Note(SoftDeleteModel, UserOwnedModel):
         ordering = ["-pinned", "-updated_at", "-id"]
 
 
-class Decision(SoftDeleteModel, UserOwnedModel):
+class Decision(SoftDeleteModel, SyncedModel, UserOwnedModel):
     STATUS = [("proposed", "Önerildi"), ("accepted", "Kabul edildi"), ("rejected", "Reddedildi"),
               ("superseded", "Geçersiz kılındı")]
 

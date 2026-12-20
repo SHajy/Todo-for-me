@@ -1,6 +1,7 @@
-{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% extends "ui/shell.html" %}{% load i18n ui_extras meetings_tags %}
 {% block content %}
 <div class="page" id="page-list">
+  {% if active == "today" %}{% meetings_today %}{% endif %}
   {% if filter_obj %}<p class="filter-query"><code>{{ filter_obj.query }}</code></p>{% endif %}
   {% if filter_error %}<p class="form-error" role="alert">{{ filter_error }}</p>{% endif %}
   {% if empty %}{% include "ui/_empty.html" with kind=empty %}{% endif %}

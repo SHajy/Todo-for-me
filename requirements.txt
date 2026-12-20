@@ -19,3 +19,4 @@ pypdf>=5
 pypdfium2>=4
 pillow>=11
 pillow-heif>=0.20
+faster-whisper>=1.1

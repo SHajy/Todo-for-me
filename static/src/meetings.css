@@ -1,0 +1,26 @@
+/* Meetings module */
+@layer components {
+  .mtg-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1100px) { .mtg-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  .mtg-split { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) { .mtg-split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mtg-preview { border: 1px dashed var(--line-strong); border-radius: .75rem; padding: .75rem 1rem; min-height: 4rem; overflow-wrap: anywhere; }
+  .mtg-preview:empty::before { content: attr(data-empty); color: var(--fg-muted); }
+  .mtg-row { display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .mtg-row:last-child { border-bottom: 0; }
+  .mtg-row-main { min-width: 0; display: flex; flex-direction: column; }
+  .mtg-drop { border: 2px dashed var(--line-strong); border-radius: 1rem; padding: 1rem; text-align: center; transition: background .15s, border-color .15s; }
+  .mtg-drop.is-over { background: var(--accent-soft); border-color: var(--accent); }
+  .mtg-thumbs { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); margin-top: .75rem; }
+  .mtg-thumb { display: flex; flex-direction: column; gap: .25rem; font-size: .75rem; }
+  .mtg-thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .625rem; border: 1px solid var(--line); background: var(--surface-2); }
+  .mtg-thumb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mtg-consent { background: var(--accent-soft); border-radius: .75rem; padding: .625rem .875rem; font-weight: 600; }
+  .mtg-timer { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 600; }
+  .mtg-badge { display: inline-block; padding: .0625rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); }
+  .mtg-badge.is-bad { color: var(--danger); background: var(--danger-soft); }
+  .mtg-transcript { max-height: 16rem; overflow: auto; white-space: pre-wrap; font-size: .875rem; border: 1px solid var(--line); border-radius: .75rem; padding: .625rem .875rem; }
+  .mtg-strip { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .mtg-chip { display: inline-flex; gap: .5rem; align-items: center; padding: .375rem .75rem; border-radius: .75rem; border: 1px solid var(--line); background: var(--surface); font-size: .875rem; }
+  .cal-meeting { font-weight: 600; }
+}

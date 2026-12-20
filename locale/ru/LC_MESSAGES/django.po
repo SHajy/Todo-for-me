@@ -366,6 +366,231 @@ msgstr "Просрочено"
 msgid "Toplam odak"
 msgstr "Всего фокуса"
 
+msgid "sn"
+msgstr "с"
+
+msgid "Yazıya çevrilmedi"
+msgstr "Не расшифровано"
+
+msgid "Sırada"
+msgstr "В очереди"
+
+msgid "Yazıya çevriliyor…"
+msgstr "Расшифровка…"
+
+msgid "Hazır"
+msgstr "Готово"
+
+msgid "Başarısız"
+msgstr "Ошибка"
+
+msgid "Model yok"
+msgstr "Нет модели"
+
+msgid "Konuşma bulunamadı"
+msgstr "Речь не найдена"
+
+msgid "Notlara ekle"
+msgstr "Добавить в заметки"
+
+msgid "Daha önce eklendi"
+msgstr "Уже добавлено"
+
+msgid "Yazıya çevir"
+msgstr "Расшифровать"
+
+msgid "Yeniden dene"
+msgstr "Повторить"
+
+msgid "İndir"
+msgstr "Скачать"
+
+msgid "Henüz ses kaydı yok"
+msgstr "Аудиозаписей пока нет"
+
+msgid "Zamanı yok"
+msgstr "Время не задано"
+
+msgid "Tamamlandı"
+msgstr "Завершена"
+
+msgid "Bugünkü toplantılar"
+msgstr "Встречи сегодня"
+
+msgid "Başlık"
+msgstr "Название"
+
+msgid "Başlangıç"
+msgstr "Начало"
+
+msgid "Bitiş"
+msgstr "Конец"
+
+msgid "Yer veya bağlantı"
+msgstr "Место или ссылка"
+
+msgid "Proje"
+msgstr "Проект"
+
+msgid "Yok"
+msgstr "Нет"
+
+msgid "Katılımcılar"
+msgstr "Участники"
+
+msgid "Gündem (Markdown)"
+msgstr "Повестка (Markdown)"
+
+msgid "Gündem önizlemesi"
+msgstr "Предпросмотр повестки"
+
+msgid "Notlar (Markdown)"
+msgstr "Заметки (Markdown)"
+
+msgid "Görev satırları: «- [ ] metin», «TODO: metin» veya «Yapılacak: metin». Markdown desteklenir; HTML ve resimler kapalıdır."
+msgstr "Строки задач: «- [ ] текст», «TODO: текст» или «Yapılacak: текст». Поддерживается Markdown; HTML и изображения отключены."
+
+msgid "Not önizlemesi"
+msgstr "Предпросмотр заметок"
+
+msgid "Planlandı"
+msgstr "Запланирована"
+
+msgid "Toplantılar"
+msgstr "Встречи"
+
+msgid "Görev satırları"
+msgstr "Строки задач"
+
+msgid "Göreve git"
+msgstr "Перейти к задаче"
+
+msgid "Görev yap"
+msgstr "Создать задачу"
+
+msgid "Notlarda görev satırı yok. Kaydedilmiş notlar taranır."
+msgstr "В заметках нет строк задач. Проверяются сохранённые заметки."
+
+msgid "Hepsini görev yap"
+msgstr "Создать задачи из всех"
+
+msgid "Ses kaydı"
+msgstr "Аудиозапись"
+
+msgid "Bu tarayıcı kaydı desteklemiyor (https veya localhost gerekir)"
+msgstr "Этот браузер не поддерживает запись (нужен https или localhost)"
+
+msgid "Mikrofon izni verilmedi"
+msgstr "Нет разрешения на микрофон"
+
+msgid "Kayıt sürüyor"
+msgstr "Идёт запись"
+
+msgid "Kaydediliyor…"
+msgstr "Сохранение…"
+
+msgid "Kayıt yüklendi"
+msgstr "Запись загружена"
+
+msgid "Yükleme başarısız"
+msgstr "Не удалось загрузить"
+
+msgid "Sürdür"
+msgstr "Продолжить"
+
+msgid "Duraklatıldı"
+msgstr "Пауза"
+
+msgid "Kayıttan önce katılımcıları bilgilendirin"
+msgstr "Перед записью предупредите участников"
+
+msgid "Katılımcıları bilgilendirdim"
+msgstr "Я предупредил участников"
+
+msgid "Kaydı başlat"
+msgstr "Начать запись"
+
+msgid "Bitir ve yükle"
+msgstr "Завершить и загрузить"
+
+msgid "Ses cihazınızdan çıkmaz; yazıya çevirme bu sunucuda, internetsiz yapılır."
+msgstr "Звук остаётся на вашем сервере; расшифровка выполняется локально, без интернета."
+
+msgid "Dosyalar"
+msgstr "Файлы"
+
+msgid "Yükleniyor: %(name)s"
+msgstr "Загрузка: %(name)s"
+
+msgid "%(n)s dosya eklendi"
+msgstr "Добавлено файлов: %(n)s"
+
+msgid "Dosyaları buraya sürükleyin, panodaki resmi yapıştırın (Ctrl+V) ya da seçin"
+msgstr "Перетащите файлы сюда, вставьте изображение из буфера (Ctrl+V) или выберите файлы"
+
+msgid "Dosya seç"
+msgstr "Выбрать файлы"
+
+msgid "Yükle"
+msgstr "Загрузить"
+
+msgid "Henüz dosya yok"
+msgstr "Файлов пока нет"
+
+msgid "Hatırlatıcı"
+msgstr "Напоминание"
+
+msgid "Ne kadar önce"
+msgstr "За какое время"
+
+msgid "10 dk önce"
+msgstr "За 10 мин"
+
+msgid "30 dk önce"
+msgstr "За 30 мин"
+
+msgid "1 saat önce"
+msgstr "За 1 час"
+
+msgid "1 gün önce"
+msgstr "За 1 день"
+
+msgid "Hatırlat"
+msgstr "Напомнить"
+
+msgid "Hatırlatıcı için başlangıç zamanı girin."
+msgstr "Для напоминания укажите время начала."
+
+msgid "Toplantıyı sil"
+msgstr "Удалить встречу"
+
+msgid "Yeni toplantı"
+msgstr "Новая встреча"
+
+msgid "Başlık ve zaman"
+msgstr "Название и время"
+
+msgid "Haftalık toplantı yarın 14:00 #proje"
+msgstr "Еженедельная встреча завтра 14:00 #проект"
+
+msgid "Tarih ve saat hızlı ekleme gibi okunur (yarın 14:00, cuma 10:30). Ayrıntıları sonra düzenlersiniz."
+msgstr "Дата и время читаются как в быстром добавлении (завтра 14:00, пятница 10:30). Детали вы измените позже."
+
+msgid "Toplantı oluştur"
+msgstr "Создать встречу"
+
+msgid "Yaklaşan toplantılar"
+msgstr "Предстоящие встречи"
+
+msgid "Yaklaşan toplantı yok"
+msgstr "Нет предстоящих встреч"
+
+msgid "Geçmiş toplantılar"
+msgstr "Прошедшие встречи"
+
+msgid "Geçmiş toplantı yok"
+msgstr "Нет прошедших встреч"
+
 msgid "Kabul edildi"
 msgstr "Принято"
 
@@ -453,9 +678,6 @@ msgstr "В архив"
 msgid "Başlıksız"
 msgstr "Без названия"
 
-msgid "Başlık"
-msgstr "Название"
-
 msgid "İçerik (Markdown)"
 msgstr "Содержимое (Markdown)"
 
@@ -491,9 +713,6 @@ msgstr "Скачать файл"
 
 msgid "Bu belge göreve çevrildi."
 msgstr "Этот документ превращён в задачу."
-
-msgid "Göreve git"
-msgstr "Перейти к задаче"
 
 msgid "Görev bilgileri"
 msgstr "Данные задачи"
@@ -702,9 +921,6 @@ msgstr "нет даты"
 msgid "Hatırlatma yok"
 msgstr "Напоминаний нет"
 
-msgid "Ne kadar önce"
-msgstr "За какое время"
-
 msgid "sa önce"
 msgstr "ч до"
 
@@ -713,6 +929,69 @@ msgstr "дн. до"
 
 msgid "Tarayıcı bildirimlerini aç"
 msgstr "Включить уведомления браузера"
+
+msgid "Bu cihaz"
+msgstr "Это устройство"
+
+msgid "Cihazlar merkezi sunucu olmadan, birbirine ulaşabildiklerinde doğrudan veri alışverişi yapar. Her cihazda tüm veriniz bulunur."
+msgstr "Устройства обмениваются данными напрямую, когда видят друг друга, без центрального сервера. На каждом устройстве хранятся все ваши данные."
+
+msgid "Şimdi senkronla"
+msgstr "Синхронизировать сейчас"
+
+msgid "tamam"
+msgstr "готово"
+
+msgid "alınan"
+msgstr "получено"
+
+msgid "gönderilen"
+msgstr "отправлено"
+
+msgid "Eşleşmiş cihazlar"
+msgstr "Сопряжённые устройства"
+
+msgid "Son senkron"
+msgstr "Последняя синхронизация"
+
+msgid "Henüz senkronlanmadı"
+msgstr "Ещё не синхронизировано"
+
+msgid "Eşleşmeyi kaldır"
+msgstr "Разорвать сопряжение"
+
+msgid "Henüz eşleşmiş cihaz yok"
+msgstr "Сопряжённых устройств пока нет"
+
+msgid "Yeni cihaz eşleştir"
+msgstr "Сопрячь новое устройство"
+
+msgid "Bu cihazda kod gösterin, diğer cihazda girin veya QR'ı okutun. Kod 10 dakika geçerlidir ve bir kez kullanılır."
+msgstr "Покажите код на этом устройстве, затем введите его или отсканируйте QR на другом. Код действует 10 минут и только один раз."
+
+msgid "Bu cihazın adresi"
+msgstr "Адрес этого устройства"
+
+msgid "Eşleştirme kodu göster"
+msgstr "Показать код сопряжения"
+
+msgid "Eşleştirme kodu"
+msgstr "Код сопряжения"
+
+msgid "Başka bir cihazın kodunu gir"
+msgstr "Ввести код другого устройства"
+
+msgid "Eşleştir"
+msgstr "Сопрячь"
+
+msgid "Yakındaki cihazlar"
+msgstr "Устройства поблизости"
+
+msgid "Yakında cihaz bulunamadı; adresi elle girebilirsiniz."
+msgstr "Устройства поблизости не найдены; адрес можно ввести вручную."
+
+msgid "Yakındaki cihazları ara"
+msgstr "Искать устройства поблизости"
 
 msgid "sürüklenebilir görev"
 msgstr "перетаскиваемая задача"
@@ -729,17 +1008,11 @@ msgstr "Время"
 msgid "Tahmini süre (dk)"
 msgstr "Оценка времени (мин)"
 
-msgid "Proje"
-msgstr "Проект"
-
 msgid "Kontrol listesi"
 msgstr "Чек-лист"
 
 msgid "Odak süresi"
 msgstr "Время фокуса"
-
-msgid "sn"
-msgstr "с"
 
 msgid "Odaklan"
 msgstr "Фокус"
@@ -851,6 +1124,9 @@ msgstr "Захват"
 
 msgid "Bildirimler"
 msgstr "Уведомления"
+
+msgid "Cihaz senkronu"
+msgstr "Синхронизация устройств"
 
 msgid "Veri"
 msgstr "Данные"
@@ -1022,9 +1298,6 @@ msgstr "Вы не в сети"
 
 msgid "Sunucuya ulaşılamıyor. Hızlı eklediğiniz görevler cihazda saklanır ve bağlantı gelince gönderilir."
 msgstr "Сервер недоступен. Быстро добавленные задачи хранятся на устройстве и отправятся при появлении связи."
-
-msgid "Yeniden dene"
-msgstr "Повторить"
 
 msgid "Liste"
 msgstr "Список"
@@ -1230,6 +1503,102 @@ msgstr "Сводка"
 msgid "Haftalık tamamlama"
 msgstr "Выполнение за неделю"
 
+msgid "Yükleme kimliği geçersiz"
+msgstr "Недопустимый идентификатор загрузки"
+
+msgid "Parça numarası geçersiz"
+msgstr "Недопустимый номер части"
+
+msgid "Parça boyutu geçersiz"
+msgstr "Недопустимый размер части"
+
+msgid "Kayıt çok büyük"
+msgstr "Запись слишком большая"
+
+msgid "Parça sayısı geçersiz"
+msgstr "Недопустимое число частей"
+
+msgid "Eksik parçalar: %(m)s"
+msgstr "Не хватает частей: %(m)s"
+
+msgid "Metin çok uzun (en fazla %(n)d karakter)"
+msgstr "Текст слишком длинный (не более %(n)d символов)"
+
+msgid "Başlık boş olamaz"
+msgstr "Название не может быть пустым"
+
+msgid "Durum geçersiz"
+msgstr "Недопустимый статус"
+
+msgid "Bitiş, başlangıçtan önce olamaz"
+msgstr "Конец не может быть раньше начала"
+
+msgid "Hatırlatıcı için başlangıç zamanı gerekli"
+msgstr "Для напоминания нужно время начала"
+
+msgid "Hatırlatıcılar kullanılamıyor"
+msgstr "Напоминания недоступны"
+
+msgid "Süre geçersiz"
+msgstr "Недопустимая длительность"
+
+msgid "Toplantı: %(t)s"
+msgstr "Встреча: %(t)s"
+
+msgid "Satır bulunamadı"
+msgstr "Строка не найдена"
+
+msgid "Dosya boş"
+msgstr "Файл пуст"
+
+msgid "Dosya çok büyük (en fazla %(mb)d MB)"
+msgstr "Файл слишком большой (макс. %(mb)d МБ)"
+
+msgid "Dosya seçilmedi"
+msgstr "Файл не выбран"
+
+msgid "Dosya çok büyük"
+msgstr "Файл слишком большой"
+
+msgid "Model indirilemedi / çevrimdışı model yolu: WHISPER_MODEL_PATH"
+msgstr "Не удалось загрузить модель / путь к офлайн-модели: WHISPER_MODEL_PATH"
+
+msgid "Sıraya alınamadı; yeniden deneyin."
+msgstr "Не удалось поставить в очередь; повторите."
+
+msgid "Yazıya çevirme zaten sürüyor"
+msgstr "Расшифровка уже идёт"
+
+msgid "Ses dosyası yazıya çevrilemedi; yeniden deneyebilirsiniz."
+msgstr "Не удалось расшифровать аудио; можно повторить."
+
+msgid "Henüz transkript yok"
+msgstr "Расшифровки пока нет"
+
+msgid "Tarih geçersiz"
+msgstr "Неверная дата"
+
+msgid "Kaydedildi"
+msgstr "Сохранено"
+
+msgid "Toplantı silindi"
+msgstr "Встреча удалена"
+
+msgid "%(n)d görev oluşturuldu"
+msgstr "Создано задач: %(n)d"
+
+msgid "Hatırlatıcı ayarlandı"
+msgstr "Напоминание установлено"
+
+msgid "%(n)d dosya eklendi"
+msgstr "Добавлено файлов: %(n)d"
+
+msgid "Dosya silindi"
+msgstr "Файл удалён"
+
+msgid "Transkript notlara eklendi"
+msgstr "Расшифровка добавлена в заметки"
+
 msgid "Not düzenle"
 msgstr "Редактировать заметку"
 
@@ -1242,20 +1611,11 @@ msgstr "Время распознавания текста истекло."
 msgid "Tesseract çalışmadı (dil verisi tur/rus/eng kurulu mu?). Alanları elle doldurabilirsiniz."
 msgstr "Tesseract не сработал (установлены ли языковые данные tur/rus/eng?). Поля можно заполнить вручную."
 
-msgid "Dosya seçilmedi"
-msgstr "Файл не выбран"
-
-msgid "Dosya çok büyük (en fazla %(mb)d MB)"
-msgstr "Файл слишком большой (макс. %(mb)d МБ)"
-
 msgid "Desteklenmeyen dosya türü (PDF, JPG, PNG, WEBP, HEIC)"
 msgstr "Неподдерживаемый тип файла (PDF, JPG, PNG, WEBP, HEIC)"
 
 msgid "Dosya okunamadı; alanları elle doldurabilirsiniz."
 msgstr "Файл не удалось прочитать; поля можно заполнить вручную."
-
-msgid "Tarih geçersiz"
-msgstr "Неверная дата"
 
 msgid "Başlık 1-500 karakter olmalı"
 msgstr "Заголовок должен быть длиной 1-500 символов"
@@ -1349,6 +1709,12 @@ msgstr "Отложено"
 
 msgid "Geçersiz tarih"
 msgstr "Неверная дата"
+
+msgid "Eşleşme başarısız: %(why)s"
+msgstr "Не удалось сопрячь: %(why)s"
+
+msgid "%(name)s ile eşleşildi"
+msgstr "Сопряжено с %(name)s"
 
 msgid "Hızlı ekle: q tuşuna basın ve «yarın 15:00 rapor yaz #İş !1» yazın"
 msgstr "Быстрое добавление: нажмите q и введите «завтра 15:00 написать отчёт #Работа !1»"
@@ -1475,12 +1841,6 @@ msgstr "Задача перенесена"
 
 msgid "Bilinmeyen işlem"
 msgstr "Неизвестное действие"
-
-msgid "Başlık boş olamaz"
-msgstr "Название не может быть пустым"
-
-msgid "Kaydedildi"
-msgstr "Сохранено"
 
 msgid "Görev eklendi"
 msgstr "Задача добавлена"

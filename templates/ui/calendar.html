@@ -21,6 +21,7 @@
                data-drop-field="due_date" data-drop-value="{{ cell.date|date:'Y-m-d' }}" data-drop-label="{{ cell.date|date:'j F' }}" aria-label="{{ cell.date|date:'j F l' }}">
         <header class="cal-num">{{ cell.date.day }}</header>
         <ul class="cal-items" data-drop-list>
+          {% for m in cell.meetings %}<li class="cal-item cal-meeting"><a href="{% url 'meetings:detail' m.id %}" draggable="false">{{ m.starts_at|time:"H:i" }} {{ m.title }}</a></li>{% endfor %}
           {% for task in cell.tasks %}<li class="cal-item p{{ task.priority }}{% if task.status == 'done' %} is-done{% endif %}" id="task-{{ task.id }}" data-task-id="{{ task.id }}"
               data-drag-id="{{ task.id }}" data-drag-label="{{ task.title }}" tabindex="0">
               <a href="{% url 'ui:task_page' task.id %}" hx-get="{% url 'ui:task_detail' task.id %}" hx-target="#detail-panel" hx-swap="innerHTML" data-open-detail draggable="false">{{ task.title }}</a></li>{% endfor %}

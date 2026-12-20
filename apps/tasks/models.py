@@ -1,9 +1,9 @@
 from django.db import models
 
-from apps.core.models import SoftDeleteModel, UserOwnedModel
+from apps.core.models import SoftDeleteModel, SyncedModel, UserOwnedModel
 
 
-class Task(SoftDeleteModel, UserOwnedModel):
+class Task(SoftDeleteModel, SyncedModel, UserOwnedModel):
     PRIORITY = [(1, "P1 Acil"), (2, "P2 Yüksek"), (3, "P3 Orta"), (4, "P4 Yok")]
     STATUS = [("todo", "Yapılacak"), ("doing", "Sürüyor"), ("waiting", "Bekliyor"), ("done", "Bitti")]
 
@@ -38,13 +38,13 @@ class Task(SoftDeleteModel, UserOwnedModel):
         indexes = [models.Index(fields=["user", "status", "due_date"])]
 
 
-class ChecklistItem(UserOwnedModel):
+class ChecklistItem(SyncedModel, UserOwnedModel):
     task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="checklist")
     text = models.CharField(max_length=300)
     done = models.BooleanField(default=False)
     order = models.FloatField(default=0)
 
 
-class Comment(SoftDeleteModel, UserOwnedModel):
+class Comment(SoftDeleteModel, SyncedModel, UserOwnedModel):
     task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="comments")
     body = models.TextField(max_length=10000)

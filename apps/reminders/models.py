@@ -1,9 +1,9 @@
 from django.db import models
 
-from apps.core.models import UserOwnedModel
+from apps.core.models import SyncedModel, UserOwnedModel
 
 
-class Reminder(UserOwnedModel):
+class Reminder(SyncedModel, UserOwnedModel):
     KINDS = [("relative", "Göreve göre"), ("absolute", "Belirli zaman")]
 
     task = models.ForeignKey("tasks.Task", on_delete=models.CASCADE, related_name="reminders")

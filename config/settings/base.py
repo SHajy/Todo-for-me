@@ -20,7 +20,8 @@ INSTALLED_APPS = [
     "django_otp", "django_otp.plugins.otp_totp", "django_otp.plugins.otp_static",
     "axes",
     "apps.activity", "apps.reminders", "apps.calendars", "apps.notes", "apps.dashboard",
-    "apps.capture", "apps.push", "apps.ocr", "apps.accounts", "apps.ops",
+    "apps.capture", "apps.push", "apps.ocr", "apps.accounts", "apps.ops", "apps.meetings",
+    "apps.sync",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

@@ -1,9 +1,9 @@
 from django.db import models
 
-from apps.core.models import SoftDeleteModel, UserOwnedModel
+from apps.core.models import SoftDeleteModel, SyncedModel, UserOwnedModel
 
 
-class Project(SoftDeleteModel, UserOwnedModel):
+class Project(SoftDeleteModel, SyncedModel, UserOwnedModel):
     VIEW = [("list", "Liste"), ("board", "Pano")]
     name = models.CharField(max_length=120)
     color = models.CharField(max_length=9, default="#6366f1")
@@ -21,7 +21,7 @@ class Project(SoftDeleteModel, UserOwnedModel):
         return self.name
 
 
-class Section(SoftDeleteModel, UserOwnedModel):
+class Section(SoftDeleteModel, SyncedModel, UserOwnedModel):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="sections")
     name = models.CharField(max_length=120)
     order = models.FloatField(default=0)

@@ -59,6 +59,12 @@ def _ocr_dir() -> Path:
     return Path(settings.DATA_DIR) / "ocr"
 
 
+# Extension point: extra file folders under DATA_DIR that travel with the backup -> (folder, name regex)
+FILE_DIRS = {
+    "meetings": r"[0-9a-f]{32}\.(jpg|png|webp|gif|heic|webm|ogg|wav|mp3|m4a|flac|aac|bin)",
+}
+
+
 def build_payload() -> bytes:
     out = io.StringIO()
     call_command("dumpdata", exclude=EXCLUDE, use_base_manager=True, indent=None, stdout=out,
@@ -75,6 +81,12 @@ def build_payload() -> bytes:
             for f in ocr.iterdir():
                 if f.is_file():
                     z.write(f, f"files/ocr/{f.name}")
+        for folder in FILE_DIRS:
+            src = Path(settings.DATA_DIR) / folder
+            if src.is_dir():
+                for f in src.iterdir():
+                    if f.is_file():
+                        z.write(f, f"files/{folder}/{f.name}")
     return buf.getvalue()
 
 
@@ -163,6 +175,12 @@ def restore(path: Path) -> dict:
         if name.startswith("files/ocr/") and re.fullmatch(r"files/ocr/[0-9a-f]{32}\.(pdf|jpg|png|webp|heic)", name):  # noqa: E501
             ocr.mkdir(parents=True, exist_ok=True)
             (ocr / name.rsplit("/", 1)[1]).write_bytes(z.read(name))
+    for folder, pattern in FILE_DIRS.items():
+        dest = Path(settings.DATA_DIR) / folder
+        for name in z.namelist():
+            if re.fullmatch(rf"files/{folder}/{pattern}", name):
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / name.rsplit("/", 1)[1]).write_bytes(z.read(name))
     return {"safety": safety.filename}
 
 

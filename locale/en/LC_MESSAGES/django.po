@@ -366,6 +366,231 @@ msgstr "Overdue"
 msgid "Toplam odak"
 msgstr "Total focus"
 
+msgid "sn"
+msgstr "s"
+
+msgid "Yazıya çevrilmedi"
+msgstr "Not transcribed"
+
+msgid "Sırada"
+msgstr "Queued"
+
+msgid "Yazıya çevriliyor…"
+msgstr "Transcribing…"
+
+msgid "Hazır"
+msgstr "Ready"
+
+msgid "Başarısız"
+msgstr "Failed"
+
+msgid "Model yok"
+msgstr "No model"
+
+msgid "Konuşma bulunamadı"
+msgstr "No speech found"
+
+msgid "Notlara ekle"
+msgstr "Add to notes"
+
+msgid "Daha önce eklendi"
+msgstr "Added before"
+
+msgid "Yazıya çevir"
+msgstr "Transcribe"
+
+msgid "Yeniden dene"
+msgstr "Try again"
+
+msgid "İndir"
+msgstr "Download"
+
+msgid "Henüz ses kaydı yok"
+msgstr "No recordings yet"
+
+msgid "Zamanı yok"
+msgstr "No time set"
+
+msgid "Tamamlandı"
+msgstr "Done"
+
+msgid "Bugünkü toplantılar"
+msgstr "Today's meetings"
+
+msgid "Başlık"
+msgstr "Title"
+
+msgid "Başlangıç"
+msgstr "Start"
+
+msgid "Bitiş"
+msgstr "End"
+
+msgid "Yer veya bağlantı"
+msgstr "Place or link"
+
+msgid "Proje"
+msgstr "Project"
+
+msgid "Yok"
+msgstr "None"
+
+msgid "Katılımcılar"
+msgstr "Participants"
+
+msgid "Gündem (Markdown)"
+msgstr "Agenda (Markdown)"
+
+msgid "Gündem önizlemesi"
+msgstr "Agenda preview"
+
+msgid "Notlar (Markdown)"
+msgstr "Notes (Markdown)"
+
+msgid "Görev satırları: «- [ ] metin», «TODO: metin» veya «Yapılacak: metin». Markdown desteklenir; HTML ve resimler kapalıdır."
+msgstr "Task lines: \"- [ ] text\", \"TODO: text\" or \"Yapılacak: text\". Markdown is supported; HTML and images are disabled."
+
+msgid "Not önizlemesi"
+msgstr "Notes preview"
+
+msgid "Planlandı"
+msgstr "Planned"
+
+msgid "Toplantılar"
+msgstr "Meetings"
+
+msgid "Görev satırları"
+msgstr "Task lines"
+
+msgid "Göreve git"
+msgstr "Go to task"
+
+msgid "Görev yap"
+msgstr "Make task"
+
+msgid "Notlarda görev satırı yok. Kaydedilmiş notlar taranır."
+msgstr "No task lines in the notes. Saved notes are scanned."
+
+msgid "Hepsini görev yap"
+msgstr "Make tasks of all"
+
+msgid "Ses kaydı"
+msgstr "Audio recording"
+
+msgid "Bu tarayıcı kaydı desteklemiyor (https veya localhost gerekir)"
+msgstr "This browser cannot record (https or localhost required)"
+
+msgid "Mikrofon izni verilmedi"
+msgstr "Microphone permission denied"
+
+msgid "Kayıt sürüyor"
+msgstr "Recording"
+
+msgid "Kaydediliyor…"
+msgstr "Saving…"
+
+msgid "Kayıt yüklendi"
+msgstr "Recording uploaded"
+
+msgid "Yükleme başarısız"
+msgstr "Upload failed"
+
+msgid "Sürdür"
+msgstr "Resume"
+
+msgid "Duraklatıldı"
+msgstr "Paused"
+
+msgid "Kayıttan önce katılımcıları bilgilendirin"
+msgstr "Inform the participants before recording"
+
+msgid "Katılımcıları bilgilendirdim"
+msgstr "I informed the participants"
+
+msgid "Kaydı başlat"
+msgstr "Start recording"
+
+msgid "Bitir ve yükle"
+msgstr "Finish and upload"
+
+msgid "Ses cihazınızdan çıkmaz; yazıya çevirme bu sunucuda, internetsiz yapılır."
+msgstr "Audio stays on your server; transcription runs locally, offline."
+
+msgid "Dosyalar"
+msgstr "Files"
+
+msgid "Yükleniyor: %(name)s"
+msgstr "Uploading: %(name)s"
+
+msgid "%(n)s dosya eklendi"
+msgstr "%(n)s file(s) added"
+
+msgid "Dosyaları buraya sürükleyin, panodaki resmi yapıştırın (Ctrl+V) ya da seçin"
+msgstr "Drop files here, paste an image from the clipboard (Ctrl+V) or pick files"
+
+msgid "Dosya seç"
+msgstr "Choose files"
+
+msgid "Yükle"
+msgstr "Upload"
+
+msgid "Henüz dosya yok"
+msgstr "No files yet"
+
+msgid "Hatırlatıcı"
+msgstr "Reminder"
+
+msgid "Ne kadar önce"
+msgstr "How long before"
+
+msgid "10 dk önce"
+msgstr "10 min before"
+
+msgid "30 dk önce"
+msgstr "30 min before"
+
+msgid "1 saat önce"
+msgstr "1 hour before"
+
+msgid "1 gün önce"
+msgstr "1 day before"
+
+msgid "Hatırlat"
+msgstr "Remind me"
+
+msgid "Hatırlatıcı için başlangıç zamanı girin."
+msgstr "Enter a start time for the reminder."
+
+msgid "Toplantıyı sil"
+msgstr "Delete meeting"
+
+msgid "Yeni toplantı"
+msgstr "New meeting"
+
+msgid "Başlık ve zaman"
+msgstr "Title and time"
+
+msgid "Haftalık toplantı yarın 14:00 #proje"
+msgstr "Weekly meeting tomorrow 14:00 #project"
+
+msgid "Tarih ve saat hızlı ekleme gibi okunur (yarın 14:00, cuma 10:30). Ayrıntıları sonra düzenlersiniz."
+msgstr "Date and time are read like quick add (tomorrow 14:00, friday 10:30). You edit the details afterwards."
+
+msgid "Toplantı oluştur"
+msgstr "Create meeting"
+
+msgid "Yaklaşan toplantılar"
+msgstr "Upcoming meetings"
+
+msgid "Yaklaşan toplantı yok"
+msgstr "No upcoming meetings"
+
+msgid "Geçmiş toplantılar"
+msgstr "Past meetings"
+
+msgid "Geçmiş toplantı yok"
+msgstr "No past meetings"
+
 msgid "Kabul edildi"
 msgstr "Accepted"
 
@@ -453,9 +678,6 @@ msgstr "Archive"
 msgid "Başlıksız"
 msgstr "Untitled"
 
-msgid "Başlık"
-msgstr "Title"
-
 msgid "İçerik (Markdown)"
 msgstr "Content (Markdown)"
 
@@ -491,9 +713,6 @@ msgstr "Download file"
 
 msgid "Bu belge göreve çevrildi."
 msgstr "This document was turned into a task."
-
-msgid "Göreve git"
-msgstr "Go to task"
 
 msgid "Görev bilgileri"
 msgstr "Task details"
@@ -702,9 +921,6 @@ msgstr "no date"
 msgid "Hatırlatma yok"
 msgstr "No reminders"
 
-msgid "Ne kadar önce"
-msgstr "How long before"
-
 msgid "sa önce"
 msgstr "h before"
 
@@ -713,6 +929,69 @@ msgstr "day before"
 
 msgid "Tarayıcı bildirimlerini aç"
 msgstr "Enable browser notifications"
+
+msgid "Bu cihaz"
+msgstr "This device"
+
+msgid "Cihazlar merkezi sunucu olmadan, birbirine ulaşabildiklerinde doğrudan veri alışverişi yapar. Her cihazda tüm veriniz bulunur."
+msgstr "Devices exchange data directly when they can reach each other, with no central server. Every device holds all your data."
+
+msgid "Şimdi senkronla"
+msgstr "Sync now"
+
+msgid "tamam"
+msgstr "done"
+
+msgid "alınan"
+msgstr "received"
+
+msgid "gönderilen"
+msgstr "sent"
+
+msgid "Eşleşmiş cihazlar"
+msgstr "Paired devices"
+
+msgid "Son senkron"
+msgstr "Last sync"
+
+msgid "Henüz senkronlanmadı"
+msgstr "Not synced yet"
+
+msgid "Eşleşmeyi kaldır"
+msgstr "Unpair"
+
+msgid "Henüz eşleşmiş cihaz yok"
+msgstr "No paired devices yet"
+
+msgid "Yeni cihaz eşleştir"
+msgstr "Pair a new device"
+
+msgid "Bu cihazda kod gösterin, diğer cihazda girin veya QR'ı okutun. Kod 10 dakika geçerlidir ve bir kez kullanılır."
+msgstr "Show a code on this device, then enter it or scan the QR on the other one. The code is valid for 10 minutes and works once."
+
+msgid "Bu cihazın adresi"
+msgstr "This device's address"
+
+msgid "Eşleştirme kodu göster"
+msgstr "Show pairing code"
+
+msgid "Eşleştirme kodu"
+msgstr "Pairing code"
+
+msgid "Başka bir cihazın kodunu gir"
+msgstr "Enter another device's code"
+
+msgid "Eşleştir"
+msgstr "Pair"
+
+msgid "Yakındaki cihazlar"
+msgstr "Nearby devices"
+
+msgid "Yakında cihaz bulunamadı; adresi elle girebilirsiniz."
+msgstr "No nearby devices found; you can type the address by hand."
+
+msgid "Yakındaki cihazları ara"
+msgstr "Search for nearby devices"
 
 msgid "sürüklenebilir görev"
 msgstr "draggable task"
@@ -729,17 +1008,11 @@ msgstr "Time"
 msgid "Tahmini süre (dk)"
 msgstr "Estimated time (min)"
 
-msgid "Proje"
-msgstr "Project"
-
 msgid "Kontrol listesi"
 msgstr "Checklist"
 
 msgid "Odak süresi"
 msgstr "Focus time"
-
-msgid "sn"
-msgstr "s"
 
 msgid "Odaklan"
 msgstr "Focus"
@@ -851,6 +1124,9 @@ msgstr "Capture"
 
 msgid "Bildirimler"
 msgstr "Notifications"
+
+msgid "Cihaz senkronu"
+msgstr "Device sync"
 
 msgid "Veri"
 msgstr "Data"
@@ -1022,9 +1298,6 @@ msgstr "You are offline"
 
 msgid "Sunucuya ulaşılamıyor. Hızlı eklediğiniz görevler cihazda saklanır ve bağlantı gelince gönderilir."
 msgstr "The server is unreachable. Tasks you quick-add are kept on this device and sent when you are back online."
-
-msgid "Yeniden dene"
-msgstr "Try again"
 
 msgid "Liste"
 msgstr "List"
@@ -1230,6 +1503,102 @@ msgstr "Summary"
 msgid "Haftalık tamamlama"
 msgstr "Weekly completion"
 
+msgid "Yükleme kimliği geçersiz"
+msgstr "Invalid upload id"
+
+msgid "Parça numarası geçersiz"
+msgstr "Invalid chunk number"
+
+msgid "Parça boyutu geçersiz"
+msgstr "Invalid chunk size"
+
+msgid "Kayıt çok büyük"
+msgstr "Recording is too large"
+
+msgid "Parça sayısı geçersiz"
+msgstr "Invalid chunk count"
+
+msgid "Eksik parçalar: %(m)s"
+msgstr "Missing chunks: %(m)s"
+
+msgid "Metin çok uzun (en fazla %(n)d karakter)"
+msgstr "Text is too long (at most %(n)d characters)"
+
+msgid "Başlık boş olamaz"
+msgstr "Title cannot be empty"
+
+msgid "Durum geçersiz"
+msgstr "Invalid status"
+
+msgid "Bitiş, başlangıçtan önce olamaz"
+msgstr "End cannot be before start"
+
+msgid "Hatırlatıcı için başlangıç zamanı gerekli"
+msgstr "A start time is required for a reminder"
+
+msgid "Hatırlatıcılar kullanılamıyor"
+msgstr "Reminders are not available"
+
+msgid "Süre geçersiz"
+msgstr "Invalid duration"
+
+msgid "Toplantı: %(t)s"
+msgstr "Meeting: %(t)s"
+
+msgid "Satır bulunamadı"
+msgstr "Line not found"
+
+msgid "Dosya boş"
+msgstr "File is empty"
+
+msgid "Dosya çok büyük (en fazla %(mb)d MB)"
+msgstr "File too large (max %(mb)d MB)"
+
+msgid "Dosya seçilmedi"
+msgstr "No file chosen"
+
+msgid "Dosya çok büyük"
+msgstr "File is too large"
+
+msgid "Model indirilemedi / çevrimdışı model yolu: WHISPER_MODEL_PATH"
+msgstr "Model could not be downloaded / offline model path: WHISPER_MODEL_PATH"
+
+msgid "Sıraya alınamadı; yeniden deneyin."
+msgstr "Could not be queued; try again."
+
+msgid "Yazıya çevirme zaten sürüyor"
+msgstr "Transcription is already running"
+
+msgid "Ses dosyası yazıya çevrilemedi; yeniden deneyebilirsiniz."
+msgstr "The audio could not be transcribed; you can try again."
+
+msgid "Henüz transkript yok"
+msgstr "No transcript yet"
+
+msgid "Tarih geçersiz"
+msgstr "Invalid date"
+
+msgid "Kaydedildi"
+msgstr "Saved"
+
+msgid "Toplantı silindi"
+msgstr "Meeting deleted"
+
+msgid "%(n)d görev oluşturuldu"
+msgstr "%(n)d task(s) created"
+
+msgid "Hatırlatıcı ayarlandı"
+msgstr "Reminder set"
+
+msgid "%(n)d dosya eklendi"
+msgstr "%(n)d file(s) added"
+
+msgid "Dosya silindi"
+msgstr "File deleted"
+
+msgid "Transkript notlara eklendi"
+msgstr "Transcript added to the notes"
+
 msgid "Not düzenle"
 msgstr "Edit note"
 
@@ -1242,20 +1611,11 @@ msgstr "Text recognition timed out."
 msgid "Tesseract çalışmadı (dil verisi tur/rus/eng kurulu mu?). Alanları elle doldurabilirsiniz."
 msgstr "Tesseract failed (are the tur/rus/eng language data installed?). You can fill the fields by hand."
 
-msgid "Dosya seçilmedi"
-msgstr "No file chosen"
-
-msgid "Dosya çok büyük (en fazla %(mb)d MB)"
-msgstr "File too large (max %(mb)d MB)"
-
 msgid "Desteklenmeyen dosya türü (PDF, JPG, PNG, WEBP, HEIC)"
 msgstr "Unsupported file type (PDF, JPG, PNG, WEBP, HEIC)"
 
 msgid "Dosya okunamadı; alanları elle doldurabilirsiniz."
 msgstr "The file could not be read; you can fill the fields by hand."
-
-msgid "Tarih geçersiz"
-msgstr "Invalid date"
 
 msgid "Başlık 1-500 karakter olmalı"
 msgstr "The title must be 1-500 characters"
@@ -1349,6 +1709,12 @@ msgstr "Snoozed"
 
 msgid "Geçersiz tarih"
 msgstr "Invalid date"
+
+msgid "Eşleşme başarısız: %(why)s"
+msgstr "Pairing failed: %(why)s"
+
+msgid "%(name)s ile eşleşildi"
+msgstr "Paired with %(name)s"
 
 msgid "Hızlı ekle: q tuşuna basın ve «yarın 15:00 rapor yaz #İş !1» yazın"
 msgstr "Quick add: press q and type «tomorrow 15:00 write report #Work !1»"
@@ -1475,12 +1841,6 @@ msgstr "Task moved"
 
 msgid "Bilinmeyen işlem"
 msgstr "Unknown action"
-
-msgid "Başlık boş olamaz"
-msgstr "Title cannot be empty"
-
-msgid "Kaydedildi"
-msgstr "Saved"
 
 msgid "Görev eklendi"
 msgstr "Task added"

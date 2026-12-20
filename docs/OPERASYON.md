@@ -20,3 +20,24 @@ Oturum açıkken `POST /api/v1/quick-add/` (`text`, isteğe bağlı `client_id` 
 
 ## Sayfalar
 `/accounts/` ayarlar · `/capture/` ICS + e-posta + paylaş · `/push/` bildirim cihazları · `/ocr/` belge tarama · `/ops/data/` dışa/içe aktar · `/sistem/` (yalnızca `is_staff`) · `/ics/<token>.ics` salt okunur takvim.
+
+## Toplantılar (`/meetings/`)
+Notlar, gündem, dosya/resim ekleri, tarayıcıdan ses kaydı ve **yerel, internetsiz** yazıya çevirme (faster-whisper; bulut yok).
+Dosyalar `TODO_DATA_DIR/meetings/` altında rastgele adlarla durur (git dışı); şifreli yedeğe dahildir (`apps/ops/backup.py` `FILE_DIRS`).
+Ses kaydı için sayfa https veya `localhost` olmalıdır (MediaRecorder). Katılımcılar kayıttan önce bilgilendirilmelidir (sayfada onay kutusu var).
+
+| Değişken | Amaç |
+|---|---|
+| `WHISPER_MODEL` | model boyutu/adı (varsayılan `small`) |
+| `WHISPER_MODEL_PATH` | çevrimdışı yerel model klasörü (verilirse `WHISPER_MODEL` yerine bu kullanılır) |
+| `WHISPER_DIR` | indirilen modellerin önbelleği (varsayılan `TODO_DATA_DIR/whisper`) |
+| `WHISPER_DEVICE`, `WHISPER_COMPUTE_TYPE` | `cpu` / `int8` (varsayılan) |
+| `MEETINGS_MAX_FILE_BYTES`, `MEETINGS_MAX_AUDIO_BYTES` | ek sınırı (25 MB) / ses sınırı (300 MB) |
+
+Model bir kez internetli bir makinede indirilir: `python manage.py whisper_indir [--model small]`.
+Çalışma anında ağ kullanılmaz (`local_files_only`). Model yoksa kayıt durumu **Model yok** olur ve sayfada
+«Model indirilemedi / çevrimdışı model yolu: WHISPER_MODEL_PATH» görünür; modeli kurup «Yeniden dene» yeterlidir.
+Yazıya çevirme `qcluster` içinde çalışır (görev başına 6 saat zaman aşımı; `Q_CLUSTER["retry"]` küçük olsa da
+çift çalışmayı durum kilidi engeller). Yarım kalan yükleme parçaları `meetings_tmp/` içinde 24 saat sonra temizlenir
+(`apps.meetings.jobs.cleanup`; zamanlama tanımı gerekirse sistem sayfasından/Schedule ile eklenir).
+Android paylaşımı: `POST /api/v1/meetings/<id>/attachments/` (multipart `file`, isteğe bağlı `client_id`, `transcribe=0`).
