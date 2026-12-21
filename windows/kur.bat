@@ -20,9 +20,7 @@ echo %M_PIP%
 "%PY%" -m pip install -r "%ROOT%\requirements.txt" || (pause & exit /b 1)
 
 if not exist "%ROOT%\.env" (
-  for /f "delims=" %%k in ('"%PY%" -c "import secrets;print(secrets.token_urlsafe(50))"') do (
-    > "%ROOT%\.env" echo DJANGO_SECRET_KEY=%%k
-  )
+  "%PY%" -c "import secrets;print('DJANGO_SECRET_KEY='+secrets.token_urlsafe(50))" > "%ROOT%\.env"
 )
 
 echo %M_DB%
