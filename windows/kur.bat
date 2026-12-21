@@ -16,8 +16,12 @@ if not exist "%PY%" (
   %SYSPY% -m venv "%ROOT%\.venv" || (pause & exit /b 1)
 )
 echo %M_PIP%
-"%PY%" -m pip install --upgrade pip >nul
-"%PY%" -m pip install -r "%ROOT%\requirements.txt" || (pause & exit /b 1)
+rem pip upgrade skipped (offline install)
+"%PY%" -m pip install --no-index --find-links "%ROOT%\windows\wheels" -r "%ROOT%\requirements.txt" >nul 2>nul
+if errorlevel 1 (
+  echo %M_ONLINE%
+  "%PY%" -m pip install -r "%ROOT%\requirements.txt" || (pause ^& exit /b 1)
+)
 
 if not exist "%ROOT%\.env" (
   "%PY%" -c "import secrets;print('DJANGO_SECRET_KEY='+secrets.token_urlsafe(50))" > "%ROOT%\.env"
