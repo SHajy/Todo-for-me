@@ -42,3 +42,11 @@ def test_windows_scripts_present_crlf_and_translated():
     assert re.search("[а-я]", blocks[2])
     vbs = (ROOT / "windows" / "todo.vbs").read_bytes().decode("utf-16")
     assert "Case \"ru\"" in vbs and "app=" in vbs.replace("--app=", "app=")
+
+
+def test_launcher_starts_worker_and_stops_on_close():
+    vbs = (ROOT / "windows/todo.vbs").read_bytes().decode("utf-16")
+    assert "_isci.bat" in vbs and "_durdur_sessiz.bat" in vbs and "--user-data-dir" in vbs
+    for name in ["_isci.bat", "_durdur_sessiz.bat"]:
+        assert b"\r\n" in (ROOT / "windows" / name).read_bytes()
+    assert "qcluster" in (ROOT / "windows/_isci.bat").read_text(encoding="utf-8")

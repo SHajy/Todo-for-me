@@ -27,3 +27,7 @@ pytest -q
 ```
 Diğer belgeler: `docs/PLAN.md`, `docs/PLAN2.md`, `docs/OPERASYON.md` (yedek, push, OCR, Whisper ayarları).
 Ses yazıya çevirme için bir kez: `python manage.py whisper_indir`.
+
+## Windows'ta tek tıkla açılış
+Masaüstü kısayoluna (ya da `windows\todo.vbs`) tıklayınca sunucu ve arka plan işçisi (hatırlatmalar, otomatik senkron, yedek) gizli başlar, uygulama kendi penceresinde açılır. **Pencereyi kapatınca ikisi de kapanır.**
+Kapansın istemiyorsan (örneğin telefondan senkron için PC'nin açık kalması gerekiyorsa) `TODO_KEEP=1` ortam değişkenini ayarla. Elle durdurmak için `windows\durdur.bat`.
