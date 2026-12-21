@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --surface-3: #e6e9f3;
+  --line: #e2e6f0; --line-strong: #c9d0e0;
+  --fg: #0f1424; --fg-muted: #525c75;
+  --accent: #4f46e5; --accent-hover: #4338ca; --accent-fg: #ffffff;
+  --accent-soft: #eceeff; --accent-text: #4338ca;
+  --danger: #c81e3a; --danger-soft: #fdecef;
+  --warn: #a8480a; --warn-soft: #fff1de;
+  --ok: #157a3b; --ok-soft: #e4f6ea;
+  --p1: #d4213d; --p2: #c2570c; --p3: #2563eb; --p4: #7b8499;
+  --toast-bg: #151a2c; --toast-fg: #f3f5fb;
+  --shadow-sm: 0 1px 2px rgb(15 20 36 / .06);
+  --shadow-md: 0 4px 14px -2px rgb(15 20 36 / .10), 0 2px 4px rgb(15 20 36 / .05);
+  --shadow-lg: 0 24px 60px -12px rgb(15 20 36 / .30);
+  --ring: 0 0 0 3px rgb(79 70 229 / .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0a0c13; --surface: #11141e; --surface-2: #181c29; --surface-3: #222739;
+    --line: #242a3c; --line-strong: #394160;
+    --fg: #e9ecf5; --fg-muted: #9ca5bf;
+    --accent: #8b95f8; --accent-hover: #a5b0fb; --accent-fg: #0a0c13;
+    --accent-soft: #1b1f3f; --accent-text: #aab3fb;
+    --danger: #ff8196; --danger-soft: #2c121b;
+    --warn: #fbbf4d; --warn-soft: #2b1f0a;
+    --ok: #4ade80; --ok-soft: #0f2a1a;
+    --p1: #ff7b8f; --p2: #fb923c; --p3: #6ea0ff; --p4: #8791aa;
+    --toast-bg: #eef0f8; --toast-fg: #11141e;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow-md: 0 6px 20px -4px rgb(0 0 0 / .55);
+    --shadow-lg: 0 28px 70px -12px rgb(0 0 0 / .75);
+    --ring: 0 0 0 3px rgb(139 149 248 / .45);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0c13; --surface: #11141e; --surface-2: #181c29; --surface-3: #222739;
+  --line: #242a3c; --line-strong: #394160;
+  --fg: #e9ecf5; --fg-muted: #9ca5bf;
+  --accent: #8b95f8; --accent-hover: #a5b0fb; --accent-fg: #0a0c13;
+  --accent-soft: #1b1f3f; --accent-text: #aab3fb;
+  --danger: #ff8196; --danger-soft: #2c121b;
+  --warn: #fbbf4d; --warn-soft: #2b1f0a;
+  --ok: #4ade80; --ok-soft: #0f2a1a;
+  --p1: #ff7b8f; --p2: #fb923c; --p3: #6ea0ff; --p4: #8791aa;
+  --toast-bg: #eef0f8; --toast-fg: #11141e;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-md: 0 6px 20px -4px rgb(0 0 0 / .55);
+  --shadow-lg: 0 28px 70px -12px rgb(0 0 0 / .75);
+  --ring: 0 0 0 3px rgb(139 149 248 / .45);
+}

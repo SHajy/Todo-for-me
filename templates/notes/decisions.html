@@ -1,0 +1,24 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <div class="page-tools">
+    <nav class="seg" aria-label="{% trans 'Notlar' %}">
+      <a class="seg-item" href="{% url 'notes:list' %}">{% trans "Notlar" %}</a>
+      <a class="seg-item is-on" href="{% url 'notes:decisions' %}">{% trans "Karar defteri" %}</a>
+    </nav>
+    <span class="page-tools-r"><a class="btn" href="{% url 'notes:decision_export' %}">{% trans "CSV indir" %}</a>
+      <a class="btn btn-primary" href="{% url 'notes:decision_create' %}">{% ic "plus" %}<span>{% trans "Yeni karar" %}</span></a></span>
+  </div>
+  <form class="dash-bar" method="get" role="search">
+    <input class="input" type="search" name="q" value="{{ nq }}" placeholder="{% trans 'Kararlarda ara…' %}" aria-label="{% trans 'Kararlarda ara' %}">
+    <select class="input" name="durum" aria-label="{% trans 'Durum' %}"><option value="">{% trans "Tüm durumlar" %}</option>
+      {% for v, lab in statuses %}<option value="{{ v }}"{% if v == status %} selected{% endif %}>{% include "notes/_status.html" with s=v %}</option>{% endfor %}</select>
+    <button class="btn" type="submit">{% trans "Süz" %}</button>
+  </form>
+  {% if decisions %}<ul class="tasks">{% for d in decisions %}
+    <li class="task"><div class="task-fg"><a class="task-main" href="{% url 'notes:decision_detail' d.id %}">
+      <span class="task-title">{{ d.what|truncatechars:90 }}</span>
+      <span class="task-meta"><span class="meta badge badge-{{ d.status }}">{% include "notes/_status.html" with s=d.status %}</span>{% if d.decided_on %}<span class="meta">{{ d.decided_on|date:"j M Y" }}</span>{% endif %}{% if d.decided_by %}<span class="meta">{{ d.decided_by }}</span>{% endif %}</span></a></div></li>{% endfor %}</ul>
+  {% else %}<p class="muted">{% trans "Henüz karar yok" %}</p>{% endif %}
+</div>
+{% endblock %}

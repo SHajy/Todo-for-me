@@ -1,0 +1,7 @@
+{% load i18n ui_extras %}
+<div class="stat-grid">
+  <div class="stat"><span class="stat-n">{{ w.done_week }}</span><span class="stat-l">{% trans "Son 7 günde tamamlanan" %}</span></div>
+  <div class="stat"><span class="stat-n">{{ w.open }}</span><span class="stat-l">{% trans "Açık görev" %}</span></div>
+  <div class="stat"><span class="stat-n">{{ w.overdue }}</span><span class="stat-l">{% trans "Gecikmiş" %}</span></div>
+  <div class="stat"><span class="stat-n">{{ w.focus_minutes|minutes_text }}</span><span class="stat-l">{% trans "Toplam odak" %}</span></div>
+</div>

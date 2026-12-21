@@ -1,0 +1,25 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <form method="post" action="{% url 'meetings:create' %}" class="card form-card" data-once>{% csrf_token %}
+    <h2>{% trans "Yeni toplantı" %}</h2>
+    <label class="field"><span>{% trans "Başlık ve zaman" %}</span>
+      <input class="input input-lg" name="text" maxlength="300" required autocomplete="off"
+             placeholder="{% trans 'Haftalık toplantı yarın 14:00 #proje' %}"></label>
+    <p class="muted small">{% trans "Tarih ve saat hızlı ekleme gibi okunur (yarın 14:00, cuma 10:30). Ayrıntıları sonra düzenlersiniz." %}</p>
+    <button class="btn btn-primary">{% trans "Toplantı oluştur" %}</button>
+  </form>
+
+  <section class="card form-card">
+    <h2>{% trans "Yaklaşan toplantılar" %}</h2>
+    {% for m in upcoming %}{% include "meetings/_row.html" %}
+    {% empty %}<p class="muted">{% trans "Yaklaşan toplantı yok" %}</p>{% endfor %}
+  </section>
+
+  <section class="card form-card">
+    <h2>{% trans "Geçmiş toplantılar" %}</h2>
+    {% for m in past %}{% include "meetings/_row.html" %}
+    {% empty %}<p class="muted">{% trans "Geçmiş toplantı yok" %}</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

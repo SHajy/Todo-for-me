@@ -1,0 +1,22 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <article class="card">
+    <header class="page-tools"><h2>{{ d.what }}</h2>
+      <div class="page-tools-r"><a class="btn" href="{% url 'notes:decision_edit' d.id %}">{% trans "Düzenle" %}</a>
+        <form class="inline" method="post" action="{% url 'notes:decision_action' d.id 'delete' %}">{% csrf_token %}<button class="btn btn-danger-ghost">{% ic "trash" %}<span>{% trans "Sil" %}</span></button></form></div></header>
+    <p class="task-meta"><span class="meta badge badge-{{ d.status }}">{% include "notes/_status.html" with s=d.status %}</span>
+      {% if d.decided_on %}<span class="meta">{{ d.decided_on|date:"j M Y" }}</span>{% endif %}{% if d.decided_by %}<span class="meta">{{ d.decided_by }}</span>{% endif %}</p>
+    {% if d.superseded_by %}<p class="muted">{% trans "Geçersiz kılan karar" %}: <a href="{% url 'notes:decision_detail' d.superseded_by_id %}">{{ d.superseded_by.what|truncatechars:60 }}</a></p>{% endif %}
+    {% if d.why %}<h3>{% trans "Neden" %}</h3><div class="md">{{ why_html }}</div>{% endif %}
+    {% if d.alternatives %}<h3>{% trans "Alternatifler" %}</h3><div class="md">{{ alt_html }}</div>{% endif %}
+    <p class="task-meta">{% if d.task_id %}<a class="meta" href="{% url 'ui:task_page' d.task_id %}">{% trans "Bağlı görev" %}</a>{% endif %}
+      {% if d.project_id %}<a class="meta" href="{% url 'ui:project' d.project_id %}">{% trans "Bağlı proje" %}</a>{% endif %}</p>
+    {% if others and d.status != "superseded" %}
+    <form class="dash-bar" method="post" action="{% url 'notes:decision_action' d.id 'supersede' %}">{% csrf_token %}
+      <select class="input" name="by" aria-label="{% trans 'Geçersiz kılan karar' %}">{% for o in others %}<option value="{{ o.id }}">{{ o.what|truncatechars:70 }}</option>{% endfor %}</select>
+      <button class="btn">{% trans "Geçersiz kıl" %}</button></form>{% endif %}
+  </article>
+  <p><a href="{% url 'notes:decisions' %}">{% trans "Karar defteri" %}</a></p>
+</div>
+{% endblock %}

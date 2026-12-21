@@ -1,0 +1,20 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <div class="card form-card">
+    <h2>{% trans "İçe aktarılacak görev sayısı" %}: {{ info.count }}</h2>
+    <p class="muted">{% trans "Biçim" %}: {{ info.format }} · {% trans "alt görev" %}: {{ info.subtasks }}
+      {% if info.projects %}· {% trans "projeler" %}: {{ info.projects|join:", " }}{% endif %}
+      {% if info.sections %}· {% trans "bölümler" %}: {{ info.sections|join:", " }}{% endif %}</p>
+    {% if info.warnings %}<ul>{% for w in info.warnings %}<li class="form-error">{{ w }}</li>{% endfor %}</ul>{% endif %}
+    <ul class="tasks">{% for r in info.sample %}
+      <li class="task"><div class="task-fg"><span class="task-title">{% if r.parent_key %}↳ {% endif %}{{ r.title }}</span>
+        <span class="task-meta">P{{ r.priority }}{% if r.due_date %} · {{ r.due_date|date:"d.m.Y" }}{% endif %}{% if r.section %} · {{ r.section }}{% endif %}</span></div></li>{% endfor %}</ul>
+    <p class="muted small">{% trans "İlk 15 satır gösteriliyor. Uyguladıktan sonra tek adımda geri alabilirsiniz (etkinlik günlüğü)." %}</p>
+    <form method="post" action="{% url 'ops:import_confirm' %}" data-once>{% csrf_token %}
+      <button class="btn btn-primary">{% trans "İçe aktar" %}</button>
+      <a class="btn" href="{% url 'ops:data' %}">{% trans "Vazgeç" %}</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

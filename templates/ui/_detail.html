@@ -1,0 +1,43 @@
+{% load i18n ui_extras %}
+<form class="detail-form" hx-post="{% url 'ui:task_save' task.id %}" hx-target="#detail-panel" hx-swap="innerHTML" data-task-id="{{ task.id }}">
+  <div class="detail-head">
+    <button type="button" class="icon-btn icon-btn-sm detail-close" data-close-detail aria-label="{% trans 'Kapat' %}">{% ic "x" %}</button>
+    <span class="muted small">{% if task.project %}<i class="dot dot-sm" style="background:{{ task.project.color|safe_color }}"></i> {{ task.project.name }}{% else %}{% trans "Gelen Kutusu" %}{% endif %}</span>
+  </div>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <label class="sr-only" for="d-title">{% trans "Başlık" %}</label>
+  <input id="d-title" class="detail-title" name="title" value="{{ task.title }}" required maxlength="500">
+  <label class="field"><span>{% trans "Açıklama" %}</span>
+    <textarea class="input" name="description" rows="4" maxlength="20000">{{ task.description }}</textarea></label>
+  <div class="field-row">
+    <label class="field"><span>{% trans "Tarih" %}</span><input class="input" type="date" name="due_date" value="{{ task.due_date|date:'Y-m-d' }}"></label>
+    <label class="field"><span>{% trans "Saat" %}</span><input class="input" type="time" name="due_time" value="{{ task.due_time|time:'H:i' }}"></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>{% trans "Öncelik" %}</span>
+      <select class="input" name="priority">
+        {% for v, lab in task.PRIORITY %}<option value="{{ v }}"{% if v == task.priority %} selected{% endif %}>{% priority_name v %}</option>{% endfor %}
+      </select></label>
+    <label class="field"><span>{% trans "Tahmini süre (dk)" %}</span><input class="input" type="number" min="0" max="10000" name="estimate_min" value="{{ task.estimate_min|default_if_none:'' }}"></label>
+  </div>
+  <label class="field"><span>{% trans "Proje" %}</span>
+    <select class="input" name="project_id"><option value="">{% trans "Gelen Kutusu" %}</option>
+      {% for p in projects %}<option value="{{ p.id }}"{% if p.id == task.project_id %} selected{% endif %}>{{ p.name }}</option>{% endfor %}
+    </select></label>
+  {% if all_labels %}
+  <fieldset class="field"><legend>{% trans "Etiketler" %}</legend>
+    <input type="hidden" name="labels_present" value="1">
+    <div class="chip-group">{% for l in all_labels %}
+      <label class="chip-check"><input type="checkbox" name="labels" value="{{ l.id }}"{% if l.id in task_label_ids %} checked{% endif %}><span style="--tag:{{ l.color|safe_color }}">@{{ l.name }}</span></label>{% endfor %}</div>
+  </fieldset>{% endif %}
+  {% if task.recurrence_text %}<p class="muted small">{% ic "repeat" %} {{ task.recurrence_text }}</p>{% endif %}
+  {% if task.checklist.all %}<ul class="checklist" aria-label="{% trans 'Kontrol listesi' %}">{% for c in task.checklist.all %}<li class="{% if c.done %}is-done{% endif %}">{% ic "check" %}{{ c.text }}</li>{% endfor %}</ul>{% endif %}
+  {% if task.focus_seconds %}<p class="muted small">{% ic "timer" %} {% trans "Odak süresi" %}: {{ task.focus_seconds|floatformat:0 }} {% trans "sn" %}</p>{% endif %}
+  <div class="detail-actions">
+    <button class="btn btn-primary" type="submit">{% trans "Kaydet" %}</button>
+    <a class="btn" href="{% url 'ui:focus' %}?gorev={{ task.id }}">{% ic "timer" %}<span>{% trans "Odaklan" %}</span></a>
+    <button type="button" class="btn" data-action="myday" data-id="{{ task.id }}">{% ic "sun" %}<span>{% trans "Günüme ekle" %}</span></button>
+    <button type="button" class="btn btn-danger-ghost" data-action="delete" data-id="{{ task.id }}">{% ic "trash" %}<span>{% trans "Sil" %}</span></button>
+  </div>
+</form>
+<div class="rem-lazy" hx-get="{% url 'reminders:task_section' task.id %}" hx-trigger="load" hx-swap="outerHTML"></div>

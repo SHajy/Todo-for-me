@@ -1,0 +1,9 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page"><div class="card form-card">
+  <h2>{% trans "İki adımlı doğrulama açıldı" %}</h2>
+  <p class="muted">{% trans "Kurtarma kodlarını güvenli bir yere kaydedin. Her biri bir kez kullanılır ve bir daha gösterilmez." %}</p>
+  <ul>{% for c in codes %}<li><code class="input-mono">{{ c }}</code></li>{% endfor %}</ul>
+  <a class="btn btn-primary" href="{% url 'accounts:settings' %}">{% trans "Tamam" %}</a>
+</div></div>
+{% endblock %}

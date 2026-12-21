@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% load i18n ui_extras %}
+{% block title %}{{ title|default:"Todo" }}{% endblock %}
+{% block body_class %}app-body{% endblock %}
+{% block body %}
+<a class="skip-link" href="#content-region">{% trans "İçeriğe geç" %}</a>
+<div class="app" x-data="{ drawer: false }" @keydown.escape.window="drawer = false">
+  <aside class="sidebar" aria-label="{% trans 'Ana gezinme' %}">{% include "ui/_nav.html" %}</aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button type="button" class="icon-btn lg:hidden" @click="drawer = true" aria-label="{% trans 'Menüyü aç' %}">{% ic "menu" %}</button>
+      <h1 class="topbar-title">{{ title }}{% if subtitle %}<small>{{ subtitle|date:"l, j F" }}</small>{% endif %}</h1>
+      <form class="topbar-search" action="{% url 'ui:search' %}" method="get" role="search">
+        {% ic "search" %}
+        <input type="search" name="q" value="{{ q|default:'' }}" placeholder="{% trans 'Görevlerde ara…' %}" aria-label="{% trans 'Görevlerde ara' %}">
+      </form>
+      <a class="icon-btn md:hidden" href="{% url 'ui:search' %}" aria-label="{% trans 'Ara' %}">{% ic "search" %}</a>
+      <button type="button" class="icon-btn" data-action-ui="palette" aria-label="{% trans 'Komut paleti' %} (Ctrl+K)">{% ic "keyboard" %}</button>
+      <button type="button" class="icon-btn" data-action-ui="theme" aria-label="{% trans 'Temayı değiştir' %}">
+        {% ic "moon" "theme-moon" %}{% ic "sun" "theme-sun" %}</button>
+      <button type="button" class="btn btn-primary hide-mobile" data-action-ui="quickadd" data-prefill="{{ quick_prefill|default:'' }}">
+        {% ic "plus" %}<span>{% trans "Görev ekle" %}</span><kbd>q</kbd></button>
+    </header>
+
+    <div class="workspace">
+      <div id="content-refresher" hidden hx-get="{{ request.get_full_path }}"
+           hx-trigger="todo:changed from:body delay:80ms" hx-target="#content-region"
+           hx-select="#content-region" hx-swap="outerHTML" hx-sync="this:replace"></div>
+      <main id="content-region" class="content" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+      <aside id="detail-panel" class="detail" aria-label="{% trans 'Görev ayrıntısı' %}">
+        {% include "ui/_detail_empty.html" %}
+      </aside>
+    </div>
+  </div>
+
+  <div class="detail-scrim" data-close-detail></div>
+  <nav class="tabbar" aria-label="{% trans 'Alt gezinme' %}">
+    <a href="{% url 'ui:today' %}" class="tab{% if active == 'today' %} is-active{% endif %}">{% ic "sun" %}<span>{% trans "Bugün" %}</span></a>
+    <a href="{% url 'ui:inbox' %}" class="tab{% if active == 'inbox' %} is-active{% endif %}">{% ic "inbox" %}<span>{% trans "Gelen Kutusu" %}</span></a>
+    <button type="button" class="fab" data-action-ui="quickadd" data-prefill="{{ quick_prefill|default:'' }}" aria-label="{% trans 'Görev ekle' %}">{% ic "plus" "ic-lg" %}</button>
+    <a href="{% url 'ui:matrix' %}" class="tab{% if active == 'matrix' %} is-active{% endif %}">{% ic "grid" %}<span>{% trans "Matris" %}</span></a>
+    <a href="{% url 'ui:calendar' %}" class="tab{% if active == 'calendar' %} is-active{% endif %}">{% ic "calendar" %}<span>{% trans "Takvim" %}</span></a>
+    <button type="button" class="tab" @click="drawer = true" aria-haspopup="dialog">{% ic "more" %}<span>{% trans "Diğer" %}</span></button>
+  </nav>
+
+  <div class="drawer-wrap" x-cloak x-show="drawer" role="dialog" aria-modal="true" aria-label="{% trans 'Menü' %}">
+    <div class="drawer-scrim" @click="drawer = false" x-show="drawer" x-transition.opacity></div>
+    <aside class="drawer" x-show="drawer" x-transition:enter="drawer-in" x-transition:leave="drawer-out" @click="$event.target.closest('a') && (drawer = false)">
+      <button type="button" class="icon-btn drawer-close" @click="drawer = false" aria-label="{% trans 'Kapat' %}">{% ic "x" %}</button>
+      {% include "ui/_nav.html" with in_drawer=True %}
+    </aside>
+  </div>
+</div>
+
+{% include "ui/_dialogs.html" %}
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="sr-live" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+<template id="detail-empty-tpl">{% include "ui/_detail_empty.html" %}</template>
+{% if messages %}<ul id="flash" hidden>{% for m in messages %}<li data-level="{{ m.level_tag }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{{ js_data|json_script:"app-data" }}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <p class="muted small page-hint">{% trans "Kartı başka bir bölgeye sürükleyin: önceliği değişir. Klavye: karta odaklanın, Boşluk ile alın, ok tuşlarıyla hedefi seçin, Enter ile bırakın." %}</p>
+  <div class="matrix" data-dnd-group="matrix">
+    <div class="axis axis-x"><span>{% trans "Acil" %}</span><span>{% trans "Acil değil" %}</span></div>
+    {% for q in quads %}
+    <section class="quad tone-{{ q.tone }}" data-drop data-drop-action="move" data-drop-field="priority" data-drop-value="{{ q.priority }}"
+             data-drop-label="{{ q.title }}" aria-labelledby="quad-{{ q.key }}">
+      <header class="quad-head"><h2 id="quad-{{ q.key }}">{{ q.title }}</h2><span class="muted small">{{ q.hint }}</span><span class="group-count">{{ q.tasks|length }}</span></header>
+      <ul class="tasks tasks-cards" data-drop-list>{% for task in q.tasks %}{% include "ui/_card.html" %}{% endfor %}</ul>
+      {% if not q.tasks %}<p class="muted small quad-empty">{% trans "Buraya sürükleyin" %}</p>{% endif %}
+    </section>{% endfor %}
+  </div>
+</div>
+{% endblock %}

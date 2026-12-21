@@ -1,0 +1,10 @@
+{% load i18n ui_extras %}
+<div class="mini-focus" data-mini-focus data-seconds="1500">
+  <output class="mini-clock" data-mini-clock aria-label="{% trans 'Kalan süre' %}">25:00</output>
+  <div class="mini-focus-btns">
+    <button type="button" class="btn btn-primary btn-sm" data-mini-toggle data-label-start="{% trans 'Başlat' %}" data-label-pause="{% trans 'Duraklat' %}">{% trans "Başlat" %}</button>
+    <button type="button" class="btn btn-sm" data-mini-reset>{% trans "Sıfırla" %}</button>
+  </div>
+  {% if w.tasks %}<a class="muted small" href="{% url 'ui:focus' %}?gorev={{ w.tasks.0.id }}">{% trans "Görevle odaklan" %}: {{ w.tasks.0.title|truncatechars:30 }}</a>
+  {% else %}<a class="muted small" href="{% url 'ui:focus' %}">{% trans "Odak sayfası" %}</a>{% endif %}
+</div>

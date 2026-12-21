@@ -1,0 +1,2 @@
+<ul class="bars" role="list">{% for b in w.bars %}
+  <li><span class="bar" style="--h:{{ b.pct }}%" title="{{ b.n }}"><b>{{ b.n }}</b></span><span class="bar-l">{{ b.day|date:"D" }}</span></li>{% endfor %}</ul>

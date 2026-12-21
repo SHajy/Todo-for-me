@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Çok fazla deneme" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block body %}
+<main class="auth-wrap"><div class="auth-card">
+  <h1 class="auth-title">{% trans "Çok fazla başarısız deneme" %}</h1>
+  <p class="auth-sub">{% trans "Güvenlik için giriş geçici olarak kilitlendi. Daha sonra yeniden deneyin." %}</p>
+</div></main>
+{% endblock %}

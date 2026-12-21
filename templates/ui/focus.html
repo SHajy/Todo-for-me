@@ -1,0 +1,23 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page page-focus" id="focus-root" data-task-id="{{ task.id|default:'' }}" data-save-url="{% if task %}{% url 'ui:task_action' task.id 'focus' %}{% endif %}">
+  <div class="focus-card">
+    <p class="focus-task">{% if task %}{{ task.title }}{% else %}{% trans "Serbest odak seansı" %}{% endif %}</p>
+    <div class="focus-ring" role="timer" aria-live="off">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="54"/><circle id="focus-arc" class="ring-fg" cx="60" cy="60" r="54" pathLength="100"/></svg>
+      <div class="focus-time"><output id="focus-clock" aria-label="{% trans 'Kalan süre' %}">25:00</output><span id="focus-phase" class="muted small">{% trans "Odaklan" %}</span></div>
+    </div>
+    <span id="focus-pause-label" hidden>{% trans "Duraklat" %}</span>
+    <div class="focus-controls">
+      <button type="button" id="focus-toggle" class="btn btn-primary btn-lg">{% ic "play" %}<span>{% trans "Başlat" %}</span></button>
+      <button type="button" id="focus-reset" class="btn btn-lg">{% trans "Sıfırla" %}</button>
+      <button type="button" id="focus-skip" class="btn btn-lg">{% trans "Atla" %}</button>
+    </div>
+    <p class="muted small">{% trans "25 dk odak, 5 dk mola. Odak süresi göreve kaydedilir." %}{% if not task %} {% trans "Süre kaydı için bir görev seçin." %}{% endif %}</p>
+  </div>
+  {% if not task and candidates %}
+  <section class="group"><header class="group-head"><h2>{% trans "Bir görev seçin" %}</h2></header>
+    <ul class="tasks">{% for t in candidates %}<li class="task"><div class="task-fg"><a class="task-main" href="?gorev={{ t.id }}"><span class="task-title">{{ t.title }}</span></a></div></li>{% endfor %}</ul></section>
+  {% endif %}
+</div>
+{% endblock %}

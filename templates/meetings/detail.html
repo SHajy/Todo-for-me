@@ -1,0 +1,105 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page page-wide" data-meeting>
+  <div class="mtg-grid">
+    <div>
+      <form method="post" action="{% url 'meetings:save' meeting.id %}" class="card form-card" id="mtg-form">{% csrf_token %}
+        <label class="field"><span>{% trans "Başlık" %}</span><input class="input input-lg" name="title" maxlength="200" required value="{{ meeting.title }}"></label>
+        <div class="mtg-split">
+          <label class="field"><span>{% trans "Başlangıç" %}</span><input class="input" type="datetime-local" name="starts_at" value="{{ starts_local }}"></label>
+          <label class="field"><span>{% trans "Bitiş" %}</span><input class="input" type="datetime-local" name="ends_at" value="{{ ends_local }}"></label>
+          <label class="field"><span>{% trans "Yer veya bağlantı" %}</span><input class="input" name="location" maxlength="300" value="{{ meeting.location }}"></label>
+          <label class="field"><span>{% trans "Proje" %}</span><select class="input" name="project">
+            <option value="">{% trans "Yok" %}</option>
+            {% for p in projects %}<option value="{{ p.id }}"{% if p.id == meeting.project_id %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
+        </div>
+        <label class="field"><span>{% trans "Katılımcılar" %}</span><textarea class="input" name="participants" rows="2" maxlength="2000">{{ meeting.participants }}</textarea></label>
+        <label class="field"><span>{% trans "Gündem (Markdown)" %}</span>
+          <textarea class="input input-mono" name="agenda" rows="5" maxlength="20000" data-md-preview="#agenda-preview" data-md-url="{% url 'meetings:preview' %}">{{ meeting.agenda }}</textarea></label>
+        <div class="mtg-preview" id="agenda-preview" data-empty="{% trans 'Gündem önizlemesi' %}" aria-live="polite"></div>
+        <label class="field"><span>{% trans "Notlar (Markdown)" %}</span>
+          <textarea class="input input-mono" name="notes" id="mtg-notes" rows="14" maxlength="20000" data-md-preview="#notes-preview" data-md-url="{% url 'meetings:preview' %}">{{ meeting.notes }}</textarea></label>
+        <p class="muted small">{% trans "Görev satırları: «- [ ] metin», «TODO: metin» veya «Yapılacak: metin». Markdown desteklenir; HTML ve resimler kapalıdır." %}</p>
+        <div class="mtg-preview" id="notes-preview" data-empty="{% trans 'Not önizlemesi' %}" aria-live="polite"></div>
+        <label class="field"><span>{% trans "Durum" %}</span><select class="input" name="status">
+          <option value="planned"{% if meeting.status == "planned" %} selected{% endif %}>{% trans "Planlandı" %}</option>
+          <option value="done"{% if meeting.status == "done" %} selected{% endif %}>{% trans "Tamamlandı" %}</option></select></label>
+        <div class="detail-actions"><button class="btn btn-primary" type="submit">{% trans "Kaydet" %}</button>
+          <a class="btn" href="{% url 'meetings:index' %}">{% trans "Toplantılar" %}</a></div>
+      </form>
+
+      <section class="card form-card">
+        <h2>{% trans "Görev satırları" %}</h2>
+        {% for a in action_lines %}
+        <div class="mtg-row"><span class="mtg-row-main">{{ a.text }}</span>
+          {% if a.item and a.item.task_id %}<a class="btn btn-sm" href="{% url 'ui:task_page' a.item.task_id %}">{% trans "Göreve git" %}</a>
+          {% else %}<form method="post" action="{% url 'meetings:make_tasks' meeting.id %}" data-once>{% csrf_token %}
+            <input type="hidden" name="key" value="{{ a.key }}"><button class="btn btn-sm btn-primary">{% trans "Görev yap" %}</button></form>{% endif %}</div>
+        {% empty %}<p class="muted">{% trans "Notlarda görev satırı yok. Kaydedilmiş notlar taranır." %}</p>{% endfor %}
+        {% if action_lines %}<form method="post" action="{% url 'meetings:make_tasks' meeting.id %}" class="detail-actions" data-once>{% csrf_token %}
+          <button class="btn">{% trans "Hepsini görev yap" %}</button></form>{% endif %}
+      </section>
+    </div>
+
+    <div>
+      <section class="card form-card">
+        <h2>{% trans "Ses kaydı" %}</h2>
+        {% trans "Bu tarayıcı kaydı desteklemiyor (https veya localhost gerekir)" as m_unsupported %}
+        {% trans "Mikrofon izni verilmedi" as m_denied %}{% trans "Kayıt sürüyor" as m_recording %}
+        {% trans "Kaydediliyor…" as m_saving %}{% trans "Kayıt yüklendi" as m_done %}{% trans "Yükleme başarısız" as m_error %}
+        {% trans "Duraklat" as m_pause %}{% trans "Sürdür" as m_resume %}{% trans "Duraklatıldı" as m_paused %}
+        <div data-recorder data-chunk-url="{% url 'meetings:chunk' meeting.id %}" data-finish-url="{% url 'meetings:finish' meeting.id %}"
+             data-msg-unsupported="{{ m_unsupported }}" data-msg-denied="{{ m_denied }}" data-msg-recording="{{ m_recording }}"
+             data-msg-saving="{{ m_saving }}" data-msg-done="{{ m_done }}" data-msg-error="{{ m_error }}"
+             data-msg-pause="{{ m_pause }}" data-msg-resume="{{ m_resume }}" data-msg-paused="{{ m_paused }}">
+          <p class="mtg-consent">{% trans "Kayıttan önce katılımcıları bilgilendirin" %}</p>
+          <label class="chip-check"><input type="checkbox" id="rec-consent"><span style="--tag:var(--accent)">{% trans "Katılımcıları bilgilendirdim" %}</span></label>
+          <div class="detail-actions">
+            <button type="button" class="btn btn-primary" id="rec-start" disabled>{% trans "Kaydı başlat" %}</button>
+            <button type="button" class="btn" id="rec-pause" hidden>{% trans "Duraklat" %}</button>
+            <button type="button" class="btn btn-danger-ghost" id="rec-stop" hidden>{% trans "Bitir ve yükle" %}</button>
+            <span class="mtg-timer" id="rec-timer">00:00</span></div>
+          <p class="muted small" id="rec-status" role="status"></p>
+        </div>
+        <p class="muted small">{% trans "Ses cihazınızdan çıkmaz; yazıya çevirme bu sunucuda, internetsiz yapılır." %}</p>
+        {% include "meetings/_recordings.html" %}
+      </section>
+
+      <section class="card form-card">
+        <h2>{% trans "Dosyalar" %}</h2>
+        {% trans "Yükleniyor: %(name)s" as m_up %}{% trans "%(n)s dosya eklendi" as m_ok %}
+        <div class="mtg-drop" data-mtg-drop data-url="{% url 'meetings:upload' meeting.id %}"
+             data-msg-uploading="{{ m_up }}" data-msg-done="{{ m_ok }}" data-msg-error="{{ m_error }}">
+          <p>{% trans "Dosyaları buraya sürükleyin, panodaki resmi yapıştırın (Ctrl+V) ya da seçin" %}</p>
+          <input class="input" type="file" multiple aria-label="{% trans 'Dosya seç' %}">
+          <p class="muted small" id="att-status" role="status"></p>
+        </div>
+        <noscript><form method="post" action="{% url 'meetings:upload' meeting.id %}" enctype="multipart/form-data">{% csrf_token %}
+          <input type="file" name="file" multiple><button class="btn">{% trans "Yükle" %}</button></form></noscript>
+        <div id="att-grid">
+          {% if images %}<div class="mtg-thumbs">{% for a in images %}
+            <div class="mtg-thumb">{% if a.file_present %}<a href="{% url 'meetings:download' meeting.id a.id %}"><img src="{% url 'meetings:thumb' meeting.id a.id %}" alt="{{ a.original_name }}" loading="lazy"></a>{% else %}<span class="muted small">{% trans "Dosya henüz indirilmedi" %}</span>{% endif %}
+              <span title="{{ a.original_name }}">{{ a.original_name }}</span>
+              <form method="post" action="{% url 'meetings:file_delete' meeting.id a.id %}" data-once>{% csrf_token %}<button class="btn btn-sm btn-danger-ghost">{% trans "Sil" %}</button></form></div>{% endfor %}</div>{% endif %}
+          {% for a in files %}<div class="mtg-row"><{% if a.file_present %}a class="mtg-row-main" href="{% url 'meetings:download' meeting.id a.id %}"{% else %}span class="mtg-row-main"{% endif %}><strong>{{ a.original_name }}</strong>
+            <span class="muted small">{{ a.size|filesizeformat }}{% if not a.file_present %} · {% trans "Dosya henüz indirilmedi" %}{% endif %}</span></{% if a.file_present %}a{% else %}span{% endif %}>
+            <form method="post" action="{% url 'meetings:file_delete' meeting.id a.id %}" data-once>{% csrf_token %}<button class="btn btn-sm btn-danger-ghost">{% trans "Sil" %}</button></form></div>{% endfor %}
+          {% if not images and not files %}<p class="muted">{% trans "Henüz dosya yok" %}</p>{% endif %}
+        </div>
+      </section>
+
+      <section class="card form-card">
+        <h2>{% trans "Hatırlatıcı" %}</h2>
+        <form method="post" action="{% url 'meetings:remind' meeting.id %}" class="detail-actions" data-once>{% csrf_token %}
+          <select class="input" name="minutes" aria-label="{% trans 'Ne kadar önce' %}">
+            <option value="10">{% trans "10 dk önce" %}</option><option value="30" selected>{% trans "30 dk önce" %}</option>
+            <option value="60">{% trans "1 saat önce" %}</option><option value="1440">{% trans "1 gün önce" %}</option></select>
+          <button class="btn">{% trans "Hatırlat" %}</button></form>
+        {% if not meeting.starts_at %}<p class="muted small">{% trans "Hatırlatıcı için başlangıç zamanı girin." %}</p>{% endif %}
+        <form method="post" action="{% url 'meetings:delete' meeting.id %}" class="detail-actions" data-once>{% csrf_token %}
+          <button class="btn btn-danger-ghost">{% trans "Toplantıyı sil" %}</button></form>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

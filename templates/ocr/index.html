@@ -1,0 +1,21 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <form method="post" action="{% url 'ocr:upload' %}" enctype="multipart/form-data" class="card form-card" data-once>{% csrf_token %}
+    <h2>{% trans "Belge yükle" %}</h2>
+    <p class="muted">{% trans "PDF, JPG, PNG, WEBP veya HEIC. Metinli PDF'lerde metin doğrudan okunur; taranmış sayfalar ve fotoğraflar Türkçe/Rusça/İngilizce okunur." %}</p>
+    <p class="muted small">{% trans "El yazısı okunmaz; el yazısı belgelerde alanları kendiniz doldurun." %}</p>
+    {% if not ocr_ready %}<p class="form-error" role="status">{% trans "Tesseract kurulu değil: metin okuma kapalı, yine de belgeyi yükleyip alanları elle doldurabilirsiniz." %}</p>{% endif %}
+    <input class="input" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*" required>
+    <button class="btn btn-primary">{% trans "Yükle ve oku" %}</button>
+  </form>
+  <div class="card form-card">
+    <h2>{% trans "Son belgeler" %}</h2>
+    <p class="muted small">{% trans "Göreve çevrilmeyen belgeler 24 saat sonra silinir." %}</p>
+    {% for d in docs %}
+    <div class="field-row"><a href="{% url 'ocr:detail' d.id %}"><strong>{{ d.original_name }}</strong></a>
+      <span class="muted small">{{ d.get_status_display }} · {{ d.created_at|date:"d.m.Y H:i" }}</span></div>
+    {% empty %}<p class="muted">{% trans "Belge yok" %}</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% load i18n %}{% if meetings %}<div class="mtg-strip" aria-label="{% trans 'Bugünkü toplantılar' %}">
+  {% for m in meetings %}<a class="mtg-chip" href="{% url 'meetings:detail' m.id %}"><strong>{{ m.starts_at|time:"H:i" }}</strong><span>{{ m.title }}</span></a>{% endfor %}
+</div>{% endif %}

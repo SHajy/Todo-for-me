@@ -1,0 +1,11 @@
+{% extends "ui/list_page.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <form action="{% url 'ui:search' %}" method="get" class="search-big" role="search">
+    {% ic "search" %}<input class="input input-lg" type="search" name="q" value="{{ q }}" autofocus aria-label="{% trans 'Görevlerde ara' %}" placeholder="{% trans 'Başlık, açıklama veya etiket…' %}">
+  </form>
+  {% if not q %}<p class="muted">{% trans "Aramak için yazmaya başlayın. Türkçe karakterler (ı/i, ş/s) farkı gözetilmeden aranır." %}</p>{% endif %}
+  {% if empty %}{% include "ui/_empty.html" with kind=empty %}{% endif %}
+  {% for g in groups %}{% if g.tasks %}<ul class="tasks" data-task-list>{% for task in g.tasks %}{% include "ui/_task_row.html" %}{% endfor %}</ul>{% endif %}{% endfor %}
+</div>
+{% endblock %}

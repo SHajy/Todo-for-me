@@ -1,0 +1,70 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  {% if preview %}
+  <section class="card form-card" aria-labelledby="pv-h">
+    <h2 id="pv-h">{% trans "İçe aktarma önizlemesi" %}</h2>
+    <p class="muted small">{% trans "Onaylamadan hiçbir şey kaydedilmez. Tahmini tarihler işaretlenir." %}</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>{% trans "Tarih" %}</th><th>{% trans "Ad" %}</th><th>{% trans "Tür" %}</th><th>{% trans "Durum" %}</th></tr></thead>
+      <tbody>{% for r in preview %}<tr class="{% if r.status == 'error' %}is-error{% endif %}">
+        <td>{{ r.date|date:"j M Y" }}{% if not r.date %}—{% endif %}</td><td>{{ r.name }}</td>
+        <td>{% if r.kind == "workday" %}{% trans "Çalışma günü" %}{% else %}{% trans "Tatil" %}{% endif %}{% if r.estimated %} <span class="badge badge-proposed">{% trans "Tahmini" %}</span>{% endif %}</td>
+        <td>{% if r.status == "error" %}{% trans "Hatalı satır" %} ({{ r.line }}){% elif r.status == "duplicate" %}{% trans "Var, güncellenecek" %}{% else %}{% trans "Yeni" %}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+    <div class="detail-actions">
+      <form method="post" action="{% url 'calendars:import_confirm' %}">{% csrf_token %}<button class="btn btn-primary">{% trans "Onayla ve içe aktar" %}</button></form>
+      <form method="post" action="{% url 'calendars:import_cancel' %}">{% csrf_token %}<button class="btn">{% trans "Vazgeç" %}</button></form>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card form-card" aria-labelledby="hol-h">
+    <header class="page-tools"><h2 id="hol-h">{% trans "Tatiller ve çalışma günleri" %}</h2>
+      <form method="get" class="inline"><input class="input input-sm" type="number" name="yil" value="{{ year }}" min="1970" max="2100" aria-label="{% trans 'Yıl' %}"><button class="btn btn-sm">{% trans "Göster" %}</button></form></header>
+    {% if holidays %}<ul class="tasks">{% for h in holidays %}
+      <li class="task"><div class="task-fg"><span class="task-main"><span class="task-title">{{ h.name }}</span>
+        <span class="task-meta"><span class="meta">{{ h.date|date:"j M Y, D" }}</span>{% if h.kind == "workday" %}<span class="meta">{% trans "Çalışma günü" %}</span>{% endif %}{% if h.is_estimated %}<span class="meta badge badge-proposed">{% trans "Tahmini" %}</span>{% endif %}</span></span>
+        <form method="post" action="{% url 'calendars:holiday_delete' h.id %}">{% csrf_token %}<button class="icon-btn icon-btn-sm" aria-label="{% trans 'Sil' %}">{% ic "trash" %}</button></form></div></li>{% endfor %}</ul>
+    {% else %}<p class="muted">{% trans "Bu yıl için tatil yok" %}</p>{% endif %}
+    <form method="post" action="{% url 'calendars:holiday_add' %}" class="dash-bar">{% csrf_token %}
+      <input class="input" type="date" name="date" required aria-label="{% trans 'Tarih' %}">
+      <input class="input" name="name" required maxlength="200" placeholder="{% trans 'Ad' %}" aria-label="{% trans 'Ad' %}">
+      <select class="input" name="kind" aria-label="{% trans 'Tür' %}"><option value="holiday">{% trans "Tatil" %}</option><option value="workday">{% trans "Çalışma günü" %}</option></select>
+      <label class="chip-check"><input type="checkbox" name="estimated"><span>{% trans "Tahmini" %}</span></label>
+      <button class="btn" type="submit">{% trans "Ekle" %}</button>
+    </form>
+    <form method="post" action="{% url 'calendars:import' %}" enctype="multipart/form-data" class="dash-bar">{% csrf_token %}
+      <input class="input" type="file" name="file" accept=".csv,text/csv" aria-label="{% trans 'CSV dosyası' %}">
+      <button class="btn" type="submit">{% trans "Önizle" %}</button>
+    </form>
+    <p class="muted small">{% trans "CSV: noktalı virgülle ayrılmış, UTF-8. Sütunlar: tarih (YYYY-AA-GG veya GG.AA.YYYY); ad; tür (tatil/çalışma günü); tahmini (1/0)." %}</p>
+  </section>
+
+  <section class="card form-card" aria-labelledby="rule-h">
+    <h2 id="rule-h">{% trans "Son tarih kuralları" %}</h2>
+    <p class="muted small">{% trans "Her dönem için bir görev, son tarihten önceki gün sayısı kadar önce otomatik oluşturulur." %}</p>
+    {% if rules %}<ul class="tasks">{% for r in rules %}
+      <li class="task{% if not r.enabled %} is-done{% endif %}"><div class="task-fg"><span class="task-main"><span class="task-title">{{ r.name }}</span>
+        <span class="task-meta"><span class="meta">{{ r.get_freq_display }}: {{ r.day }}{% if r.month %}/{{ r.month }}{% endif %}{% if r.year %}/{{ r.year }}{% endif %}</span>
+          {% if r.days_before %}<span class="meta">-{{ r.days_before }} {% trans "gün" %}</span>{% endif %}{% if r.shift_if_holiday %}<span class="meta">{% trans "Tatilde ileri al" %}</span>{% endif %}</span></span>
+        <form method="post" action="{% url 'calendars:rule_action' r.id 'toggle' %}">{% csrf_token %}<button class="btn btn-sm">{% if r.enabled %}{% trans "Kapat" %}{% else %}{% trans "Aç" %}{% endif %}</button></form>
+        <form method="post" action="{% url 'calendars:rule_action' r.id 'delete' %}">{% csrf_token %}<button class="icon-btn icon-btn-sm" aria-label="{% trans 'Sil' %}">{% ic "trash" %}</button></form></div></li>{% endfor %}</ul>
+    {% else %}<p class="muted">{% trans "Henüz kural yok" %}</p>{% endif %}
+    <form method="post" action="{% url 'calendars:rule_add' %}" class="rule-form">{% csrf_token %}
+      <label class="field"><span>{% trans "Ad" %}</span><input class="input" name="name" required maxlength="200"></label>
+      <div class="field-row">
+        <label class="field"><span>{% trans "Sıklık" %}</span><select class="input" name="freq">{% for v, lab in freqs %}<option value="{{ v }}">{% if v == "monthly" %}{% trans "Aylık" %}{% elif v == "yearly" %}{% trans "Yıllık" %}{% else %}{% trans "Bir kez" %}{% endif %}</option>{% endfor %}</select></label>
+        <label class="field"><span>{% trans "Gün (-1 = ay sonu)" %}</span><input class="input" type="number" name="day" value="1" min="-1" max="31"></label>
+        <label class="field"><span>{% trans "Ay" %}</span><select class="input" name="month"><option value="">—</option>{% for m in months %}<option value="{{ m }}">{{ m }}</option>{% endfor %}</select></label>
+        <label class="field"><span>{% trans "Yıl (bir kez)" %}</span><input class="input" type="number" name="year" min="2000" max="2100"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>{% trans "Kaç gün önce" %}</span><input class="input" type="number" name="days_before" value="0" min="0" max="60"></label>
+        <label class="field"><span>{% trans "Öncelik" %}</span><select class="input" name="priority"><option value="1">P1</option><option value="2">P2</option><option value="3" selected>P3</option><option value="4">P4</option></select></label>
+        <label class="chip-check"><input type="checkbox" name="shift" checked><span>{% trans "Tatilde sonraki iş gününe al" %}</span></label>
+      </div>
+      <button class="btn btn-primary" type="submit">{% trans "Kural ekle" %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

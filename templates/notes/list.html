@@ -1,0 +1,27 @@
+{% extends "ui/shell.html" %}{% load i18n ui_extras %}
+{% block content %}
+<div class="page">
+  <div class="page-tools">
+    <nav class="seg" aria-label="{% trans 'Notlar' %}">
+      <a class="seg-item is-on" href="{% url 'notes:list' %}">{% trans "Notlar" %}</a>
+      <a class="seg-item" href="{% url 'notes:decisions' %}">{% trans "Karar defteri" %}</a>
+    </nav>
+    <a class="btn btn-primary" href="{% url 'notes:create' %}">{% ic "plus" %}<span>{% trans "Yeni not" %}</span></a>
+  </div>
+  <form class="dash-bar" method="get" role="search">
+    <input class="input" type="search" name="q" value="{{ nq }}" placeholder="{% trans 'Notlarda ara…' %}" aria-label="{% trans 'Notlarda ara' %}">
+    <select class="input" name="etiket" aria-label="{% trans 'Etiketler' %}"><option value="">{% trans "Tüm etiketler" %}</option>
+      {% for l in labels %}<option value="{{ l.id }}"{% if l.id == label_id %} selected{% endif %}>@{{ l.name }}</option>{% endfor %}</select>
+    <label class="chip-check"><input type="checkbox" name="arsiv" value="1"{% if archived %} checked{% endif %}><span>{% trans "Arşiv" %}</span></label>
+    <button class="btn" type="submit">{% trans "Süz" %}</button>
+  </form>
+  {% if notes %}
+  <ul class="note-grid">{% for n in notes %}
+    <li class="note-card"><a href="{% url 'notes:detail' n.id %}">
+      <strong>{% if n.pinned %}{% ic "flag" %} {% endif %}{{ n.title|default:_("Başlıksız") }}</strong>
+      <span class="muted small">{{ n.body|truncatechars:140 }}</span>
+      <span class="task-meta">{% for l in n.labels.all %}<span class="meta tag" style="--tag:{{ l.color|safe_color }}">@{{ l.name }}</span>{% endfor %}<span class="meta">{{ n.updated_at|date:"j M Y" }}</span></span>
+    </a></li>{% endfor %}</ul>
+  {% else %}<p class="muted">{% trans "Henüz not yok" %}</p>{% endif %}
+</div>
+{% endblock %}

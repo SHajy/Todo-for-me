@@ -1,0 +1,4 @@
+{% load i18n ui_extras %}{% if has_text %}
+<div class="qa-title-preview">{{ title }}</div>
+{% if badges %}<div class="badges">{% for b in badges %}<span class="badge badge-{{ b.kind }}">{% if b.kind == "date" %}{% ic "calendar" %}{% elif b.kind == "repeat" %}{% ic "repeat" %}{% elif b.kind == "estimate" %}{% ic "clock" %}{% elif b.kind == "project" %}{% ic "folder" %}{% elif b.kind == "label" %}{% ic "tag" %}{% else %}{% ic "flag" %}{% endif %}{{ b.text }}</span>{% endfor %}</div>{% endif %}
+{% endif %}

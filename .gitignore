@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+media/
+staticfiles/
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+local.properties
+data/
+*.todobak

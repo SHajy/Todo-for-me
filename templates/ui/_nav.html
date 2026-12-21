@@ -1,0 +1,78 @@
+{% load i18n ui_extras %}
+<div class="nav-scroll">
+  <a href="{% url 'ui:today' %}" class="brand"><span class="brand-mark">{% ic "check" %}</span><span>Todo</span></a>
+
+  <ul class="nav-list">
+    <li><a class="nav-item{% if active == 'inbox' %} is-active{% endif %}" href="{% url 'ui:inbox' %}">{% ic "inbox" %}<span>{% trans "Gelen Kutusu" %}</span><b class="count" data-count="inbox">{{ counts.inbox|default:"" }}</b></a></li>
+    <li><a class="nav-item{% if active == 'today' %} is-active{% endif %}" href="{% url 'ui:today' %}">{% ic "sun" %}<span>{% trans "Bugün" %}</span><b class="count{% if counts.overdue %} is-danger{% endif %}" data-count="today">{{ counts.today|default:"" }}</b></a></li>
+    <li><a class="nav-item{% if active == 'upcoming' %} is-active{% endif %}" href="{% url 'ui:upcoming' %}">{% ic "upcoming" %}<span>{% trans "Yaklaşan" %}</span><b class="count" data-count="upcoming">{{ counts.upcoming|default:"" }}</b></a></li>
+    <li><a class="nav-item{% if active == 'matrix' %} is-active{% endif %}" href="{% url 'ui:matrix' %}">{% ic "grid" %}<span>{% trans "Matris" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'calendar' %} is-active{% endif %}" href="{% url 'ui:calendar' %}">{% ic "calendar" %}<span>{% trans "Takvim" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'dashboard' %} is-active{% endif %}" href="{% url 'ui:dashboard' %}">{% ic "chart" %}<span>{% trans "Pano" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'focus' %} is-active{% endif %}" href="{% url 'ui:focus' %}">{% ic "timer" %}<span>{% trans "Odak" %}</span></a></li>
+  </ul>
+
+  <div class="nav-head"><span>{% trans "Daha fazla" %}</span></div>
+  <ul class="nav-list">
+    <li><a class="nav-item{% if active == 'notes' %} is-active{% endif %}" href="{% url 'notes:list' %}">{% ic "tag" %}<span>{% trans "Notlar" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'meetings' %} is-active{% endif %}" href="{% url 'meetings:index' %}">{% ic "mic" %}<span>{% trans "Toplantılar" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'decisions' %} is-active{% endif %}" href="{% url 'notes:decisions' %}">{% ic "filter" %}<span>{% trans "Karar defteri" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'review' %} is-active{% endif %}" href="{% url 'dashboard:review' %}">{% ic "chart" %}<span>{% trans "Haftalık gözden geçirme" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'calendars' %} is-active{% endif %}" href="{% url 'calendars:index' %}">{% ic "calendar" %}<span>{% trans "Takvimler" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'ocr' %} is-active{% endif %}" href="{% url 'ocr:index' %}">{% ic "inbox" %}<span>{% trans "Belge tarama" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'capture' %} is-active{% endif %}" href="{% url 'capture:index' %}">{% ic "upcoming" %}<span>{% trans "Yakalama" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'push' %} is-active{% endif %}" href="{% url 'push:devices' %}">{% ic "sun" %}<span>{% trans "Bildirimler" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'sync' %} is-active{% endif %}" href="{% url 'sync:index' %}">{% ic "globe" %}<span>{% trans "Cihaz senkronu" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'data' %} is-active{% endif %}" href="{% url 'ops:data' %}">{% ic "grid" %}<span>{% trans "Veri" %}</span></a></li>
+    <li><a class="nav-item{% if active == 'accounts' %} is-active{% endif %}" href="{% url 'accounts:settings' %}">{% ic "timer" %}<span>{% trans "Hesap ayarları" %}</span></a></li>
+    {% if request.user.is_staff %}<li><a class="nav-item{% if active == 'system' %} is-active{% endif %}" href="/sistem/">{% ic "chart" %}<span>{% trans "Sistem" %}</span></a></li>{% endif %}
+  </ul>
+
+  <div class="nav-head"><span>{% trans "Projeler" %}</span>
+    <button type="button" class="icon-btn icon-btn-sm" data-open-dialog="project-dialog" aria-label="{% trans 'Yeni proje' %}">{% ic "plus" %}</button></div>
+  <ul class="nav-list">
+    {% for p in sidebar_projects %}
+    <li><a class="nav-item{% if active == 'project' and active_id == p.id %} is-active{% endif %}" href="{% url 'ui:project' p.id %}">
+      <i class="dot" style="background:{{ p.color|safe_color }}"></i><span>{{ p.name }}</span><b class="count" data-count="p-{{ p.id }}">{{ p.open_count|default:"" }}</b></a></li>
+    {% empty %}<li class="nav-hint">{% trans "Henüz proje yok" %}</li>{% endfor %}
+  </ul>
+
+  <div class="nav-head"><span>{% trans "Etiketler" %}</span>
+    <button type="button" class="icon-btn icon-btn-sm" data-open-dialog="label-dialog" aria-label="{% trans 'Yeni etiket' %}">{% ic "plus" %}</button></div>
+  <ul class="nav-list">
+    {% for l in sidebar_labels %}
+    <li><a class="nav-item{% if active == 'label' and active_id == l.id %} is-active{% endif %}" href="{% url 'ui:label' l.id %}">
+      {% ic "tag" %}<span>{{ l.name }}</span><i class="dot dot-sm" style="background:{{ l.color|safe_color }}"></i></a></li>
+    {% empty %}<li class="nav-hint">{% trans "Henüz etiket yok" %}</li>{% endfor %}
+  </ul>
+
+  <div class="nav-head"><span>{% trans "Filtreler" %}</span>
+    <a class="icon-btn icon-btn-sm" href="{% url 'ui:filters' %}" aria-label="{% trans 'Filtreleri yönet' %}">{% ic "plus" %}</a></div>
+  <ul class="nav-list">
+    {% for f in sidebar_filters %}
+    <li><a class="nav-item{% if active == 'filter' and active_id == f.id %} is-active{% endif %}" href="{% url 'ui:filter_run' f.id %}">
+      {% ic "filter" %}<span>{{ f.name }}</span></a></li>
+    {% empty %}<li class="nav-hint">{% trans "Kayıtlı filtre yok" %}</li>{% endfor %}
+  </ul>
+
+  <ul class="nav-list nav-bottom">
+    <li><a class="nav-item{% if active == 'trash' %} is-active{% endif %}" href="{% url 'ui:trash' %}">{% ic "trash" %}<span>{% trans "Çöp" %}</span></a></li>
+    <li><button type="button" class="nav-item" data-action-ui="help">{% ic "keyboard" %}<span>{% trans "Kısayollar" %}</span><kbd>?</kbd></button></li>
+  </ul>
+
+  <div class="nav-foot">
+    <form method="post" action="{% url 'ui:set_language' %}" class="lang-row" aria-label="{% trans 'Dil' %}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% get_current_language as CUR %}
+      {% ic "globe" %}
+      <button class="chip-btn{% if CUR == 'tr' %} is-on{% endif %}" name="language" value="tr" lang="tr">TR</button>
+      <button class="chip-btn{% if CUR == 'en' %} is-on{% endif %}" name="language" value="en" lang="en">EN</button>
+      <button class="chip-btn{% if CUR == 'ru' %} is-on{% endif %}" name="language" value="ru" lang="ru">RU</button>
+    </form>
+    <div class="user-row"><span class="avatar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+      <span class="user-name">{{ request.user.get_username }}</span>
+      <form method="post" action="{% url 'ui:logout' %}">{% csrf_token %}
+        <button class="icon-btn icon-btn-sm" aria-label="{% trans 'Çıkış yap' %}" title="{% trans 'Çıkış yap' %}">{% ic "logout" %}</button></form>
+    </div>
+  </div>
+</div>

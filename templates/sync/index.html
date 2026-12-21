@@ -1,0 +1,50 @@
+{% extends "ui/shell.html" %}{% load i18n %}
+{% block content %}
+<div class="page">
+  <div class="card form-card">
+    <h2>{% trans "Bu cihaz" %}</h2>
+    <p><strong>{{ device.name }}</strong> <code class="muted small">{{ device.device_id }}</code></p>
+    <p class="muted">{% trans "Cihazlar merkezi sunucu olmadan, birbirine ulaşabildiklerinde doğrudan veri alışverişi yapar. Her cihazda tüm veriniz bulunur." %}</p>
+    <form method="post" action="{% url 'sync:now' %}">{% csrf_token %}
+      <button class="btn btn-primary"{% if not peers %} disabled{% endif %}>{% trans "Şimdi senkronla" %}</button></form>
+    {% if results %}<ul>{% for r in results %}
+      <li>{{ r.peer }}: {% if r.ok %}{% trans "tamam" %} ({% trans "alınan" %} {{ r.pulled }}, {% trans "gönderilen" %} {{ r.pushed }}){% else %}<span class="form-error">{{ r.error }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    {% if notice %}<p>{{ notice }}</p>{% endif %}
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+  </div>
+
+  <div class="card form-card">
+    <h2>{% trans "Eşleşmiş cihazlar" %}</h2>
+    {% for p in peers %}
+    <form method="post" action="{% url 'sync:peer_remove' p.id %}" class="field-row">{% csrf_token %}
+      <span><strong>{{ p.name }}</strong> <span class="muted small">{{ p.base_url|default:"—" }}</span><br>
+        <span class="muted small">{% if p.last_sync_at %}{% trans "Son senkron" %}: {{ p.last_sync_at|date:"j M Y H:i" }}{% else %}{% trans "Henüz senkronlanmadı" %}{% endif %}</span>
+        {% if p.clock_skew_s is not None and p.clock_skew_s > 120 or p.clock_skew_s is not None and p.clock_skew_s < -120 %}<em class="form-error small">{% trans "Cihaz saatleri uyumsuz: saatleri otomatik ayara alın." %}</em>{% endif %}
+        {% if p.last_error %}<em class="form-error small">{{ p.last_error }}</em>{% endif %}</span>
+      <button class="btn">{% trans "Eşleşmeyi kaldır" %}</button>
+    </form>
+    {% empty %}<p class="muted">{% trans "Henüz eşleşmiş cihaz yok" %}</p>{% endfor %}
+  </div>
+
+  <div class="card form-card">
+    <h2>{% trans "Yeni cihaz eşleştir" %}</h2>
+    <p class="muted">{% trans "Bu cihazda kod gösterin, diğer cihazda girin veya QR'ı okutun. Kod 10 dakika geçerlidir ve bir kez kullanılır." %}</p>
+    <form method="post" action="{% url 'sync:pair_new' %}" class="field-row">{% csrf_token %}
+      <input class="input" name="base_url" value="{{ default_url }}" aria-label="{% trans 'Bu cihazın adresi' %}">
+      <button class="btn btn-primary">{% trans "Eşleştirme kodu göster" %}</button></form>
+    {% if code %}
+    <div class="sync-qr" aria-label="QR">{{ qr }}</div>
+    <textarea class="input" rows="4" readonly aria-label="{% trans 'Eşleştirme kodu' %}">{{ code }}</textarea>
+    {% endif %}
+    <h3>{% trans "Başka bir cihazın kodunu gir" %}</h3>
+    <form method="post" action="{% url 'sync:pair_join' %}">{% csrf_token %}
+      <textarea class="input" rows="3" name="code" required aria-label="{% trans 'Eşleştirme kodu' %}"></textarea>
+      <input class="input" name="my_url" value="{{ default_url }}" aria-label="{% trans 'Bu cihazın adresi' %}">
+      <button class="btn">{% trans "Eşleştir" %}</button></form>
+    <h3>{% trans "Yakındaki cihazlar" %}</h3>
+    {% for d in nearby %}<p><strong>{{ d.name }}</strong> <code class="small">{{ d.url }}</code></p>
+    {% empty %}{% if scanned %}<p class="muted">{% trans "Yakında cihaz bulunamadı; adresi elle girebilirsiniz." %}</p>{% endif %}{% endfor %}
+    <a class="btn" href="{% url 'sync:index' %}?ara=1">{% trans "Yakındaki cihazları ara" %}</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load i18n ui_extras %}
+<div class="empty" role="status">
+  <div class="empty-ic">{% if kind == "trash" %}{% ic "trash" "ic-xl" %}{% elif kind == "search" %}{% ic "search" "ic-xl" %}{% elif kind == "today" %}{% ic "sun" "ic-xl" %}{% elif kind == "upcoming" %}{% ic "upcoming" "ic-xl" %}{% else %}{% ic "inbox" "ic-xl" %}{% endif %}</div>
+  <h2>{% if kind == "inbox" %}{% trans "Gelen kutusu boş" %}{% elif kind == "today" %}{% trans "Bugün için görev yok" %}{% elif kind == "upcoming" %}{% trans "Önümüzdeki 7 gün boş" %}{% elif kind == "trash" %}{% trans "Çöp kutusu boş" %}{% elif kind == "search" %}{% trans "Eşleşen görev bulunamadı" %}{% elif kind == "filter" %}{% trans "Bu filtreyle eşleşen görev yok" %}{% else %}{% trans "Burada henüz görev yok" %}{% endif %}</h2>
+  <p>{% if kind == "trash" %}{% trans "Sildiğiniz görevler burada durur ve geri yüklenebilir." %}{% elif kind == "search" %}{% trans "Başka bir sözcük deneyin." %}{% else %}{% trans "q tuşuna basın veya + düğmesine dokunarak ilk görevinizi ekleyin." %}{% endif %}</p>
+  {% if kind != "trash" and kind != "search" and kind != "filter" %}<button type="button" class="btn btn-primary" data-action-ui="quickadd">{% ic "plus" %}<span>{% trans "Görev ekle" %}</span></button>{% endif %}
+</div>

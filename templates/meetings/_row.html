@@ -1,0 +1,5 @@
+{% load i18n %}<div class="mtg-row">
+  <a class="mtg-row-main" href="{% url 'meetings:detail' m.id %}"><strong>{{ m.title }}</strong>
+    <span class="muted small">{% if m.starts_at %}{{ m.starts_at|date:"d.m.Y H:i" }}{% else %}{% trans "Zamanı yok" %}{% endif %}{% if m.location %} · {{ m.location }}{% endif %}{% if m.project %} · {{ m.project.name }}{% endif %}</span></a>
+  {% if m.status == "done" %}<span class="mtg-badge">{% trans "Tamamlandı" %}</span>{% endif %}
+</div>
